@@ -1,0 +1,389 @@
+{
+  "meta": {
+    "title": "Vibe Coding: Dari 1 Kalimat Jadi Aplikasi Web",
+    "slug": "exelyn_vibe_coding",
+    "fps": 60,
+    "width": 1080,
+    "height": 1920,
+    "tailSeconds": 1.0,
+    "bgmVolume": 0.12,
+    "bgmFadeOutSeconds": 2.0,
+    "voice": "f5-tts:Eempostor/F5-TTS-INDO-FINETUNE-V2",
+    "rate": "1.05x",
+    "pitch": "reference"
+  },
+  "scenes": [
+    {
+      "id": "vibe_hook",
+      "component": "VibeHook",
+      "narration": "Kamu pernah bayangin bikin aplikasi web cuma dari satu kalimat?",
+      "sfx": [
+        {
+          "file": "bass_impact_soft.wav",
+          "at": 0.0,
+          "gain": 0.55
+        },
+        {
+          "file": "card_snap_1.wav",
+          "anchor": "satu kalimat",
+          "gain": 0.4
+        }
+      ],
+      "cues": [
+        {
+          "id": "question",
+          "phrase": "Kamu pernah bayangin"
+        },
+        {
+          "id": "sentence",
+          "phrase": "cuma dari satu kalimat"
+        }
+      ],
+      "props": {
+        "kicker": "VIBE CODING • 1 PROMPT",
+        "lineTop": "DARI",
+        "lineMid": "1 KALIMAT",
+        "lineBottom": "JADI WEB?",
+        "prompt": "buatkan landing page untuk jasa desain interior yang bersih dan premium",
+        "badge": "1 PROMPT • 0 TEMPLATE • TANPA SETUP"
+      }
+    },
+    {
+      "id": "vibe_app",
+      "component": "VibeApp",
+      "narration": "Aku coba di EXELYN AI. Aku ketik: buatkan landing page untuk jasa desain interior yang bersih dan premium.",
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Aku ketik",
+          "gain": 0.45
+        }
+      ],
+      "cues": [
+        {
+          "id": "brand",
+          "phrase": "EXELYN AI"
+        },
+        {
+          "id": "type",
+          "phrase": "Aku ketik"
+        },
+        {
+          "id": "prompt",
+          "phrase": "buatkan landing page"
+        }
+      ],
+      "props": {
+        "kicker": "COBA DI EXELYN AI",
+        "title": "1 KALIMAT. ITU AJA.",
+        "subtitle": "Prompt biasa, tanpa setup panjang.",
+        "prompt": "buatkan landing page untuk jasa desain interior yang bersih dan premium",
+        "callout": "PROMPT AWAL • 1 BARIS"
+      }
+    },
+    {
+      "id": "vibe_magic",
+      "component": "VibeMagic",
+      "narration": "Lalu aku klik Magic Prompt. Satu kalimat itu langsung berubah jadi brief lengkap: jenis proyek, arah desain, struktur halaman, aturan copy, sampai checklist anti AI slop. Nggak nunggu model lain, langsung di kolom chat.",
+      "sfx": [
+        {
+          "file": "card_snap_1.wav",
+          "anchor": "Magic Prompt",
+          "gain": 0.55
+        },
+        {
+          "file": "brand_whoosh.wav",
+          "anchor": "brief lengkap",
+          "gain": 0.5
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "anti AI slop",
+          "gain": 0.4
+        },
+        {
+          "file": "ui_pop.wav",
+          "anchor": "kolom chat",
+          "gain": 0.4
+        }
+      ],
+      "cues": [
+        {
+          "id": "click",
+          "phrase": "Magic Prompt"
+        },
+        {
+          "id": "brief",
+          "phrase": "berubah jadi brief lengkap"
+        },
+        {
+          "id": "items",
+          "phrase": "jenis proyek"
+        },
+        {
+          "id": "anti",
+          "phrase": "anti AI slop"
+        },
+        {
+          "id": "inline",
+          "phrase": "langsung di kolom chat"
+        }
+      ],
+      "props": {
+        "kicker": "MAGIC PROMPT",
+        "title": "1 KALIMAT → BRIEF LENGKAP",
+        "subtitle": "Langsung di kolom chat. Tanpa pindah model.",
+        "items": [
+          "JENIS PROYEK",
+          "ARAH DESAIN",
+          "STRUKTUR HALAMAN",
+          "CHECKLIST ANTI AI SLOP"
+        ],
+        "badge": "SIAP DIKIRIM KE AGENT"
+      }
+    },
+    {
+      "id": "vibe_agent",
+      "component": "VibeAgent",
+      "narration": "Setelah itu, agent-nya jalan. Dia baca file kode yang aku lampirin, nulis file baru, dan menjalankan perintah di terminal. Semua langkahnya kelihatan.",
+      "sfx": [
+        {
+          "file": "typing_fast.wav",
+          "anchor": "terminal",
+          "gain": 0.45
+        },
+        {
+          "file": "card_snap_2.wav",
+          "anchor": "nulis file baru",
+          "gain": 0.5
+        },
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Semua langkahnya",
+          "gain": 0.4
+        }
+      ],
+      "cues": [
+        {
+          "id": "run",
+          "phrase": "agent-nya jalan"
+        },
+        {
+          "id": "read",
+          "phrase": "baca file kode"
+        },
+        {
+          "id": "write",
+          "phrase": "nulis file baru"
+        },
+        {
+          "id": "terminal",
+          "phrase": "menjalankan perintah di terminal"
+        },
+        {
+          "id": "visible",
+          "phrase": "Semua langkahnya kelihatan"
+        }
+      ],
+      "props": {
+        "kicker": "AGENT JALAN",
+        "title": "SEMUA LANGKAH KELIHATAN.",
+        "subtitle": "Baca file. Tulis file. Jalankan terminal.",
+        "steps": [
+          "BACA FILE",
+          "TULIS FILE",
+          "JALANKAN TERMINAL"
+        ],
+        "badge": "TRANSPARAN • BISA DICEK"
+      }
+    },
+    {
+      "id": "vibe_preview",
+      "component": "VibePreview",
+      "narration": "Di tab Files, aku bisa cek kode yang berubah. Di tab Browser, preview web-nya langsung muncul.",
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "tab Files",
+          "gain": 0.4
+        },
+        {
+          "file": "brand_whoosh.wav",
+          "anchor": "tab Browser",
+          "gain": 0.5
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "langsung muncul",
+          "gain": 0.45
+        }
+      ],
+      "cues": [
+        {
+          "id": "files",
+          "phrase": "Di tab Files"
+        },
+        {
+          "id": "browser",
+          "phrase": "Di tab Browser"
+        },
+        {
+          "id": "preview",
+          "phrase": "preview web-nya langsung muncul"
+        }
+      ],
+      "props": {
+        "kicker": "FILES KE BROWSER",
+        "title": "KODE → PREVIEW",
+        "subtitle": "Cek diff, lalu lihat hasilnya langsung.",
+        "url": "ruangteduh.id"
+      }
+    },
+    {
+      "id": "vibe_result",
+      "component": "VibeResult",
+      "narration": "Dalam satu sesi, halamannya jadi.",
+      "sfx": [
+        {
+          "file": "success_chime.wav",
+          "anchor": "halamannya jadi",
+          "gain": 0.55
+        }
+      ],
+      "cues": [
+        {
+          "id": "session",
+          "phrase": "Dalam satu sesi"
+        },
+        {
+          "id": "done",
+          "phrase": "halamannya jadi"
+        }
+      ],
+      "props": {
+        "kicker": "SATU SESI",
+        "title": "HALAMAN JADI.",
+        "subtitle": "Dari satu kalimat, jadi aplikasi.",
+        "badge": "1 SESI • JADI",
+        "stats": [
+          "1 PROMPT",
+          "1 SESI",
+          "0 TEMPLATE"
+        ]
+      }
+    },
+    {
+      "id": "vibe_warning",
+      "component": "VibeWarning",
+      "narration": "Tapi ini jebakannya: vibe coding bukan berarti lepas kontrol. Kamu tetap harus baca terminal, cek file, dan periksa ulang kodenya sebelum dipakai.",
+      "sfx": [
+        {
+          "file": "glitch_error_soft.wav",
+          "anchor": "Tapi ini jebakannya",
+          "gain": 0.45
+        },
+        {
+          "file": "card_snap_1.wav",
+          "anchor": "baca terminal",
+          "gain": 0.45
+        },
+        {
+          "file": "card_snap_2.wav",
+          "anchor": "cek file",
+          "gain": 0.45
+        },
+        {
+          "file": "card_snap_3.wav",
+          "anchor": "periksa ulang",
+          "gain": 0.5
+        }
+      ],
+      "cues": [
+        {
+          "id": "trap",
+          "phrase": "Tapi ini jebakannya"
+        },
+        {
+          "id": "control",
+          "phrase": "bukan berarti lepas kontrol"
+        },
+        {
+          "id": "read",
+          "phrase": "baca terminal"
+        },
+        {
+          "id": "check",
+          "phrase": "cek file"
+        },
+        {
+          "id": "verify",
+          "phrase": "periksa ulang kodenya"
+        }
+      ],
+      "props": {
+        "kicker": "JEBAKAN VIBE CODING",
+        "titleTop": "BUKAN",
+        "titleBottom": "LEPAS KONTROL.",
+        "subtitle": "Vibe coding tetap butuh verifikasi.",
+        "checks": [
+          {
+            "title": "BACA TERMINAL",
+            "body": "Pastikan perintahnya masuk akal."
+          },
+          {
+            "title": "CEK FILE",
+            "body": "Lihat diff, bukan cuma preview."
+          },
+          {
+            "title": "PERIKSA KODE",
+            "body": "Test sebelum dipakai."
+          }
+        ],
+        "stamp": "JANGAN ASAL SHIP"
+      }
+    },
+    {
+      "id": "vibe_outro",
+      "component": "VibeOutro",
+      "narration": "EXELYN AI. Dari satu kalimat, jadi aplikasi. Coba di exelyn-ai-cloud.vercel.app.",
+      "sfx": [
+        {
+          "file": "brand_whoosh.wav",
+          "at": 0.0,
+          "gain": 0.55
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "jadi aplikasi",
+          "gain": 0.4
+        }
+      ],
+      "cues": [
+        {
+          "id": "brand",
+          "phrase": "EXELYN AI"
+        },
+        {
+          "id": "line",
+          "phrase": "Dari satu kalimat"
+        },
+        {
+          "id": "app",
+          "phrase": "jadi aplikasi"
+        },
+        {
+          "id": "url",
+          "phrase": "Coba di"
+        }
+      ],
+      "props": {
+        "brand": "EXELYN",
+        "tagline": "AI & CODING MADE SIMPLE",
+        "headlineTop": "DARI 1 KALIMAT,",
+        "headlineBottom": "JADI APLIKASI.",
+        "url": "exelyn-ai-cloud.vercel.app",
+        "cta": "COBA SEKARANG"
+      }
+    }
+  ]
+}

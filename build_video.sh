@@ -3,9 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-SLUG="${SLUG:-exelyn_role_prompting_motion}"
-SCRIPT="${SCRIPT:-input/role_prompting_script.txt}"
-STORYBOARD="${STORYBOARD:-input/role_prompting_storyboard.json}"
+SLUG="${SLUG:-exelyn_vibe_coding}"
+SCRIPT="${SCRIPT:-input/vibe_coding_script.txt}"
+STORYBOARD="${STORYBOARD:-input/vibe_coding_storyboard.json}"
 BROWSER_EXECUTABLE="${BROWSER_EXECUTABLE:-/usr/bin/chromium}"
 CONCURRENCY="${CONCURRENCY:-4}"
 TTS_PYTHON="${TTS_PYTHON:-.venv-tts/bin/python}"
@@ -44,8 +44,12 @@ npx remotion render src/index.ts ExelynAIAgent "output/${SLUG}.mp4" \
   --crf="$CRF" \
   --overwrite
 
+if [ "$SLUG" != "final_shorts" ]; then
+  cp "output/${SLUG}.mp4" "output/final_shorts.mp4"
+fi
+
 echo
-echo "DONE: output/${SLUG}.mp4"
+echo "DONE: output/${SLUG}.mp4 (alias: output/final_shorts.mp4)"
 ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,duration \
   -of default=noprint_wrappers=1 "output/${SLUG}.mp4"
 ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels \

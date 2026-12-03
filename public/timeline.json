@@ -1,281 +1,349 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 40.656,
-  "totalDuration": 41.656,
+  "duration": 49.152,
+  "totalDuration": 50.152,
   "fps": 60,
-  "totalFrames": 2499,
+  "totalFrames": 3009,
   "bgmVolume": 0.12,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
     {
-      "id": "role_hook",
-      "component": "RoleHook",
+      "id": "vibe_hook",
+      "component": "VibeHook",
       "start": 0.15,
-      "end": 5.752,
+      "end": 3.652,
       "startFrame": 9,
-      "endFrame": 345,
+      "endFrame": 219,
       "cues": {
-        "headline": {
+        "question": {
           "start": 0.15,
-          "end": 3.87,
+          "end": 1.83,
           "startFrame": 9,
-          "endFrame": 232
+          "endFrame": 110
         },
-        "strike": {
-          "start": 3.87,
-          "end": 5.752,
-          "startFrame": 232,
-          "endFrame": 345
+        "sentence": {
+          "start": 1.83,
+          "end": 3.652,
+          "startFrame": 110,
+          "endFrame": 219
         }
       },
       "props": {
-        "kicker": "KESALAHAN PROMPT #01",
-        "prompt": "buatin caption jualan",
-        "headlineTop": "STOP NANYA AI",
-        "headlineBottom": "KAYAK DI GOOGLE!",
-        "verdict": "PROMPT PENDEK = HASIL NGAWUR"
+        "kicker": "VIBE CODING • 1 PROMPT",
+        "lineTop": "DARI",
+        "lineMid": "1 KALIMAT",
+        "lineBottom": "JADI WEB?",
+        "prompt": "buatkan landing page untuk jasa desain interior yang bersih dan premium",
+        "badge": "1 PROMPT • 0 TEMPLATE • TANPA SETUP"
       }
     },
     {
-      "id": "role_brand",
-      "component": "RoleBrand",
-      "start": 5.752,
-      "end": 10.061,
-      "startFrame": 345,
-      "endFrame": 604,
+      "id": "vibe_app",
+      "component": "VibeApp",
+      "start": 3.652,
+      "end": 9.453,
+      "startFrame": 219,
+      "endFrame": 567,
       "cues": {
         "brand": {
-          "start": 6.312,
-          "end": 8.952,
-          "startFrame": 379,
-          "endFrame": 537
+          "start": 4.252,
+          "end": 4.792,
+          "startFrame": 255,
+          "endFrame": 288
         },
-        "tagline": {
-          "start": 8.952,
-          "end": 10.061,
-          "startFrame": 537,
-          "endFrame": 604
+        "type": {
+          "start": 4.792,
+          "end": 5.452,
+          "startFrame": 288,
+          "endFrame": 327
+        },
+        "prompt": {
+          "start": 5.452,
+          "end": 9.453,
+          "startFrame": 327,
+          "endFrame": 567
         }
       },
       "props": {
-        "kicker": "KENALIN",
-        "brand": "EXELYN",
-        "tagline": "AI & CODING MADE SIMPLE",
-        "subline": "Tempat kamu belajar AI dan coding dengan cara yang simpel.",
-        "tags": [
-          "TIPS AI",
-          "PROMPTING",
-          "CODING"
+        "kicker": "COBA DI EXELYN AI",
+        "title": "1 KALIMAT. ITU AJA.",
+        "subtitle": "Prompt biasa, tanpa setup panjang.",
+        "prompt": "buatkan landing page untuk jasa desain interior yang bersih dan premium",
+        "callout": "PROMPT AWAL • 1 BARIS"
+      }
+    },
+    {
+      "id": "vibe_magic",
+      "component": "VibeMagic",
+      "start": 9.453,
+      "end": 21.025,
+      "startFrame": 567,
+      "endFrame": 1262,
+      "cues": {
+        "click": {
+          "start": 9.453,
+          "end": 12.433,
+          "startFrame": 609,
+          "endFrame": 746
+        },
+        "brief": {
+          "start": 12.433,
+          "end": 13.713,
+          "startFrame": 746,
+          "endFrame": 823
+        },
+        "items": {
+          "start": 13.713,
+          "end": 17.353,
+          "startFrame": 823,
+          "endFrame": 1041
+        },
+        "anti": {
+          "start": 17.353,
+          "end": 19.393,
+          "startFrame": 1041,
+          "endFrame": 1164
+        },
+        "inline": {
+          "start": 19.393,
+          "end": 21.025,
+          "startFrame": 1164,
+          "endFrame": 1262
+        }
+      },
+      "props": {
+        "kicker": "MAGIC PROMPT",
+        "title": "1 KALIMAT → BRIEF LENGKAP",
+        "subtitle": "Langsung di kolom chat. Tanpa pindah model.",
+        "items": [
+          "JENIS PROYEK",
+          "ARAH DESAIN",
+          "STRUKTUR HALAMAN",
+          "CHECKLIST ANTI AI SLOP"
+        ],
+        "badge": "SIAP DIKIRIM KE AGENT"
+      }
+    },
+    {
+      "id": "vibe_agent",
+      "component": "VibeAgent",
+      "start": 21.025,
+      "end": 29.129,
+      "startFrame": 1262,
+      "endFrame": 1748,
+      "cues": {
+        "run": {
+          "start": 21.465,
+          "end": 22.805,
+          "startFrame": 1288,
+          "endFrame": 1368
+        },
+        "read": {
+          "start": 22.805,
+          "end": 24.625,
+          "startFrame": 1368,
+          "endFrame": 1478
+        },
+        "write": {
+          "start": 24.625,
+          "end": 25.785,
+          "startFrame": 1478,
+          "endFrame": 1547
+        },
+        "terminal": {
+          "start": 25.785,
+          "end": 27.485,
+          "startFrame": 1547,
+          "endFrame": 1649
+        },
+        "visible": {
+          "start": 27.485,
+          "end": 29.129,
+          "startFrame": 1649,
+          "endFrame": 1748
+        }
+      },
+      "props": {
+        "kicker": "AGENT JALAN",
+        "title": "SEMUA LANGKAH KELIHATAN.",
+        "subtitle": "Baca file. Tulis file. Jalankan terminal.",
+        "steps": [
+          "BACA FILE",
+          "TULIS FILE",
+          "JALANKAN TERMINAL"
+        ],
+        "badge": "TRANSPARAN • BISA DICEK"
+      }
+    },
+    {
+      "id": "vibe_preview",
+      "component": "VibePreview",
+      "start": 29.129,
+      "end": 34.288,
+      "startFrame": 1748,
+      "endFrame": 2057,
+      "cues": {
+        "files": {
+          "start": 29.129,
+          "end": 31.569,
+          "startFrame": 1748,
+          "endFrame": 1894
+        },
+        "browser": {
+          "start": 31.569,
+          "end": 32.049,
+          "startFrame": 1894,
+          "endFrame": 1923
+        },
+        "preview": {
+          "start": 32.049,
+          "end": 34.288,
+          "startFrame": 1923,
+          "endFrame": 2057
+        }
+      },
+      "props": {
+        "kicker": "FILES → BROWSER",
+        "title": "KODE → PREVIEW",
+        "subtitle": "Cek diff, lalu lihat hasilnya langsung.",
+        "url": "ruangteduh.id"
+      }
+    },
+    {
+      "id": "vibe_result",
+      "component": "VibeResult",
+      "start": 34.288,
+      "end": 36.276,
+      "startFrame": 2057,
+      "endFrame": 2177,
+      "cues": {
+        "session": {
+          "start": 34.288,
+          "end": 35.308,
+          "startFrame": 2057,
+          "endFrame": 2118
+        },
+        "done": {
+          "start": 35.308,
+          "end": 36.276,
+          "startFrame": 2118,
+          "endFrame": 2177
+        }
+      },
+      "props": {
+        "kicker": "SATU SESI",
+        "title": "HALAMAN JADI.",
+        "subtitle": "Dari satu kalimat, jadi aplikasi.",
+        "badge": "1 SESI • JADI",
+        "stats": [
+          "1 PROMPT",
+          "1 SESI",
+          "0 TEMPLATE"
         ]
       }
     },
     {
-      "id": "role_layers",
-      "component": "RoleLayers",
-      "start": 10.061,
-      "end": 20.512,
-      "startFrame": 604,
-      "endFrame": 1231,
+      "id": "vibe_warning",
+      "component": "VibeWarning",
+      "start": 36.276,
+      "end": 44.068,
+      "startFrame": 2177,
+      "endFrame": 2644,
       "cues": {
-        "glitch": {
-          "start": 14.221,
-          "end": 15.321,
-          "startFrame": 853,
-          "endFrame": 919
+        "trap": {
+          "start": 36.276,
+          "end": 37.836,
+          "startFrame": 2177,
+          "endFrame": 2270
         },
-        "role": {
-          "start": 15.321,
-          "end": 17.181,
-          "startFrame": 919,
-          "endFrame": 1031
+        "control": {
+          "start": 37.836,
+          "end": 40.176,
+          "startFrame": 2270,
+          "endFrame": 2411
         },
-        "context": {
-          "start": 17.181,
-          "end": 17.901,
-          "startFrame": 1031,
-          "endFrame": 1074
+        "read": {
+          "start": 40.176,
+          "end": 40.816,
+          "startFrame": 2411,
+          "endFrame": 2449
         },
-        "constraint": {
-          "start": 17.901,
-          "end": 20.512,
-          "startFrame": 1074,
-          "endFrame": 1231
+        "check": {
+          "start": 40.816,
+          "end": 41.996,
+          "startFrame": 2449,
+          "endFrame": 2520
+        },
+        "verify": {
+          "start": 41.996,
+          "end": 44.068,
+          "startFrame": 2520,
+          "endFrame": 2644
         }
       },
       "props": {
-        "kicker": "BONGKAR RUMUSNYA",
-        "title": "RUMUS 3 LAPIS",
-        "subtitle": "Bikin AI mikir kayak profesional",
-        "oldPrompt": "buatin caption jualan",
-        "oldVerdict": "hasil standar",
-        "layers": [
+        "kicker": "JEBAKAN VIBE CODING",
+        "titleTop": "BUKAN",
+        "titleBottom": "LEPAS KONTROL.",
+        "subtitle": "Vibe coding tetap butuh verifikasi.",
+        "checks": [
           {
-            "num": "01",
-            "title": "PERAN",
-            "label": "ROLE",
-            "question": "Siapa AI-nya?",
-            "detail": "copywriter senior 10 tahun",
-            "color": "#7dd3fc"
+            "title": "BACA TERMINAL",
+            "body": "Pastikan perintahnya masuk akal."
           },
           {
-            "num": "02",
-            "title": "KONTEKS",
-            "label": "CONTEXT",
-            "question": "Untuk siapa & apa?",
-            "detail": "aplikasi produktivitas untuk mahasiswa",
-            "color": "#a78bfa"
+            "title": "CEK FILE",
+            "body": "Lihat diff, bukan cuma preview."
           },
           {
-            "num": "03",
-            "title": "BATASAN",
-            "label": "CONSTRAINT",
-            "question": "Gaya & panjang?",
-            "detail": "santai, tanpa basa-basi, maksimal 3 kalimat",
-            "color": "#fbbf24"
-          }
-        ]
-      }
-    },
-    {
-      "id": "role_sim",
-      "component": "RoleSimulation",
-      "start": 20.512,
-      "end": 31.585,
-      "startFrame": 1231,
-      "endFrame": 1895,
-      "cues": {
-        "role": {
-          "start": 20.512,
-          "end": 25.672,
-          "startFrame": 1231,
-          "endFrame": 1540
-        },
-        "context": {
-          "start": 25.672,
-          "end": 28.392,
-          "startFrame": 1540,
-          "endFrame": 1704
-        },
-        "constraint": {
-          "start": 28.392,
-          "end": 30.452,
-          "startFrame": 1704,
-          "endFrame": 1827
-        },
-        "send": {
-          "start": 30.452,
-          "end": 31.585,
-          "startFrame": 1827,
-          "endFrame": 1895
-        }
-      },
-      "props": {
-        "kicker": "SIMULASI LIVE",
-        "title": "SATU PROMPT, TIGA LAPIS",
-        "subtitle": "Perhatikan bagaimana AI membaca instruksimu",
-        "model": "EXELYN-1",
-        "blocks": [
-          {
-            "num": "01",
-            "label": "PERAN",
-            "color": "#7dd3fc",
-            "text": "Bertindaklah sebagai copywriter senior 10 tahun."
-          },
-          {
-            "num": "02",
-            "label": "KONTEKS",
-            "color": "#a78bfa",
-            "text": "Buatkan penawaran aplikasi produktivitas untuk mahasiswa."
-          },
-          {
-            "num": "03",
-            "label": "BATASAN",
-            "color": "#fbbf24",
-            "text": "Bahasa santai, tanpa basa-basi, maksimal 3 kalimat."
+            "title": "PERIKSA KODE",
+            "body": "Test sebelum dipakai."
           }
         ],
-        "sendLabel": "KIRIM PROMPT",
-        "sendingLabel": "TERKIRIM"
+        "stamp": "JANGAN ASAL SHIP"
       }
     },
     {
-      "id": "role_output",
-      "component": "RoleOutput",
-      "start": 31.585,
-      "end": 36.186,
-      "startFrame": 1895,
-      "endFrame": 2171,
+      "id": "vibe_outro",
+      "component": "VibeOutro",
+      "start": 44.068,
+      "end": 50.152,
+      "startFrame": 2644,
+      "endFrame": 3009,
       "cues": {
-        "send": {
-          "start": 31.585,
-          "end": 32.685,
-          "startFrame": 1895,
-          "endFrame": 1961
+        "brand": {
+          "start": 44.068,
+          "end": 44.268,
+          "startFrame": 2644,
+          "endFrame": 2654
         },
-        "result": {
-          "start": 32.685,
-          "end": 34.065,
-          "startFrame": 1961,
-          "endFrame": 2044
+        "line": {
+          "start": 44.228,
+          "end": 45.588,
+          "startFrame": 2654,
+          "endFrame": 2735
         },
-        "ready": {
-          "start": 34.065,
-          "end": 36.186,
-          "startFrame": 2044,
-          "endFrame": 2171
-        }
-      },
-      "props": {
-        "kicker": "HASILNYA",
-        "title": "OUTPUT TAJAM",
-        "subtitle": "Prompt yang jelas = jawaban yang siap pakai",
-        "userPrompt": "Copywriter senior • aplikasi produktivitas mahasiswa • santai, 3 kalimat",
-        "outputLines": [
-          "Mau tugas lebih ringan? Aplikasi ini bantu kamu atur jadwal, catat ide, dan tetap fokus tanpa ribet.",
-          "Cocok buat mahasiswa yang pengin produktif tanpa belajar lama.",
-          "Coba sekarang, gratis!"
-        ],
-        "readyBadge": "OUTPUT TAJAM & SIAP PAKAI",
-        "footer": "3 KALIMAT • SANTAI • TANPA BASA-BASI",
-        "source": "Referensi: Panduan Prompt Engineering Anthropic & OpenAI (docs.anthropic.com)"
-      }
-    },
-    {
-      "id": "role_outro",
-      "component": "RoleOutro",
-      "start": 36.186,
-      "end": 41.656,
-      "startFrame": 2171,
-      "endFrame": 2499,
-      "cues": {
-        "save": {
-          "start": 36.186,
-          "end": 37.946,
-          "startFrame": 2171,
-          "endFrame": 2277
+        "app": {
+          "start": 45.588,
+          "end": 46.468,
+          "startFrame": 2735,
+          "endFrame": 2788
         },
-        "follow": {
-          "start": 37.946,
-          "end": 38.846,
-          "startFrame": 2277,
-          "endFrame": 2331
-        },
-        "cta": {
-          "start": 38.846,
-          "end": 41.656,
-          "startFrame": 2331,
-          "endFrame": 2499
+        "url": {
+          "start": 46.468,
+          "end": 50.152,
+          "startFrame": 2788,
+          "endFrame": 3009
         }
       },
       "props": {
         "brand": "EXELYN",
         "tagline": "AI & CODING MADE SIMPLE",
-        "headline": "SIMPAN & FOLLOW EXELYN",
-        "saveLabel": "SIMPAN",
-        "followLabel": "FOLLOW",
-        "savedLabel": "TERSIMPAN",
-        "followingLabel": "DIIKUTI"
+        "headlineTop": "DARI 1 KALIMAT,",
+        "headlineBottom": "JADI APLIKASI.",
+        "url": "exelyn-ai-cloud.vercel.app",
+        "cta": "COBA SEKARANG"
       }
     }
   ],
@@ -284,61 +352,121 @@
       "file": "bass_impact_soft.wav",
       "time": 0.15,
       "gain": 0.55,
-      "scene": "role_hook"
-    },
-    {
-      "file": "brand_whoosh.wav",
-      "time": 5.752,
-      "gain": 0.5,
-      "scene": "role_brand"
-    },
-    {
-      "file": "glitch_error_soft.wav",
-      "time": 14.221,
-      "gain": 0.45,
-      "scene": "role_layers"
+      "scene": "vibe_hook"
     },
     {
       "file": "card_snap_1.wav",
-      "time": 15.321,
-      "gain": 0.55,
-      "scene": "role_layers"
+      "time": 2.45,
+      "gain": 0.4,
+      "scene": "vibe_hook"
     },
     {
-      "file": "card_snap_2.wav",
-      "time": 17.181,
-      "gain": 0.55,
-      "scene": "role_layers"
-    },
-    {
-      "file": "card_snap_3.wav",
-      "time": 17.901,
-      "gain": 0.55,
-      "scene": "role_layers"
-    },
-    {
-      "file": "typing_fast.wav",
-      "time": 20.512,
+      "file": "ui_pop.wav",
+      "time": 4.792,
       "gain": 0.45,
-      "scene": "role_sim"
+      "scene": "vibe_app"
+    },
+    {
+      "file": "card_snap_1.wav",
+      "time": 10.153,
+      "gain": 0.55,
+      "scene": "vibe_magic"
+    },
+    {
+      "file": "brand_whoosh.wav",
+      "time": 12.993,
+      "gain": 0.5,
+      "scene": "vibe_magic"
     },
     {
       "file": "success_chime.wav",
-      "time": 35.045,
+      "time": 17.353,
+      "gain": 0.4,
+      "scene": "vibe_magic"
+    },
+    {
+      "file": "ui_pop.wav",
+      "time": 20.033,
+      "gain": 0.4,
+      "scene": "vibe_magic"
+    },
+    {
+      "file": "card_snap_2.wav",
+      "time": 24.625,
+      "gain": 0.5,
+      "scene": "vibe_agent"
+    },
+    {
+      "file": "typing_fast.wav",
+      "time": 26.785,
       "gain": 0.45,
-      "scene": "role_output"
+      "scene": "vibe_agent"
     },
     {
       "file": "ui_pop.wav",
-      "time": 36.186,
-      "gain": 0.35,
-      "scene": "role_outro"
+      "time": 27.485,
+      "gain": 0.4,
+      "scene": "vibe_agent"
     },
     {
       "file": "ui_pop.wav",
-      "time": 37.946,
-      "gain": 0.35,
-      "scene": "role_outro"
+      "time": 29.389,
+      "gain": 0.4,
+      "scene": "vibe_preview"
+    },
+    {
+      "file": "brand_whoosh.wav",
+      "time": 31.869,
+      "gain": 0.5,
+      "scene": "vibe_preview"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 33.309,
+      "gain": 0.45,
+      "scene": "vibe_preview"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 35.308,
+      "gain": 0.55,
+      "scene": "vibe_result"
+    },
+    {
+      "file": "glitch_error_soft.wav",
+      "time": 36.276,
+      "gain": 0.45,
+      "scene": "vibe_warning"
+    },
+    {
+      "file": "card_snap_1.wav",
+      "time": 40.176,
+      "gain": 0.45,
+      "scene": "vibe_warning"
+    },
+    {
+      "file": "card_snap_2.wav",
+      "time": 40.816,
+      "gain": 0.45,
+      "scene": "vibe_warning"
+    },
+    {
+      "file": "card_snap_3.wav",
+      "time": 41.996,
+      "gain": 0.5,
+      "scene": "vibe_warning"
+    },
+    {
+      "file": "brand_whoosh.wav",
+      "time": 44.068,
+      "gain": 0.55,
+      "scene": "vibe_outro"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 45.588,
+      "gain": 0.4,
+      "scene": "vibe_outro"
     }
   ]
 }

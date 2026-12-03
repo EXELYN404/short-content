@@ -9,9 +9,10 @@
     "mix": "python3 scripts/mix_audio.py",
     "build": "bash build_video.sh",
     "studio": "remotion studio src/index.ts --browser-executable=/usr/bin/chromium",
-    "render": "remotion render src/index.ts ExelynAIAgent output/exelyn_role_prompting_motion.mp4 --browser-executable=/usr/bin/chromium",
+    "render": "remotion render src/index.ts ExelynAIAgent output/exelyn_vibe_coding.mp4 --browser-executable=/usr/bin/chromium",
     "typecheck": "tsc --noEmit",
-    "setup:tts": "bash scripts/setup_f5.sh"
+    "setup:tts": "bash scripts/setup_f5.sh",
+    "vibe": ".venv-tts/bin/python scripts/generate_audio.py --script input/vibe_coding_script.txt --storyboard input/vibe_coding_storyboard.json"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",

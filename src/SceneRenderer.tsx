@@ -12,6 +12,14 @@ import {RoleLayers} from './scenes/RoleLayers';
 import {RoleSimulation} from './scenes/RoleSimulation';
 import {RoleOutput} from './scenes/RoleOutput';
 import {RoleOutro} from './scenes/RoleOutro';
+import {VibeHook} from './scenes/VibeHook';
+import {VibeApp} from './scenes/VibeApp';
+import {VibeMagic} from './scenes/VibeMagic';
+import {VibeAgent} from './scenes/VibeAgent';
+import {VibePreview} from './scenes/VibePreview';
+import {VibeResult} from './scenes/VibeResult';
+import {VibeWarning} from './scenes/VibeWarning';
+import {VibeOutro} from './scenes/VibeOutro';
 
 export const SceneRenderer: React.FC<{scene: SceneData; hasLogo?: boolean}> = ({scene, hasLogo = false}) => {
   switch (scene.component) {
@@ -39,6 +47,22 @@ export const SceneRenderer: React.FC<{scene: SceneData; hasLogo?: boolean}> = ({
       return <RoleOutput scene={scene} />;
     case 'RoleOutro':
       return <RoleOutro scene={scene} hasLogo={hasLogo} />;
+    case 'VibeHook':
+      return <VibeHook scene={scene} />;
+    case 'VibeApp':
+      return <VibeApp scene={scene} />;
+    case 'VibeMagic':
+      return <VibeMagic scene={scene} />;
+    case 'VibeAgent':
+      return <VibeAgent scene={scene} />;
+    case 'VibePreview':
+      return <VibePreview scene={scene} />;
+    case 'VibeResult':
+      return <VibeResult scene={scene} />;
+    case 'VibeWarning':
+      return <VibeWarning scene={scene} />;
+    case 'VibeOutro':
+      return <VibeOutro scene={scene} hasLogo={hasLogo} />;
     default:
       return null;
   }
