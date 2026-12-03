@@ -1,0 +1,11 @@
+OpenClaw tiga ratus sembilan puluh ribu stars. Hermes dua ratus enam puluh ribu. Tapi yang paling cocok buat kamu belum tentu yang paling rame.
+
+Dua-duanya agent open-source. Beda paling gede: OpenClaw juara di ekosistem. Hermes juara di cara dia belajar.
+
+OpenClaw punya puluhan channel chat dan ribuan skill. Hermes punya memori, dan bisa bikin skill sendiri dari tugas yang dia selesaikan.
+
+Tapi ada trade-off. OpenClaw default-nya kasih akses host penuh kalau sandbox nggak dinyalain. Hermes lebih ketat: approval manual, allowlist, dan backend container.
+
+Jadi: butuh integrasi chat terbanyak? OpenClaw. Punya workflow berulang dan mau agent yang makin pinter? Hermes.
+
+Jangan pilih karena stars. Pilih karena workflow. Mau aku bedah keamanan OpenClaw berikutnya? EXELYN. AI dan coding, dibuat simpel.

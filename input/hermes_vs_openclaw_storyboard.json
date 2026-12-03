@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "title": "OpenClaw vs Hermes Agent: Jangan Pilih karena Stars",
+    "slug": "exelyn_hermes_vs_openclaw",
+    "fps": 60,
+    "width": 1080,
+    "height": 1920,
+    "tailSeconds": 0.9,
+    "bgmVolume": 0.12,
+    "bgmFadeOutSeconds": 2.0,
+    "voice": "f5-tts:Eempostor/F5-TTS-INDO-FINETUNE-V2",
+    "rate": "0.96x",
+    "pitch": "reference"
+  },
+  "scenes": [
+    {
+      "id": "versus_hook",
+      "component": "VersusHook",
+      "narration": "OpenClaw tiga ratus sembilan puluh ribu stars. Hermes dua ratus enam puluh ribu. Tapi yang paling cocok buat kamu belum tentu yang paling rame.",
+      "sfx": [
+        {"file": "bass_impact_soft.wav", "at": 0.0, "gain": 0.55},
+        {"file": "card_snap_1.wav", "anchor": "OpenClaw", "gain": 0.42},
+        {"file": "card_snap_2.wav", "anchor": "Hermes", "gain": 0.42},
+        {"file": "ui_pop.wav", "anchor": "belum tentu", "gain": 0.38}
+      ],
+      "cues": [
+        {"id": "openclaw", "phrase": "OpenClaw tiga ratus"},
+        {"id": "hermes", "phrase": "Hermes dua ratus"},
+        {"id": "answer", "phrase": "belum tentu yang paling rame"}
+      ],
+      "props": {
+        "kicker": "OPENCLAW vs HERMES AGENT",
+        "titleTop": "STARS",
+        "titleMid": "BUKAN",
+        "titleBottom": "JAWABAN",
+        "leftName": "OPENCLAW",
+        "leftStars": "390K",
+        "leftLabel": "EKOSISTEM",
+        "rightName": "HERMES",
+        "rightStars": "260K",
+        "rightLabel": "BELAJAR",
+        "badge": "OPEN-SOURCE • SELF-HOSTED • 2026"
+      }
+    },
+    {
+      "id": "versus_position",
+      "component": "VersusPosition",
+      "narration": "Dua-duanya agent open-source. Beda paling gede: OpenClaw juara di ekosistem. Hermes juara di cara dia belajar.",
+      "sfx": [
+        {"file": "brand_whoosh.wav", "anchor": "Dua-duanya", "gain": 0.45},
+        {"file": "ui_pop.wav", "anchor": "ekosistem", "gain": 0.4},
+        {"file": "card_snap_1.wav", "anchor": "cara dia belajar", "gain": 0.45}
+      ],
+      "cues": [
+        {"id": "split", "phrase": "Dua-duanya"},
+        {"id": "ecosystem", "phrase": "OpenClaw juara di ekosistem"},
+        {"id": "learn", "phrase": "Hermes juara di cara dia belajar"}
+      ],
+      "props": {
+        "kicker": "BEDA PALING GEDE",
+        "title": "EKOSISTEM vs BELAJAR",
+        "subtitle": "Dua filosofi agent yang beda.",
+        "leftTitle": "OPENCLAW",
+        "leftSub": "LEBIH LUAS",
+        "leftItems": ["26+ CHANNEL CHAT", "SKILL REGISTRY", "INTEGRASI"],
+        "rightTitle": "HERMES",
+        "rightSub": "LEBIH PINTAR",
+        "rightItems": ["PERSISTENT MEMORY", "SELF-GENERATED SKILLS", "WORKFLOW BERULANG"]
+      }
+    },
+    {
+      "id": "versus_features",
+      "component": "VersusFeatures",
+      "narration": "OpenClaw punya puluhan channel chat dan ribuan skill. Hermes punya memori, dan bisa bikin skill sendiri dari tugas yang dia selesaikan.",
+      "sfx": [
+        {"file": "typing_fast.wav", "anchor": "puluhan channel", "gain": 0.4},
+        {"file": "ui_pop.wav", "anchor": "ribuan skill", "gain": 0.35},
+        {"file": "success_chime.wav", "anchor": "bikin skill sendiri", "gain": 0.42}
+      ],
+      "cues": [
+        {"id": "channels", "phrase": "puluhan channel chat"},
+        {"id": "skills", "phrase": "ribuan skill"},
+        {"id": "memory", "phrase": "Hermes punya memori"},
+        {"id": "selfskill", "phrase": "bikin skill sendiri"}
+      ],
+      "props": {
+        "kicker": "FITUR",
+        "title": "BANYAK CHANNEL vs BISA BELAJAR",
+        "subtitle": "Yang satu luas. Yang satu tumbuh.",
+        "openclawTitle": "OPENCLAW",
+        "openclawSub": "CHANNEL + SKILL",
+        "channels": ["WhatsApp", "Telegram", "Slack", "Discord", "iMessage", "Signal", "Teams", "Matrix", "Email", "SMS"],
+        "hermesTitle": "HERMES",
+        "hermesSub": "TASK → SKILL",
+        "terminalTitle": "hermes — skill loop",
+        "terminalLines": ["$ hermes", "task complete", "skill saved: weekly-ai-brief", "memory updated"],
+        "badge": "SKILL BARU • TANPA NULIS ULANG"
+      }
+    },
+    {
+      "id": "versus_security",
+      "component": "VersusSecurity",
+      "narration": "Tapi ada trade-off. OpenClaw default-nya kasih akses host penuh kalau sandbox nggak dinyalain. Hermes lebih ketat: approval manual, allowlist, dan backend container.",
+      "sfx": [
+        {"file": "glitch_error_soft.wav", "anchor": "trade-off", "gain": 0.35},
+        {"file": "ui_pop.wav", "anchor": "sandbox", "gain": 0.38},
+        {"file": "card_snap_2.wav", "anchor": "Hermes lebih ketat", "gain": 0.45}
+      ],
+      "cues": [
+        {"id": "tradeoff", "phrase": "Tapi ada trade-off"},
+        {"id": "host", "phrase": "akses host penuh"},
+        {"id": "sandbox", "phrase": "sandbox nggak dinyalain"},
+        {"id": "strict", "phrase": "Hermes lebih ketat"},
+        {"id": "approval", "phrase": "approval manual"}
+      ],
+      "props": {
+        "kicker": "TRADE-OFF",
+        "title": "AKSES vs KONTROL",
+        "subtitle": "Default-nya beda. Cek sebelum kasih akses.",
+        "leftTitle": "OPENCLAW",
+        "leftSub": "DEFAULT: HOST ACCESS",
+        "leftItems": ["sandbox: opt-in", "skill registry: terbuka", "setup: lebih berat"],
+        "rightTitle": "HERMES",
+        "rightSub": "DEFAULT: APPROVAL",
+        "rightItems": ["manual approvals", "allowlist", "container backend"],
+        "warning": "Jangan kasih akses penuh sebelum paham risikonya."
+      }
+    },
+    {
+      "id": "versus_verdict",
+      "component": "VersusVerdict",
+      "narration": "Jadi: butuh integrasi chat terbanyak? OpenClaw. Punya workflow berulang dan mau agent yang makin pinter? Hermes.",
+      "sfx": [
+        {"file": "card_snap_1.wav", "anchor": "integrasi chat", "gain": 0.45},
+        {"file": "ui_pop.wav", "anchor": "OpenClaw", "gain": 0.38},
+        {"file": "success_chime.wav", "anchor": "workflow berulang", "gain": 0.42}
+      ],
+      "cues": [
+        {"id": "chat", "phrase": "integrasi chat terbanyak"},
+        {"id": "openclaw", "phrase": "OpenClaw"},
+        {"id": "workflow", "phrase": "workflow berulang"},
+        {"id": "hermes", "phrase": "Hermes"}
+      ],
+      "props": {
+        "kicker": "VERDICT",
+        "title": "PILIH SESUAI WORKFLOW",
+        "subtitle": "Bukan sesuai jumlah stars.",
+        "leftTitle": "BUTUH BANYAK INTEGRASI?",
+        "leftPick": "OPENCLAW",
+        "leftItems": ["WhatsApp / iMessage / Slack", "ekosistem besar", "siap tinkering"],
+        "rightTitle": "PUNYA WORKFLOW BERULANG?",
+        "rightPick": "HERMES",
+        "rightItems": ["ingat konteks", "bikin skill sendiri", "lebih ketat"],
+        "footer": "STARS BUKAN JAWABAN"
+      }
+    },
+    {
+      "id": "versus_outro",
+      "component": "VersusOutro",
+      "narration": "Jangan pilih karena stars. Pilih karena workflow. Mau aku bedah keamanan OpenClaw berikutnya? EXELYN. AI dan coding, dibuat simpel.",
+      "tts": "Jangan pilih karena stars. Pilih karena workflow. Mau aku bedah keamanan OpenClaw berikutnya? Ekselin. AI dan coding, dibuat simpel.",
+      "ttsSpeed": 0.88,
+      "sfx": [
+        {"file": "brand_whoosh.wav", "anchor": "Pilih karena workflow", "gain": 0.45},
+        {"file": "card_snap_3.wav", "anchor": "OpenClaw berikutnya", "gain": 0.4},
+        {"file": "success_chime.wav", "anchor": "EXELYN", "gain": 0.42}
+      ],
+      "cues": [
+        {"id": "stars", "phrase": "Jangan pilih karena stars"},
+        {"id": "workflow", "phrase": "Pilih karena workflow"},
+        {"id": "next", "phrase": "Mau aku bedah keamanan"},
+        {"id": "brand", "phrase": "EXELYN"},
+        {"id": "tagline", "phrase": "AI dan coding"}
+      ],
+      "props": {
+        "kicker": "NEXT",
+        "headlineTop": "MAU BEDAH",
+        "headlineBottom": "KEAMANAN OPENCLAW?",
+        "sub": "Komentar OPENCLAW.",
+        "brand": "EXELYN",
+        "tagline": "AI & CODING MADE SIMPLE",
+        "cta": "OPENCLAW"
+      }
+    }
+  ]
+}

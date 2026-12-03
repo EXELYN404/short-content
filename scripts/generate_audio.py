@@ -608,7 +608,10 @@ def main() -> None:
                     raise RuntimeError(f"{path} is {sample_rate} Hz, expected {sr} Hz")
                 log(f"  reuse {path.name} ({len(samples)/sr:.2f}s)")
             else:
-                samples, sample_rate = generate_sentence(f5, scene["narration"], path, args)
+                tts_text = scene.get("tts") or scene["narration"]
+                scene_args = argparse.Namespace(**vars(args))
+                scene_args.speed = float(scene.get("ttsSpeed", args.speed))
+                samples, sample_rate = generate_sentence(f5, tts_text, path, scene_args)
                 if sample_rate != sr:
                     raise RuntimeError(f"{path} is {sample_rate} Hz, expected {sr} Hz")
             parts = [samples]

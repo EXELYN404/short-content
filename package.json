@@ -12,7 +12,9 @@
     "render": "remotion render src/index.ts ExelynAIAgent output/exelyn_vibe_coding.mp4 --browser-executable=/usr/bin/chromium",
     "typecheck": "tsc --noEmit",
     "setup:tts": "bash scripts/setup_f5.sh",
-    "vibe": ".venv-tts/bin/python scripts/generate_audio.py --script input/vibe_coding_script.txt --storyboard input/vibe_coding_storyboard.json"
+    "vibe": ".venv-tts/bin/python scripts/generate_audio.py --script input/vibe_coding_script.txt --storyboard input/vibe_coding_storyboard.json",
+    "hermes": "F5_SPEED=0.96 .venv-tts/bin/python scripts/generate_audio.py --script input/hermes_vs_openclaw_script.txt --storyboard input/hermes_vs_openclaw_storyboard.json --nfe-step 20",
+    "build:hermes": "SLUG=exelyn_hermes_vs_openclaw SCRIPT=input/hermes_vs_openclaw_script.txt STORYBOARD=input/hermes_vs_openclaw_storyboard.json F5_SPEED=0.96 bash build_video.sh"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",

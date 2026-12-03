@@ -20,6 +20,12 @@ import {VibePreview} from './scenes/VibePreview';
 import {VibeResult} from './scenes/VibeResult';
 import {VibeWarning} from './scenes/VibeWarning';
 import {VibeOutro} from './scenes/VibeOutro';
+import {VersusHook} from './scenes/VersusHook';
+import {VersusPosition} from './scenes/VersusPosition';
+import {VersusFeatures} from './scenes/VersusFeatures';
+import {VersusSecurity} from './scenes/VersusSecurity';
+import {VersusVerdict} from './scenes/VersusVerdict';
+import {VersusOutro} from './scenes/VersusOutro';
 
 export const SceneRenderer: React.FC<{scene: SceneData; hasLogo?: boolean}> = ({scene, hasLogo = false}) => {
   switch (scene.component) {
@@ -63,6 +69,18 @@ export const SceneRenderer: React.FC<{scene: SceneData; hasLogo?: boolean}> = ({
       return <VibeWarning scene={scene} />;
     case 'VibeOutro':
       return <VibeOutro scene={scene} hasLogo={hasLogo} />;
+    case 'VersusHook':
+      return <VersusHook scene={scene} />;
+    case 'VersusPosition':
+      return <VersusPosition scene={scene} />;
+    case 'VersusFeatures':
+      return <VersusFeatures scene={scene} />;
+    case 'VersusSecurity':
+      return <VersusSecurity scene={scene} />;
+    case 'VersusVerdict':
+      return <VersusVerdict scene={scene} />;
+    case 'VersusOutro':
+      return <VersusOutro scene={scene} hasLogo={hasLogo} />;
     default:
       return null;
   }
