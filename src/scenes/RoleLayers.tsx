@@ -127,7 +127,7 @@ export const RoleLayers: React.FC<{scene: SceneData}> = ({scene}) => {
           ) : null}
         </div>
 
-        <div style={{position: 'absolute', top: 650, left: 160, bottom: 300, width: 2, background: 'linear-gradient(180deg, rgba(125,211,252,0.35), rgba(167,139,250,0.16), transparent)'}} />
+        <div style={{position: 'absolute', top: 650, left: 160, bottom: 300, width: 2, background: `linear-gradient(180deg, ${COLORS.glow}44, rgba(255,255,255,0.06), transparent)`}} />
 
         <div style={{position: 'absolute', top: 650, left: 120, width: 840}}>
           {props.layers.map((layer, i) => {
@@ -137,6 +137,7 @@ export const RoleLayers: React.FC<{scene: SceneData}> = ({scene}) => {
               config: {damping: 15, stiffness: 150, mass: 0.75},
             });
             const settled = Math.max(0, Math.min(1, pop));
+            const tone = [COLORS.ink, COLORS.accent, COLORS.accentDeep][i] ?? COLORS.accent;
             return (
               <div
                 key={layer.num}
@@ -148,11 +149,11 @@ export const RoleLayers: React.FC<{scene: SceneData}> = ({scene}) => {
                 }}
               >
                 <GlassCard
-                  glow={layer.color}
+                  glow={tone}
                   intensity={0.18}
                   sweep
                   sweepDelay={layerCues[i] + 8}
-                  style={{height: 206, borderColor: `${layer.color}55`}}
+                  style={{height: 206, borderColor: `${tone}55`}}
                 >
                   <div style={{display: 'flex', alignItems: 'center', height: '100%', padding: '0 28px', gap: 22}}>
                     <div
@@ -160,16 +161,16 @@ export const RoleLayers: React.FC<{scene: SceneData}> = ({scene}) => {
                         width: 108,
                         height: 88,
                         borderRadius: 26,
-                        border: `1px solid ${layer.color}66`,
-                        background: `linear-gradient(150deg, ${layer.color}33, rgba(255,255,255,0.03))`,
+                        border: `1px solid ${tone}66`,
+                        background: `linear-gradient(150deg, ${tone}33, rgba(255,255,255,0.03))`,
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        boxShadow: `0 0 28px ${layer.color}22`,
+                        boxShadow: `0 0 28px ${tone}22`,
                       }}
                     >
-                      <span style={{fontFamily: FONT, fontSize: 14, fontWeight: 800, letterSpacing: 2, color: layer.color}}>
+                      <span style={{fontFamily: FONT, fontSize: 14, fontWeight: 800, letterSpacing: 2, color: tone}}>
                         {layer.num}
                       </span>
                       <span
@@ -188,7 +189,7 @@ export const RoleLayers: React.FC<{scene: SceneData}> = ({scene}) => {
                       <div style={{fontFamily: FONT, fontSize: 42, fontWeight: 800, letterSpacing: -0.5, color: COLORS.ink}}>
                         {layer.title}
                       </div>
-                      <div style={{fontFamily: FONT, fontSize: 22, fontWeight: 600, color: layer.color, marginTop: 2}}>
+                      <div style={{fontFamily: FONT, fontSize: 22, fontWeight: 600, color: tone, marginTop: 2}}>
                         {layer.question}
                       </div>
                       <div style={{fontFamily: FONT, fontSize: 19, color: COLORS.muted, marginTop: 6, lineHeight: 1.35}}>

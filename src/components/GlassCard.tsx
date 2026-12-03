@@ -1,5 +1,5 @@
 import React from 'react';
-import {COLORS, glassStyle} from '../theme';
+import {COLORS, STYLE, glassStyle} from '../theme';
 import {LightSweep} from './LightSweep';
 
 type GlassCardProps = {
@@ -22,7 +22,7 @@ export const GlassCard: React.FC<GlassCardProps> = ({
   <div
     style={{
       ...glassStyle,
-      borderRadius: 36,
+      borderRadius: STYLE.radii.card,
       position: 'relative',
       overflow: 'hidden',
       ...style,

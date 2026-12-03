@@ -79,6 +79,7 @@ src/
                           CameraRig, ParallaxDepth, LightSweep,
                           LaptopMockup, PhoneMockup, AnimatedTerminal,
                           BrowserWindow, SceneFrame, Watermark
+  style/                  dark-glass-mono.json + darkGlassMono.ts (canonical preset)
   scenes/                 RoleHook, RoleBrand, RoleLayers, RoleSimulation,
                           RoleOutput, RoleOutro, plus the previous AI Agent scenes
 public/
@@ -168,13 +169,23 @@ Add `F5_REUSE=1` to reuse cached sentence WAVs when only cues or visuals change.
 
 ## Visual system
 
-- Background `#040406`, perspective grid, drifting dust particles, moving
+**Default style: Dark Glassmorphism × Monochrome Tech Minimalism.**
+Read [`docs/STYLE_DARK_GLASS_MONO.md`](docs/STYLE_DARK_GLASS_MONO.md) before
+adding a scene. The canonical preset is `src/style/dark-glass-mono.json`,
+exposed through `src/theme.ts`; import `COLORS`, `FONT`, `FONT_MONO`,
+`glassStyle`, and `STYLE` instead of hardcoding new values.
+
+- Background `#050506`, perspective grid, drifting dust particles, moving
   ambient spotlight and vignette.
-- Glassmorphism: `rgba(255,255,255,0.03)`, `backdrop-filter: blur(20px)`,
-  1 px `rgba(255,255,255,0.14)` border, specular corner highlight and a light
+- Glassmorphism: `rgba(255,255,255,0.035)`, `backdrop-filter: blur(24px)`,
+  1 px `rgba(255,255,255,0.10)` border, specular corner highlight and a light
   sweep on every main card.
 - Camera rig: spring-driven zoom, micro-pan and `rotateX`/`rotateY` 3D tilt per
   scene, with a soft breathing drift after the move settles.
+- Monochrome rule: 90% neutral; cyan is a cold light leak only; red/amber/green
+  are semantic (error/warning/success), never decoration.
+- Product demos use real EXELYN AI UI captures. Keep the logo in the app header
+  and show the full brand lockup in the intro and outro.
 - Typography: Plus Jakarta Sans (headings) and Inter (body), bundled locally via
   `@fontsource` so renders never need network access.
 - Captions: bottom-centre, 3-word chunks, active word gets a cyan glass pill,

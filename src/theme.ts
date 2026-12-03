@@ -1,29 +1,40 @@
+import {GLASS, PALETTE, STYLE, TYPOGRAPHY} from './style/darkGlassMono';
+
+export {STYLE};
+
 export const COLORS = {
-  bg: '#040406',
-  ink: '#f7f9ff',
-  muted: 'rgba(235, 240, 255, 0.62)',
-  dim: 'rgba(235, 240, 255, 0.36)',
-  accent: '#7dd3fc',
-  amber: '#fbbf24',
-  accentDeep: '#38bdf8',
-  violet: '#a78bfa',
-  success: '#34d399',
-  danger: '#fb7185',
-  glass: 'rgba(255, 255, 255, 0.03)',
-  glassStrong: 'rgba(255, 255, 255, 0.06)',
-  border: 'rgba(255, 255, 255, 0.14)',
-  borderStrong: 'rgba(255, 255, 255, 0.22)',
+  bg: PALETTE.bg,
+  bgElevated: PALETTE.bgElevated,
+  surface: PALETTE.surface,
+  surfaceStrong: PALETTE.surfaceStrong,
+  ink: PALETTE.ink,
+  muted: PALETTE.muted,
+  dim: PALETTE.dim,
+  line: PALETTE.line,
+  lineStrong: PALETTE.lineStrong,
+  accent: PALETTE.accent,
+  accentDeep: PALETTE.accentDeep,
+  glow: PALETTE.glow,
+  amber: PALETTE.warning,
+  violet: PALETTE.violet,
+  success: PALETTE.success,
+  danger: PALETTE.danger,
+  glass: PALETTE.glass,
+  glassStrong: PALETTE.glassStrong,
+  border: PALETTE.border,
+  borderStrong: PALETTE.borderStrong,
 };
 
-export const FONT = "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif";
-export const FONT_BODY = "'Inter', 'Plus Jakarta Sans', system-ui, sans-serif";
+export const FONT = TYPOGRAPHY.display;
+export const FONT_BODY = TYPOGRAPHY.body;
+export const FONT_MONO = TYPOGRAPHY.mono;
 
 export const glassStyle: React.CSSProperties = {
-  background: COLORS.glass,
-  border: `1px solid ${COLORS.border}`,
-  backdropFilter: 'blur(20px)',
-  WebkitBackdropFilter: 'blur(20px)',
-  boxShadow: '0 24px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255,255,255,0.06)',
+  background: GLASS.background,
+  border: GLASS.border,
+  backdropFilter: GLASS.backdropFilter,
+  WebkitBackdropFilter: GLASS.backdropFilter,
+  boxShadow: GLASS.boxShadow,
 };
 
 export const clamp = (value: number, min: number, max: number) =>

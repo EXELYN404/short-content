@@ -1,0 +1,15 @@
+Kamu pernah bayangin bikin aplikasi web cuma dari satu kalimat?
+
+Aku coba di EXELYN AI. Aku ketik: buatkan landing page untuk jasa desain interior yang bersih dan premium.
+
+Lalu aku klik Magic Prompt. Satu kalimat itu langsung berubah jadi brief lengkap: jenis proyek, arah desain, struktur halaman, aturan copy, sampai checklist anti AI slop. Nggak nunggu model lain, langsung di kolom chat.
+
+Setelah itu, agent-nya jalan. Dia baca file kode yang aku lampirin, nulis file baru, dan menjalankan perintah di terminal. Semua langkahnya kelihatan.
+
+Di tab Files, aku bisa cek kode yang berubah. Di tab Browser, preview web-nya langsung muncul.
+
+Dalam satu sesi, halamannya jadi.
+
+Tapi ini jebakannya: vibe coding bukan berarti lepas kontrol. Kamu tetap harus baca terminal, cek file, dan periksa ulang kodenya sebelum dipakai.
+
+EXELYN AI. Dari satu kalimat, jadi aplikasi. Coba di exelyn-ai-cloud.vercel.app.
