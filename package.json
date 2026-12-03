@@ -4,12 +4,12 @@
   "private": true,
   "description": "Fully automated 9:16 YouTube Shorts / Instagram Reels production pipeline (F5-TTS + Remotion).",
   "scripts": {
-    "audio": ".venv-tts/bin/python scripts/generate_audio.py",
+    "audio": ".venv-tts/bin/python scripts/generate_audio.py --script input/role_prompting_script.txt --storyboard input/role_prompting_storyboard.json",
     "sfx": "python3 scripts/generate_sfx.py",
     "mix": "python3 scripts/mix_audio.py",
     "build": "bash build_video.sh",
     "studio": "remotion studio src/index.ts --browser-executable=/usr/bin/chromium",
-    "render": "remotion render src/index.ts ExelynAIAgent output/exelyn_ai_agent_v3.mp4 --browser-executable=/usr/bin/chromium",
+    "render": "remotion render src/index.ts ExelynAIAgent output/exelyn_role_prompting_motion.mp4 --browser-executable=/usr/bin/chromium",
     "typecheck": "tsc --noEmit",
     "setup:tts": "bash scripts/setup_f5.sh"
   },

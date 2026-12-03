@@ -140,6 +140,34 @@ def success_chime() -> np.ndarray:
     return stereo(signal, width=0.4, delay_ms=7)
 
 
+def glitch_error_soft() -> np.ndarray:
+    duration = 0.58
+    t = np.arange(int(SR * duration)) / SR
+    rng = np.random.default_rng(41)
+    noise = rng.standard_normal(len(t))
+    band = lowpass_fft(noise, 3400, 1) - lowpass_fft(noise, 900, 1)
+    envelope = np.exp(-9 * t) * (0.55 + 0.45 * np.sign(np.sin(2 * np.pi * 23 * t)))
+    bit = np.round(band * 6) / 6
+    freq = 240 * np.exp(-3.2 * t) + 70
+    square = np.sign(np.sin(2 * np.pi * np.cumsum(freq) / SR)) * 0.22
+    blip = np.sin(2 * np.pi * 1500 * t) * np.exp(-34 * t) * 0.3
+    signal = normalize((bit * 0.7 + square + blip) * envelope, 0.62)
+    return stereo(signal, width=0.3, delay_ms=2)
+
+
+def card_snap(index: int) -> np.ndarray:
+    duration = 0.24
+    t = np.arange(int(SR * duration)) / SR
+    rng = np.random.default_rng(50 + index)
+    click = rng.standard_normal(len(t)) * np.exp(-70 * t)
+    click = lowpass_fft(click, 4800, 1)
+    freq = 170 + index * 58
+    body = np.sin(2 * np.pi * freq * t) * np.exp(-28 * t)
+    metal = np.sin(2 * np.pi * freq * 2.37 * t) * np.exp(-38 * t) * 0.35
+    signal = normalize(click * 0.75 + body * 0.8 + metal, 0.7)
+    return stereo(signal, width=0.22, delay_ms=3 + index)
+
+
 def ambient_bed(duration: float) -> np.ndarray:
     length = int(SR * duration)
     t = np.arange(length) / SR
@@ -184,6 +212,10 @@ def main() -> None:
         "ui_pop.wav": ui_pop,
         "typing_fast.wav": typing_fast,
         "success_chime.wav": success_chime,
+        "glitch_error_soft.wav": glitch_error_soft,
+        "card_snap_1.wav": lambda: card_snap(1),
+        "card_snap_2.wav": lambda: card_snap(2),
+        "card_snap_3.wav": lambda: card_snap(3),
     }
     for name, generator in generators.items():
         write_wav(SFX_DIR / name, generator())

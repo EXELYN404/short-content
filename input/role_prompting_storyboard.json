@@ -1,0 +1,295 @@
+{
+  "meta": {
+    "title": "Alasan Jawaban AI Kamu Sering Ngawur: Gunakan Teknik Role-Based Prompting",
+    "slug": "exelyn_role_prompting_motion",
+    "fps": 60,
+    "width": 1080,
+    "height": 1920,
+    "tailSeconds": 1.0,
+    "bgmVolume": 0.12,
+    "bgmFadeOutSeconds": 2.0,
+    "voice": "f5-tts:Eempostor/F5-TTS-INDO-FINETUNE-V2",
+    "rate": "1.05x",
+    "pitch": "reference"
+  },
+  "scenes": [
+    {
+      "id": "role_hook",
+      "component": "RoleHook",
+      "narration": "Alasan kenapa jawaban AI kamu sering ngawur dan kaku: karena kamu masih nanya kayak lagi nyari di Google.",
+      "sfx": [
+        {
+          "file": "bass_impact_soft.wav",
+          "at": 0.0,
+          "gain": 0.55
+        }
+      ],
+      "cues": [
+        {
+          "id": "headline",
+          "phrase": "Alasan kenapa"
+        },
+        {
+          "id": "strike",
+          "phrase": "nanya kayak"
+        }
+      ],
+      "props": {
+        "kicker": "KESALAHAN PROMPT #01",
+        "prompt": "buatin caption jualan",
+        "headlineTop": "STOP NANYA AI",
+        "headlineBottom": "KAYAK DI GOOGLE!",
+        "verdict": "PROMPT PENDEK = HASIL NGAWUR"
+      }
+    },
+    {
+      "id": "role_brand",
+      "component": "RoleBrand",
+      "narration": "Kenalin, ini Exelyn, tempat kamu belajar AI dan coding dengan cara yang simpel.",
+      "sfx": [
+        {
+          "file": "brand_whoosh.wav",
+          "at": 0.0,
+          "gain": 0.5
+        }
+      ],
+      "cues": [
+        {
+          "id": "brand",
+          "phrase": "Exelyn"
+        },
+        {
+          "id": "tagline",
+          "phrase": "cara yang simpel"
+        }
+      ],
+      "props": {
+        "kicker": "KENALIN",
+        "brand": "EXELYN",
+        "tagline": "AI & CODING MADE SIMPLE",
+        "subline": "Tempat kamu belajar AI dan coding dengan cara yang simpel.",
+        "tags": [
+          "TIPS AI",
+          "PROMPTING",
+          "CODING"
+        ]
+      }
+    },
+    {
+      "id": "role_layers",
+      "component": "RoleLayers",
+      "narration": "Kebanyakan orang cuma ngetik perintah pendek kayak buatin caption jualan, akhirnya hasilnya standar banget. Supaya AI mikir kayak profesional, pakai rumus tiga lapis ini: Peran, Konteks, dan Batasan.",
+      "sfx": [
+        {
+          "file": "glitch_error_soft.wav",
+          "anchor": "hasilnya standar banget",
+          "gain": 0.45
+        },
+        {
+          "file": "card_snap_1.wav",
+          "anchor": "Supaya AI mikir",
+          "gain": 0.55
+        },
+        {
+          "file": "card_snap_2.wav",
+          "anchor": "pakai rumus",
+          "gain": 0.55
+        },
+        {
+          "file": "card_snap_3.wav",
+          "anchor": "tiga lapis",
+          "gain": 0.55
+        }
+      ],
+      "cues": [
+        {
+          "id": "glitch",
+          "phrase": "hasilnya standar banget"
+        },
+        {
+          "id": "role",
+          "phrase": "Supaya AI mikir"
+        },
+        {
+          "id": "context",
+          "phrase": "pakai rumus"
+        },
+        {
+          "id": "constraint",
+          "phrase": "tiga lapis"
+        }
+      ],
+      "props": {
+        "kicker": "BONGKAR RUMUSNYA",
+        "title": "RUMUS 3 LAPIS",
+        "subtitle": "Bikin AI mikir kayak profesional",
+        "oldPrompt": "buatin caption jualan",
+        "oldVerdict": "hasil standar",
+        "layers": [
+          {
+            "num": "01",
+            "title": "PERAN",
+            "label": "ROLE",
+            "question": "Siapa AI-nya?",
+            "detail": "copywriter senior 10 tahun",
+            "color": "#7dd3fc"
+          },
+          {
+            "num": "02",
+            "title": "KONTEKS",
+            "label": "CONTEXT",
+            "question": "Untuk siapa & apa?",
+            "detail": "aplikasi produktivitas untuk mahasiswa",
+            "color": "#a78bfa"
+          },
+          {
+            "num": "03",
+            "title": "BATASAN",
+            "label": "CONSTRAINT",
+            "question": "Gaya & panjang?",
+            "detail": "santai, tanpa basa-basi, maksimal 3 kalimat",
+            "color": "#fbbf24"
+          }
+        ]
+      }
+    },
+    {
+      "id": "role_sim",
+      "component": "RoleSimulation",
+      "narration": "Pertama, kasih peran spesifik, misalnya bertindaklah sebagai copywriter berpengalaman sepuluh tahun. Kedua, kasih konteks produk dan target pembelinya. Ketiga, kasih batasan gaya bahasa dan panjang kalimatnya.",
+      "sfx": [
+        {
+          "file": "typing_fast.wav",
+          "at": 0.0,
+          "gain": 0.45
+        }
+      ],
+      "cues": [
+        {
+          "id": "role",
+          "phrase": "Pertama"
+        },
+        {
+          "id": "context",
+          "phrase": "Kedua"
+        },
+        {
+          "id": "constraint",
+          "phrase": "Ketiga"
+        },
+        {
+          "id": "send",
+          "phrase": "panjang kalimatnya"
+        }
+      ],
+      "props": {
+        "kicker": "SIMULASI LIVE",
+        "title": "SATU PROMPT, TIGA LAPIS",
+        "subtitle": "Perhatikan bagaimana AI membaca instruksimu",
+        "model": "EXELYN-1",
+        "blocks": [
+          {
+            "num": "01",
+            "label": "PERAN",
+            "color": "#7dd3fc",
+            "text": "Bertindaklah sebagai copywriter senior 10 tahun."
+          },
+          {
+            "num": "02",
+            "label": "KONTEKS",
+            "color": "#a78bfa",
+            "text": "Buatkan penawaran aplikasi produktivitas untuk mahasiswa."
+          },
+          {
+            "num": "03",
+            "label": "BATASAN",
+            "color": "#fbbf24",
+            "text": "Bahasa santai, tanpa basa-basi, maksimal 3 kalimat."
+          }
+        ],
+        "sendLabel": "KIRIM PROMPT",
+        "sendingLabel": "TERKIRIM"
+      }
+    },
+    {
+      "id": "role_output",
+      "component": "RoleOutput",
+      "narration": "Begitu kamu kirim, kualitas jawaban AI bakal langsung berubah drastis dan siap pakai!",
+      "sfx": [
+        {
+          "file": "success_chime.wav",
+          "anchor": "siap pakai",
+          "gain": 0.45
+        }
+      ],
+      "cues": [
+        {
+          "id": "send",
+          "phrase": "Begitu kamu kirim"
+        },
+        {
+          "id": "result",
+          "phrase": "kualitas jawaban"
+        },
+        {
+          "id": "ready",
+          "phrase": "berubah drastis"
+        }
+      ],
+      "props": {
+        "kicker": "HASILNYA",
+        "title": "OUTPUT TAJAM",
+        "subtitle": "Prompt yang jelas = jawaban yang siap pakai",
+        "userPrompt": "Copywriter senior • aplikasi produktivitas mahasiswa • santai, 3 kalimat",
+        "outputLines": [
+          "Mau tugas lebih ringan? Aplikasi ini bantu kamu atur jadwal, catat ide, dan tetap fokus tanpa ribet.",
+          "Cocok buat mahasiswa yang pengin produktif tanpa belajar lama.",
+          "Coba sekarang, gratis!"
+        ],
+        "readyBadge": "OUTPUT TAJAM & SIAP PAKAI",
+        "footer": "3 KALIMAT • SANTAI • TANPA BASA-BASI",
+        "source": "Referensi: Panduan Prompt Engineering Anthropic & OpenAI (docs.anthropic.com)"
+      }
+    },
+    {
+      "id": "role_outro",
+      "component": "RoleOutro",
+      "narration": "Simpan rumus ini biar nggak lupa dan follow Exelyn untuk trik AI lainnya!",
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Simpan rumus ini",
+          "gain": 0.35
+        },
+        {
+          "file": "ui_pop.wav",
+          "anchor": "follow Exelyn",
+          "gain": 0.35
+        }
+      ],
+      "cues": [
+        {
+          "id": "save",
+          "phrase": "Simpan rumus ini"
+        },
+        {
+          "id": "follow",
+          "phrase": "follow Exelyn"
+        },
+        {
+          "id": "cta",
+          "phrase": "trik AI lainnya"
+        }
+      ],
+      "props": {
+        "brand": "EXELYN",
+        "tagline": "AI & CODING MADE SIMPLE",
+        "headline": "SIMPAN & FOLLOW EXELYN",
+        "saveLabel": "SIMPAN",
+        "followLabel": "FOLLOW",
+        "savedLabel": "TERSIMPAN",
+        "followingLabel": "DIIKUTI"
+      }
+    }
+  ]
+}

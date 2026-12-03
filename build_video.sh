@@ -3,7 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-SLUG="${SLUG:-exelyn_ai_agent_v3}"
+SLUG="${SLUG:-exelyn_role_prompting_motion}"
+SCRIPT="${SCRIPT:-input/role_prompting_script.txt}"
+STORYBOARD="${STORYBOARD:-input/role_prompting_storyboard.json}"
 BROWSER_EXECUTABLE="${BROWSER_EXECUTABLE:-/usr/bin/chromium}"
 CONCURRENCY="${CONCURRENCY:-4}"
 TTS_PYTHON="${TTS_PYTHON:-.venv-tts/bin/python}"
@@ -26,7 +28,7 @@ fi
 echo "==> [1/4] Generating F5-TTS voiceover + Whisper word timestamps"
 AUDIO_ARGS=""
 if [ "${F5_REUSE:-0}" = "1" ]; then AUDIO_ARGS="--reuse"; fi
-"$TTS_PYTHON" scripts/generate_audio.py $AUDIO_ARGS
+"$TTS_PYTHON" scripts/generate_audio.py --script "$SCRIPT" --storyboard "$STORYBOARD" $AUDIO_ARGS
 
 echo "==> [2/4] Synthesizing SFX + ambient bed"
 python3 scripts/generate_sfx.py

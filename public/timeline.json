@@ -1,229 +1,271 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 48.312,
-  "totalDuration": 49.212,
+  "duration": 40.656,
+  "totalDuration": 41.656,
   "fps": 60,
-  "totalFrames": 2953,
-  "bgmVolume": 0.13,
+  "totalFrames": 2499,
+  "bgmVolume": 0.12,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
     {
-      "id": "hook",
-      "component": "HookChat",
+      "id": "role_hook",
+      "component": "RoleHook",
       "start": 0.15,
-      "end": 4.167,
+      "end": 5.752,
       "startFrame": 9,
-      "endFrame": 250,
+      "endFrame": 345,
       "cues": {
-        "reveal": {
-          "start": 1.33,
-          "end": 4.167,
-          "startFrame": 80,
-          "endFrame": 250
+        "headline": {
+          "start": 0.15,
+          "end": 3.87,
+          "startFrame": 9,
+          "endFrame": 232
+        },
+        "strike": {
+          "start": 3.87,
+          "end": 5.752,
+          "startFrame": 232,
+          "endFrame": 345
         }
       },
       "props": {
-        "question": "Apa itu AI?",
-        "headlineTop": "BUKAN SEKADAR",
-        "headlineBottom": "CHATBOT!",
-        "badge": "CHATBOT BIASA"
+        "kicker": "KESALAHAN PROMPT #01",
+        "prompt": "buatin caption jualan",
+        "headlineTop": "STOP NANYA AI",
+        "headlineBottom": "KAYAK DI GOOGLE!",
+        "verdict": "PROMPT PENDEK = HASIL NGAWUR"
       }
     },
     {
-      "id": "brand",
-      "component": "BrandIntro",
-      "start": 4.167,
-      "end": 8.826,
-      "startFrame": 250,
-      "endFrame": 530,
+      "id": "role_brand",
+      "component": "RoleBrand",
+      "start": 5.752,
+      "end": 10.061,
+      "startFrame": 345,
+      "endFrame": 604,
       "cues": {
         "brand": {
-          "start": 4.167,
-          "end": 8.826,
-          "startFrame": 250,
-          "endFrame": 530
+          "start": 6.312,
+          "end": 8.952,
+          "startFrame": 379,
+          "endFrame": 537
+        },
+        "tagline": {
+          "start": 8.952,
+          "end": 10.061,
+          "startFrame": 537,
+          "endFrame": 604
         }
       },
       "props": {
+        "kicker": "KENALIN",
         "brand": "EXELYN",
         "tagline": "AI & CODING MADE SIMPLE",
-        "kicker": "KENALIN, INI"
-      }
-    },
-    {
-      "id": "concept",
-      "component": "ConceptCompare",
-      "start": 8.826,
-      "end": 24.028,
-      "startFrame": 530,
-      "endFrame": 1442,
-      "cues": {
-        "chatbot": {
-          "start": 15.206,
-          "end": 18.939,
-          "startFrame": 912,
-          "endFrame": 1136
-        },
-        "agent": {
-          "start": 18.939,
-          "end": 20.406,
-          "startFrame": 1136,
-          "endFrame": 1224
-        },
-        "plan": {
-          "start": 20.406,
-          "end": 21.726,
-          "startFrame": 1224,
-          "endFrame": 1304
-        },
-        "execute": {
-          "start": 21.726,
-          "end": 22.726,
-          "startFrame": 1304,
-          "endFrame": 1364
-        },
-        "finish": {
-          "start": 22.726,
-          "end": 24.028,
-          "startFrame": 1364,
-          "endFrame": 1442
-        }
-      },
-      "props": {
-        "kicker": "HARI INI KITA BAHAS",
-        "title": "AI AGENT",
-        "chatbotTitle": "CHATBOT BIASA",
-        "chatbotLine": "Nunggu perintah → balas teks",
-        "agentTitle": "AI AGENT",
-        "agentLine": "Mikir → Rencana → Eksekusi",
-        "flow": [
-          "TUJUAN",
-          "RENCANA",
-          "BUKA TOOLS",
-          "SELESAI"
+        "subline": "Tempat kamu belajar AI dan coding dengan cara yang simpel.",
+        "tags": [
+          "TIPS AI",
+          "PROMPTING",
+          "CODING"
         ]
       }
     },
     {
-      "id": "simulation",
-      "component": "AgentSimulation",
-      "start": 24.028,
-      "end": 36.007,
-      "startFrame": 1442,
-      "endFrame": 2160,
+      "id": "role_layers",
+      "component": "RoleLayers",
+      "start": 10.061,
+      "end": 20.512,
+      "startFrame": 604,
+      "endFrame": 1231,
       "cues": {
-        "prompt": {
-          "start": 24.628,
-          "end": 30.768,
-          "startFrame": 1478,
-          "endFrame": 1846
+        "glitch": {
+          "start": 14.221,
+          "end": 15.321,
+          "startFrame": 853,
+          "endFrame": 919
         },
-        "browser": {
-          "start": 30.768,
-          "end": 31.828,
-          "startFrame": 1846,
-          "endFrame": 1910
+        "role": {
+          "start": 15.321,
+          "end": 17.181,
+          "startFrame": 919,
+          "endFrame": 1031
         },
-        "compare": {
-          "start": 31.828,
-          "end": 32.748,
-          "startFrame": 1910,
-          "endFrame": 1965
+        "context": {
+          "start": 17.181,
+          "end": 17.901,
+          "startFrame": 1031,
+          "endFrame": 1074
         },
-        "calendar": {
-          "start": 32.748,
-          "end": 33.968,
-          "startFrame": 1965,
-          "endFrame": 2038
-        },
-        "done": {
-          "start": 33.968,
-          "end": 36.007,
-          "startFrame": 2038,
-          "endFrame": 2160
+        "constraint": {
+          "start": 17.901,
+          "end": 20.512,
+          "startFrame": 1074,
+          "endFrame": 1231
         }
       },
       "props": {
-        "appName": "AI Agent",
-        "url": "exelyn.ai/agent",
-        "prompt": "Cari tiket termurah & jadwalkan",
-        "steps": [
-          "Membuka Browser & Mencari Harga",
-          "Membandingkan Opsi Termurah",
-          "Menyimpan ke Kalender Otomatis"
+        "kicker": "BONGKAR RUMUSNYA",
+        "title": "RUMUS 3 LAPIS",
+        "subtitle": "Bikin AI mikir kayak profesional",
+        "oldPrompt": "buatin caption jualan",
+        "oldVerdict": "hasil standar",
+        "layers": [
+          {
+            "num": "01",
+            "title": "PERAN",
+            "label": "ROLE",
+            "question": "Siapa AI-nya?",
+            "detail": "copywriter senior 10 tahun",
+            "color": "#7dd3fc"
+          },
+          {
+            "num": "02",
+            "title": "KONTEKS",
+            "label": "CONTEXT",
+            "question": "Untuk siapa & apa?",
+            "detail": "aplikasi produktivitas untuk mahasiswa",
+            "color": "#a78bfa"
+          },
+          {
+            "num": "03",
+            "title": "BATASAN",
+            "label": "CONSTRAINT",
+            "question": "Gaya & panjang?",
+            "detail": "santai, tanpa basa-basi, maksimal 3 kalimat",
+            "color": "#fbbf24"
+          }
         ]
       }
     },
     {
-      "id": "tools",
-      "component": "ToolsGrid",
-      "start": 36.007,
-      "end": 41.564,
-      "startFrame": 2160,
-      "endFrame": 2494,
+      "id": "role_sim",
+      "component": "RoleSimulation",
+      "start": 20.512,
+      "end": 31.585,
+      "startFrame": 1231,
+      "endFrame": 1895,
       "cues": {
-        "openhands": {
-          "start": 39.647,
-          "end": 40.097,
-          "startFrame": 2379,
-          "endFrame": 2406
+        "role": {
+          "start": 20.512,
+          "end": 25.672,
+          "startFrame": 1231,
+          "endFrame": 1540
         },
-        "crewai": {
-          "start": 40.097,
-          "end": 40.597,
-          "startFrame": 2406,
-          "endFrame": 2436
+        "context": {
+          "start": 25.672,
+          "end": 28.392,
+          "startFrame": 1540,
+          "endFrame": 1704
         },
-        "autogpt": {
-          "start": 40.597,
-          "end": 41.564,
-          "startFrame": 2436,
-          "endFrame": 2494
+        "constraint": {
+          "start": 28.392,
+          "end": 30.452,
+          "startFrame": 1704,
+          "endFrame": 1827
+        },
+        "send": {
+          "start": 30.452,
+          "end": 31.585,
+          "startFrame": 1827,
+          "endFrame": 1895
         }
       },
       "props": {
-        "kicker": "COBA GRATIS UNTUK PEMULA",
-        "title": "3 PLATFORM OPEN-SOURCE",
-        "tools": [
+        "kicker": "SIMULASI LIVE",
+        "title": "SATU PROMPT, TIGA LAPIS",
+        "subtitle": "Perhatikan bagaimana AI membaca instruksimu",
+        "model": "EXELYN-1",
+        "blocks": [
           {
-            "name": "OpenHands",
-            "url": "github.com/All-Hands-AI/OpenHands",
-            "tag": "AGENT SDK"
+            "num": "01",
+            "label": "PERAN",
+            "color": "#7dd3fc",
+            "text": "Bertindaklah sebagai copywriter senior 10 tahun."
           },
           {
-            "name": "CrewAI",
-            "url": "crewai.com",
-            "tag": "MULTI-AGENT"
+            "num": "02",
+            "label": "KONTEKS",
+            "color": "#a78bfa",
+            "text": "Buatkan penawaran aplikasi produktivitas untuk mahasiswa."
           },
           {
-            "name": "AutoGPT",
-            "url": "agpt.co",
-            "tag": "AUTONOMOUS"
+            "num": "03",
+            "label": "BATASAN",
+            "color": "#fbbf24",
+            "text": "Bahasa santai, tanpa basa-basi, maksimal 3 kalimat."
           }
         ],
-        "source": "Sumber: Dokumentasi Resmi OpenHands, CrewAI & AutoGPT"
+        "sendLabel": "KIRIM PROMPT",
+        "sendingLabel": "TERKIRIM"
       }
     },
     {
-      "id": "outro",
-      "component": "OutroCTA",
-      "start": 41.564,
-      "end": 49.212,
-      "startFrame": 2494,
-      "endFrame": 2953,
+      "id": "role_output",
+      "component": "RoleOutput",
+      "start": 31.585,
+      "end": 36.186,
+      "startFrame": 1895,
+      "endFrame": 2171,
+      "cues": {
+        "send": {
+          "start": 31.585,
+          "end": 32.685,
+          "startFrame": 1895,
+          "endFrame": 1961
+        },
+        "result": {
+          "start": 32.685,
+          "end": 34.065,
+          "startFrame": 1961,
+          "endFrame": 2044
+        },
+        "ready": {
+          "start": 34.065,
+          "end": 36.186,
+          "startFrame": 2044,
+          "endFrame": 2171
+        }
+      },
+      "props": {
+        "kicker": "HASILNYA",
+        "title": "OUTPUT TAJAM",
+        "subtitle": "Prompt yang jelas = jawaban yang siap pakai",
+        "userPrompt": "Copywriter senior • aplikasi produktivitas mahasiswa • santai, 3 kalimat",
+        "outputLines": [
+          "Mau tugas lebih ringan? Aplikasi ini bantu kamu atur jadwal, catat ide, dan tetap fokus tanpa ribet.",
+          "Cocok buat mahasiswa yang pengin produktif tanpa belajar lama.",
+          "Coba sekarang, gratis!"
+        ],
+        "readyBadge": "OUTPUT TAJAM & SIAP PAKAI",
+        "footer": "3 KALIMAT • SANTAI • TANPA BASA-BASI",
+        "source": "Referensi: Panduan Prompt Engineering Anthropic & OpenAI (docs.anthropic.com)"
+      }
+    },
+    {
+      "id": "role_outro",
+      "component": "RoleOutro",
+      "start": 36.186,
+      "end": 41.656,
+      "startFrame": 2171,
+      "endFrame": 2499,
       "cues": {
         "save": {
-          "start": 43.124,
-          "end": 44.564,
-          "startFrame": 2587,
-          "endFrame": 2674
+          "start": 36.186,
+          "end": 37.946,
+          "startFrame": 2171,
+          "endFrame": 2277
         },
         "follow": {
-          "start": 44.564,
-          "end": 49.212,
-          "startFrame": 2674,
-          "endFrame": 2953
+          "start": 37.946,
+          "end": 38.846,
+          "startFrame": 2277,
+          "endFrame": 2331
+        },
+        "cta": {
+          "start": 38.846,
+          "end": 41.656,
+          "startFrame": 2331,
+          "endFrame": 2499
         }
       },
       "props": {
@@ -242,43 +284,61 @@
       "file": "bass_impact_soft.wav",
       "time": 0.15,
       "gain": 0.55,
-      "scene": "hook"
+      "scene": "role_hook"
     },
     {
       "file": "brand_whoosh.wav",
-      "time": 4.167,
+      "time": 5.752,
       "gain": 0.5,
-      "scene": "brand"
+      "scene": "role_brand"
     },
     {
-      "file": "ui_pop.wav",
-      "time": 8.826,
+      "file": "glitch_error_soft.wav",
+      "time": 14.221,
       "gain": 0.45,
-      "scene": "concept"
+      "scene": "role_layers"
+    },
+    {
+      "file": "card_snap_1.wav",
+      "time": 15.321,
+      "gain": 0.55,
+      "scene": "role_layers"
+    },
+    {
+      "file": "card_snap_2.wav",
+      "time": 17.181,
+      "gain": 0.55,
+      "scene": "role_layers"
+    },
+    {
+      "file": "card_snap_3.wav",
+      "time": 17.901,
+      "gain": 0.55,
+      "scene": "role_layers"
     },
     {
       "file": "typing_fast.wav",
-      "time": 24.028,
-      "gain": 0.4,
-      "scene": "simulation"
+      "time": 20.512,
+      "gain": 0.45,
+      "scene": "role_sim"
     },
     {
       "file": "success_chime.wav",
-      "time": 33.968,
-      "gain": 0.55,
-      "scene": "simulation"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 36.007,
+      "time": 35.045,
       "gain": 0.45,
-      "scene": "tools"
+      "scene": "role_output"
     },
     {
       "file": "ui_pop.wav",
-      "time": 41.564,
+      "time": 36.186,
       "gain": 0.35,
-      "scene": "outro"
+      "scene": "role_outro"
+    },
+    {
+      "file": "ui_pop.wav",
+      "time": 37.946,
+      "gain": 0.35,
+      "scene": "role_outro"
     }
   ]
 }

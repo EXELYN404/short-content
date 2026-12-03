@@ -90,7 +90,7 @@ export const OutroCTA: React.FC<{scene: SceneData; hasLogo: boolean}> = ({scene,
           transform: `translateY(${(1 - cardIn) * 30}px) scale(${0.94 + cardIn * 0.06})`,
         }}
       >
-        <GlassCard glow={COLORS.accent} intensity={0.26} style={{height: 740}}>
+        <GlassCard sweep sweepDelay={26} glow={COLORS.accent} intensity={0.26} style={{height: 740}}>
           <div style={{position: 'relative', height: '100%'}}>
             <div
               style={{

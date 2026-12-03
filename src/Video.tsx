@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Background} from './components/Background';
+import {ParallaxDepth} from './components/ParallaxDepth';
 import {KaraokeCaptions} from './components/KaraokeCaptions';
 import {SceneFrame} from './components/SceneFrame';
 import {Watermark} from './components/Watermark';
@@ -29,6 +30,7 @@ export const ExelynVideo: React.FC<VideoProps> = ({scenes, captions, audio, dura
   return (
     <AbsoluteFill style={{backgroundColor: COLORS.bg, overflow: 'hidden'}}>
       <Background />
+      <ParallaxDepth />
       <Watermark />
 
       {scenes.map((scene) => {

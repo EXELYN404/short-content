@@ -5,8 +5,9 @@ Instagram Reels. One command turns a text script into a finished MP4 with an
 Indonesian male voiceover, word-perfect karaoke captions, procedural SFX,
 ambient BGM and animated motion graphics.
 
-**Sample production:** _Apa Itu AI Agent? Penjelasan Simpel untuk Pemula_ →
-`output/exelyn_ai_agent_v3.mp4` (49.21 s, 60 fps, F5-TTS Indonesian voice).
+**Sample production:** _Alasan Jawaban AI Kamu Sering Ngawur: Gunakan Teknik
+Role-Based Prompting_ → `output/exelyn_role_prompting_motion.mp4` (41.66 s,
+60 fps, F5-TTS Indonesian voice, 3D camera rig + parallax dust).
 
 ---
 
@@ -26,7 +27,7 @@ npm install
 `build_video.sh` runs the complete pipeline:
 
 ```
-input/script.txt
+input/role_prompting_script.txt
       │
       ▼
 [1] generate_audio.py   F5-TTS Eempostor/F5-TTS-INDO-FINETUNE-V2 (CPU)
@@ -36,9 +37,9 @@ input/script.txt
       ▼
 [2] generate_sfx.py     procedural SFX + dark ambient bed (numpy, no assets)
       ▼
-[3] mix_audio.py        narration + BGM 13% + SFX → audio/mix.wav (-14 LUFS)
+[3] mix_audio.py        narration + BGM 12% + SFX → audio/mix.wav (-14 LUFS)
       ▼
-[4] remotion render     1080×1920 @ 60fps → output/exelyn_ai_agent_v3.mp4
+[4] remotion render     1080×1920 @ 60fps → output/exelyn_role_prompting_motion.mp4
 ```
 
 Useful scripts:
@@ -58,26 +59,28 @@ npm run typecheck  # TypeScript check
 
 ```
 input/
-  script.txt              narration, read verbatim by F5-TTS
-  storyboard.json         scenes, props, cue phrases and SFX cues
-  ref/ref_voice.wav       6 s male casual reference for F5-TTS
+  role_prompting_script.txt      narration for the current sample
+  role_prompting_storyboard.json scenes, props, cue phrases and SFX cues
+  script.txt                     previous AI Agent script (kept for reference)
+  storyboard.json                previous AI Agent storyboard
+  ref/ref_voice.wav              6 s male casual reference for F5-TTS
 scripts/
   generate_audio.py       F5-TTS + podcast voice chain + Whisper timestamps
   setup_f5.sh             downloads the checkpoint and builds the reference voice
   generate_sfx.py         procedural SFX and ambient bed
   mix_audio.py            ffmpeg mix + loudness normalisation
   extract_logo.py         SVG icon → 512×512 transparent PNG
-  setup_f5.sh             downloads the F5 checkpoint + reference voice
 requirements-tts.txt      F5-TTS / torch / faster-whisper dependencies
 models/                   F5 checkpoint (gitignored, 1.3 GB)
 src/
   Root.tsx                Remotion composition (reads public/video-data.json)
   Video.tsx               timeline, captions, audio, progress bar
   components/             Background, GlassCard, KaraokeCaptions,
+                          CameraRig, ParallaxDepth, LightSweep,
                           LaptopMockup, PhoneMockup, AnimatedTerminal,
                           BrowserWindow, SceneFrame, Watermark
-  scenes/                 HookChat, BrandIntro, ConceptCompare,
-                          AgentSimulation, ToolsGrid, OutroCTA
+  scenes/                 RoleHook, RoleBrand, RoleLayers, RoleSimulation,
+                          RoleOutput, RoleOutro, plus the previous AI Agent scenes
 public/
   logo-exelyn.svg         original EXELYN origami icon (from exelyn-ai-canvas)
   logo-exelyn.png         generated 512×512 transparent logo
@@ -89,8 +92,9 @@ public/
   audio/bgm.wav           generated ambient bed
   audio/mix.wav           final soundtrack
 output/
-  exelyn_ai_agent_v3.mp4  current render
-  exelyn_ai_agent_v2.mp4  previous edge-tts render
+  exelyn_role_prompting_motion.mp4  current render
+  exelyn_ai_agent_v3.mp4            previous F5-TTS sample
+  exelyn_ai_agent_v2.mp4            previous edge-tts sample
 ```
 
 ---
@@ -112,8 +116,9 @@ visual cue and SFX is anchored to the words actually spoken:
 4. SFX are resolved the same way (`anchor`) or as a relative offset (`at`).
 5. Video length = voiceover duration + `meta.tailSeconds`, rounded to frames.
 
-Result for the sample: voiceover 48.31 s, video 2953 frames (49.21 s); the
-final mix is −14.5 LUFS / −1.5 dBTP and the voice sits at 0 ms offset in the mix.
+Result for the current sample: voiceover 40.66 s, video 2499 frames (41.66 s);
+the final mix is −14.5 LUFS / −1.5 dBTP and the voice sits at 0 ms offset in
+the mix.
 
 ---
 
@@ -123,39 +128,53 @@ final mix is −14.5 LUFS / −1.5 dBTP and the voice sits at 0 ms offset in the
 {
   "meta": {
     "fps": 60, "width": 1080, "height": 1920,
-    "tailSeconds": 0.9, "bgmVolume": 0.13, "bgmFadeOutSeconds": 2.0,
+    "tailSeconds": 1.0, "bgmVolume": 0.12, "bgmFadeOutSeconds": 2.0,
     "voice": "f5-tts:Eempostor/F5-TTS-INDO-FINETUNE-V2",
     "rate": "1.05x", "pitch": "reference"
   },
   "scenes": [
     {
-      "id": "hook",
-      "component": "HookChat",
-      "narration": "Kamu masih mikir AI itu cuma tempat tanya jawab kayak chatbot biasa?",
+      "id": "role_hook",
+      "component": "RoleHook",
+      "narration": "Alasan kenapa jawaban AI kamu sering ngawur dan kaku: karena kamu masih nanya kayak lagi nyari di Google.",
       "sfx": [{"file": "bass_impact_soft.wav", "at": 0.0, "gain": 0.55}],
-      "cues": [{"id": "reveal", "phrase": "cuma tempat tanya jawab"}],
-      "props": { "question": "Apa itu AI?", "headlineTop": "BUKAN SEKADAR", "headlineBottom": "CHATBOT!" }
+      "cues": [
+        {"id": "headline", "phrase": "Alasan kenapa"},
+        {"id": "strike", "phrase": "nanya kayak"}
+      ],
+      "props": { "prompt": "buatin caption jualan", "headlineTop": "STOP NANYA AI", "headlineBottom": "KAYAK DI GOOGLE!" }
     }
   ]
 }
 ```
 
-- `narration` must appear verbatim in `input/script.txt`.
+- `narration` must appear verbatim in the active script file (currently
+  `input/role_prompting_script.txt`).
 - `cue.phrase` must appear verbatim in that scene's narration.
 - `sfx[].anchor` is a phrase; `sfx[].at` is seconds from the scene start.
 - `props` are passed untouched to the scene component.
 
-To make a new video, edit `script.txt` and `storyboard.json`, then run
-`./build_video.sh`. Use `SLUG=my_video ./build_video.sh` to change the output
-filename, or `F5_REUSE=1 ./build_video.sh` to reuse cached sentence WAVs.
+To make a new video, edit `input/role_prompting_script.txt` and
+`input/role_prompting_storyboard.json`, then run `./build_video.sh`. To use
+different files or a different output name:
+
+```bash
+SCRIPT=input/my_script.txt STORYBOARD=input/my_storyboard.json SLUG=my_video ./build_video.sh
+```
+
+Add `F5_REUSE=1` to reuse cached sentence WAVs when only cues or visuals change.
 
 ---
 
 ## Visual system
 
-- Background `#09090b`, animated grid, ambient cyan/violet glow, vignette.
-- Glassmorphism: `rgba(255,255,255,0.04)`, `backdrop-filter: blur(16px)`,
-  1 px `rgba(255,255,255,0.12)` border, soft inner highlight.
+- Background `#040406`, perspective grid, drifting dust particles, moving
+  ambient spotlight and vignette.
+- Glassmorphism: `rgba(255,255,255,0.03)`, `backdrop-filter: blur(20px)`,
+  1 px `rgba(255,255,255,0.14)` border, specular corner highlight and a light
+  sweep on every main card.
+- Camera rig: spring-driven zoom, micro-pan and `rotateX`/`rotateY` 3D tilt per
+  scene, with a soft breathing drift after the move settles.
 - Typography: Plus Jakarta Sans (headings) and Inter (body), bundled locally via
   `@fontsource` so renders never need network access.
 - Captions: bottom-centre, 3-word chunks, active word gets a cyan glass pill,
@@ -166,15 +185,21 @@ filename, or `F5_REUSE=1 ./build_video.sh` to reuse cached sentence WAVs.
 
 | Component | Purpose |
 | --- | --- |
+| `CameraRig` | Spring camera with zoom, pan, 3D tilt and focus spotlight |
+| `ParallaxDepth` | Perspective grid, dust particles and ambient glow |
+| `LightSweep` | Specular sweep across glass surfaces |
+| `RoleHook` | Typed short prompt, red neon strike, kinetic headline |
+| `RoleBrand` | Logo scale-in, masked EXELYN reveal, light sweep |
+| `RoleLayers` | Receding bad prompt + 3 staggered glass layer cards |
+| `RoleSimulation` | Chat window typing 3 prompt blocks with a moving cursor |
+| `RoleOutput` | Send ripple, sharp answer card, green ready badge, source note |
+| `RoleOutro` | Camera-wrapped Save + Follow CTA |
 | `LaptopMockup` | Laptop bezel/screen for terminal or browser demos |
 | `PhoneMockup` | Smartphone bezel for mobile tips |
 | `AnimatedTerminal` | Typewriter prompt, pending/running/done log rows |
 | `BrowserWindow` | Glass browser chrome with URL pill |
 | `KaraokeCaptions` | Word-synced subtitles with active-word highlight |
 | `GlassCard` | Shared glassmorphism surface |
-
-`LaptopMockup` and `PhoneMockup` are ready for storyboards that need device
-frames; the sample uses the floating browser window for the agent demo.
 
 ---
 
@@ -191,9 +216,10 @@ frames; the sample uses the floating browser window for the agent demo.
   presence at 3.2 kHz, −1.2 dB de-esser at 6.8 kHz, gentle 2.4:1 compression,
   and a −0.45 dBFS limiter before the final mix.
 - BGM: procedurally generated dark ambient bed (55 Hz drone, filtered noise,
-  slow LFO), mixed at 13% with a 2 s fade-out.
-- SFX: `bass_impact_soft`, `brand_whoosh`, `ui_pop`, `typing_fast`,
-  `success_chime` — all synthesized with numpy, so no missing-asset errors.
+  slow LFO), mixed at 12% with a 2 s fade-out.
+- SFX: `bass_impact_soft`, `brand_whoosh`, `glitch_error_soft`,
+  `card_snap_1/2/3`, `typing_fast`, `success_chime`, `ui_pop` — all synthesized
+  with numpy, so no missing-asset errors.
 - Final mix: 48 kHz stereo, loudness-normalised to −14 LUFS / −1.5 dBTP.
 - **License note:** the `Eempostor/F5-TTS-INDO-FINETUNE-V2` checkpoint is
   CC-BY-NC 4.0 (non-commercial). Clear commercial use with the model author or
@@ -205,12 +231,12 @@ frames; the sample uses the floating browser window for the agent demo.
 
 | Scene | Time | Visual |
 | --- | --- | --- |
-| Hook | 0.15–4.17 s | Chatbot card, red X, “BUKAN SEKADAR CHATBOT!” |
-| Brand | 4.17–8.83 s | Origami logo above EXELYN, glass card with light sweep |
-| Concept | 8.83–24.03 s | Chatbot vs AI Agent flow (Tujuan → Rencana → Buka Tools → Selesai) |
-| Simulation | 24.03–36.01 s | Agent window types the prompt, 3 tasks complete, cheapest fare + calendar |
-| Tools | 36.01–41.56 s | OpenHands, CrewAI, AutoGPT cards with source note |
-| Outro | 41.56–49.21 s | Logo, Save + Follow buttons animate, “SIMPAN & FOLLOW EXELYN” |
+| Hook | 0.15–5.75 s | Typed “buatin caption jualan”, red X, kinetic “STOP NANYA AI KAYAK DI GOOGLE!” |
+| Brand | 5.75–10.06 s | Logo scale-in, masked EXELYN reveal, glass card light sweep |
+| Layers | 10.06–20.51 s | Bad prompt blurs away, 3 cards snap in: Peran / Konteks / Batasan |
+| Simulation | 20.51–31.59 s | Chat window types the 3 prompt blocks, cursor pans, Send ripples |
+| Output | 31.59–36.19 s | Sharp 3-sentence answer, green “OUTPUT TAJAM & SIAP PAKAI”, source note |
+| Outro | 36.19–41.66 s | Logo frame, Save + Follow auto-click, “SIMPAN & FOLLOW EXELYN” |
 
 ---
 

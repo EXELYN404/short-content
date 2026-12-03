@@ -6,6 +6,12 @@ import {ConceptCompare} from './scenes/ConceptCompare';
 import {AgentSimulation} from './scenes/AgentSimulation';
 import {ToolsGrid} from './scenes/ToolsGrid';
 import {OutroCTA} from './scenes/OutroCTA';
+import {RoleHook} from './scenes/RoleHook';
+import {RoleBrand} from './scenes/RoleBrand';
+import {RoleLayers} from './scenes/RoleLayers';
+import {RoleSimulation} from './scenes/RoleSimulation';
+import {RoleOutput} from './scenes/RoleOutput';
+import {RoleOutro} from './scenes/RoleOutro';
 
 export const SceneRenderer: React.FC<{scene: SceneData; hasLogo?: boolean}> = ({scene, hasLogo = false}) => {
   switch (scene.component) {
@@ -21,6 +27,18 @@ export const SceneRenderer: React.FC<{scene: SceneData; hasLogo?: boolean}> = ({
       return <ToolsGrid scene={scene} />;
     case 'OutroCTA':
       return <OutroCTA scene={scene} hasLogo={hasLogo} />;
+    case 'RoleHook':
+      return <RoleHook scene={scene} />;
+    case 'RoleBrand':
+      return <RoleBrand scene={scene} hasLogo={hasLogo} />;
+    case 'RoleLayers':
+      return <RoleLayers scene={scene} />;
+    case 'RoleSimulation':
+      return <RoleSimulation scene={scene} />;
+    case 'RoleOutput':
+      return <RoleOutput scene={scene} />;
+    case 'RoleOutro':
+      return <RoleOutro scene={scene} hasLogo={hasLogo} />;
     default:
       return null;
   }
