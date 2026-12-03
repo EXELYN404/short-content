@@ -1,16 +1,16 @@
 {
   "meta": {
     "title": "Apa Itu AI Agent? Penjelasan Simpel untuk Pemula",
-    "slug": "exelyn_ai_agent_v2",
+    "slug": "exelyn_ai_agent_v3",
     "fps": 60,
     "width": 1080,
     "height": 1920,
     "tailSeconds": 0.9,
     "bgmVolume": 0.13,
     "bgmFadeOutSeconds": 2.0,
-    "voice": "id-ID-ArdiNeural",
-    "rate": "+11%",
-    "pitch": "+4Hz"
+    "voice": "f5-tts:Eempostor/F5-TTS-INDO-FINETUNE-V2",
+    "rate": "1.05x",
+    "pitch": "reference"
   },
   "scenes": [
     {

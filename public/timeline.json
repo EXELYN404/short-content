@@ -1,24 +1,26 @@
 {
-  "duration": 49.992,
-  "totalDuration": 50.892,
+  "engine": "f5-tts",
+  "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
+  "duration": 48.312,
+  "totalDuration": 49.212,
   "fps": 60,
-  "totalFrames": 3054,
+  "totalFrames": 2953,
   "bgmVolume": 0.13,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
     {
       "id": "hook",
       "component": "HookChat",
-      "start": 0.0,
-      "end": 4.15,
-      "startFrame": 0,
-      "endFrame": 249,
+      "start": 0.15,
+      "end": 4.167,
+      "startFrame": 9,
+      "endFrame": 250,
       "cues": {
         "reveal": {
-          "start": 1.548,
-          "end": 4.15,
-          "startFrame": 93,
-          "endFrame": 249
+          "start": 1.33,
+          "end": 4.167,
+          "startFrame": 80,
+          "endFrame": 250
         }
       },
       "props": {
@@ -31,16 +33,16 @@
     {
       "id": "brand",
       "component": "BrandIntro",
-      "start": 4.15,
-      "end": 9.297,
-      "startFrame": 249,
-      "endFrame": 558,
+      "start": 4.167,
+      "end": 8.826,
+      "startFrame": 250,
+      "endFrame": 530,
       "cues": {
         "brand": {
-          "start": 4.2,
-          "end": 9.297,
-          "startFrame": 252,
-          "endFrame": 558
+          "start": 4.167,
+          "end": 8.826,
+          "startFrame": 250,
+          "endFrame": 530
         }
       },
       "props": {
@@ -52,40 +54,40 @@
     {
       "id": "concept",
       "component": "ConceptCompare",
-      "start": 9.297,
-      "end": 24.311,
-      "startFrame": 558,
-      "endFrame": 1459,
+      "start": 8.826,
+      "end": 24.028,
+      "startFrame": 530,
+      "endFrame": 1442,
       "cues": {
         "chatbot": {
-          "start": 15.867,
-          "end": 19.167,
-          "startFrame": 952,
-          "endFrame": 1150
+          "start": 15.206,
+          "end": 18.939,
+          "startFrame": 912,
+          "endFrame": 1136
         },
         "agent": {
-          "start": 19.167,
-          "end": 20.777,
-          "startFrame": 1150,
-          "endFrame": 1247
+          "start": 18.939,
+          "end": 20.406,
+          "startFrame": 1136,
+          "endFrame": 1224
         },
         "plan": {
-          "start": 20.777,
-          "end": 21.993,
-          "startFrame": 1247,
-          "endFrame": 1320
+          "start": 20.406,
+          "end": 21.726,
+          "startFrame": 1224,
+          "endFrame": 1304
         },
         "execute": {
-          "start": 21.993,
-          "end": 22.973,
-          "startFrame": 1320,
-          "endFrame": 1378
+          "start": 21.726,
+          "end": 22.726,
+          "startFrame": 1304,
+          "endFrame": 1364
         },
         "finish": {
-          "start": 22.973,
-          "end": 24.311,
-          "startFrame": 1378,
-          "endFrame": 1459
+          "start": 22.726,
+          "end": 24.028,
+          "startFrame": 1364,
+          "endFrame": 1442
         }
       },
       "props": {
@@ -106,40 +108,40 @@
     {
       "id": "simulation",
       "component": "AgentSimulation",
-      "start": 24.311,
-      "end": 36.583,
-      "startFrame": 1459,
-      "endFrame": 2195,
+      "start": 24.028,
+      "end": 36.007,
+      "startFrame": 1442,
+      "endFrame": 2160,
       "cues": {
         "prompt": {
-          "start": 25.284,
-          "end": 30.698,
-          "startFrame": 1517,
-          "endFrame": 1842
+          "start": 24.628,
+          "end": 30.768,
+          "startFrame": 1478,
+          "endFrame": 1846
         },
         "browser": {
-          "start": 30.698,
-          "end": 32.061,
-          "startFrame": 1842,
-          "endFrame": 1924
+          "start": 30.768,
+          "end": 31.828,
+          "startFrame": 1846,
+          "endFrame": 1910
         },
         "compare": {
-          "start": 32.061,
-          "end": 33.187,
-          "startFrame": 1924,
-          "endFrame": 1991
+          "start": 31.828,
+          "end": 32.748,
+          "startFrame": 1910,
+          "endFrame": 1965
         },
         "calendar": {
-          "start": 33.187,
-          "end": 34.257,
-          "startFrame": 1991,
-          "endFrame": 2055
+          "start": 32.748,
+          "end": 33.968,
+          "startFrame": 1965,
+          "endFrame": 2038
         },
         "done": {
-          "start": 34.257,
-          "end": 36.583,
-          "startFrame": 2055,
-          "endFrame": 2195
+          "start": 33.968,
+          "end": 36.007,
+          "startFrame": 2038,
+          "endFrame": 2160
         }
       },
       "props": {
@@ -156,28 +158,28 @@
     {
       "id": "tools",
       "component": "ToolsGrid",
-      "start": 36.583,
-      "end": 43.173,
-      "startFrame": 2195,
-      "endFrame": 2590,
+      "start": 36.007,
+      "end": 41.564,
+      "startFrame": 2160,
+      "endFrame": 2494,
       "cues": {
         "openhands": {
-          "start": 39.685,
-          "end": 40.417,
-          "startFrame": 2381,
-          "endFrame": 2425
+          "start": 39.647,
+          "end": 40.097,
+          "startFrame": 2379,
+          "endFrame": 2406
         },
         "crewai": {
-          "start": 40.417,
-          "end": 41.543,
-          "startFrame": 2425,
-          "endFrame": 2493
+          "start": 40.097,
+          "end": 40.597,
+          "startFrame": 2406,
+          "endFrame": 2436
         },
         "autogpt": {
-          "start": 41.543,
-          "end": 43.173,
-          "startFrame": 2493,
-          "endFrame": 2590
+          "start": 40.597,
+          "end": 41.564,
+          "startFrame": 2436,
+          "endFrame": 2494
         }
       },
       "props": {
@@ -206,22 +208,22 @@
     {
       "id": "outro",
       "component": "OutroCTA",
-      "start": 43.173,
-      "end": 50.892,
-      "startFrame": 2590,
-      "endFrame": 3054,
+      "start": 41.564,
+      "end": 49.212,
+      "startFrame": 2494,
+      "endFrame": 2953,
       "cues": {
         "save": {
-          "start": 45.586,
-          "end": 46.52,
-          "startFrame": 2735,
-          "endFrame": 2791
+          "start": 43.124,
+          "end": 44.564,
+          "startFrame": 2587,
+          "endFrame": 2674
         },
         "follow": {
-          "start": 46.52,
-          "end": 50.892,
-          "startFrame": 2791,
-          "endFrame": 3054
+          "start": 44.564,
+          "end": 49.212,
+          "startFrame": 2674,
+          "endFrame": 2953
         }
       },
       "props": {
@@ -238,43 +240,43 @@
   "sfx": [
     {
       "file": "bass_impact_soft.wav",
-      "time": 0.0,
+      "time": 0.15,
       "gain": 0.55,
       "scene": "hook"
     },
     {
       "file": "brand_whoosh.wav",
-      "time": 4.15,
+      "time": 4.167,
       "gain": 0.5,
       "scene": "brand"
     },
     {
       "file": "ui_pop.wav",
-      "time": 9.297,
+      "time": 8.826,
       "gain": 0.45,
       "scene": "concept"
     },
     {
       "file": "typing_fast.wav",
-      "time": 24.311,
+      "time": 24.028,
       "gain": 0.4,
       "scene": "simulation"
     },
     {
       "file": "success_chime.wav",
-      "time": 34.257,
+      "time": 33.968,
       "gain": 0.55,
       "scene": "simulation"
     },
     {
       "file": "ui_pop.wav",
-      "time": 36.583,
+      "time": 36.007,
       "gain": 0.45,
       "scene": "tools"
     },
     {
       "file": "ui_pop.wav",
-      "time": 43.173,
+      "time": 41.564,
       "gain": 0.35,
       "scene": "outro"
     }

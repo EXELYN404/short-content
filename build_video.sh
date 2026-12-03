@@ -3,9 +3,10 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-SLUG="${SLUG:-exelyn_ai_agent_v2}"
+SLUG="${SLUG:-exelyn_ai_agent_v3}"
 BROWSER_EXECUTABLE="${BROWSER_EXECUTABLE:-/usr/bin/chromium}"
 CONCURRENCY="${CONCURRENCY:-4}"
+TTS_PYTHON="${TTS_PYTHON:-.venv-tts/bin/python}"
 CRF="${CRF:-18}"
 
 for bin in python3 ffmpeg ffprobe node npx; do
@@ -17,8 +18,15 @@ done
 
 mkdir -p output public/audio public/sfx
 
-echo "==> [1/4] Generating Indonesian voiceover + word timestamps"
-python3 scripts/generate_audio.py
+if [ ! -x "$TTS_PYTHON" ]; then
+  echo "ERROR: $TTS_PYTHON not found. Run: uv venv --python 3.11 .venv-tts && uv pip install --python .venv-tts/bin/python -r requirements-tts.txt" >&2
+  exit 1
+fi
+
+echo "==> [1/4] Generating F5-TTS voiceover + Whisper word timestamps"
+AUDIO_ARGS=""
+if [ "${F5_REUSE:-0}" = "1" ]; then AUDIO_ARGS="--reuse"; fi
+"$TTS_PYTHON" scripts/generate_audio.py $AUDIO_ARGS
 
 echo "==> [2/4] Synthesizing SFX + ambient bed"
 python3 scripts/generate_sfx.py

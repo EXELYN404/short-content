@@ -1,0 +1,8 @@
+# F5-TTS voice engine (Python 3.11 virtualenv)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
+torchaudio==2.5.1+cpu
+f5-tts>=1.2.0
+faster-whisper>=1.2.0
+soundfile>=0.12.1
+numpy<2

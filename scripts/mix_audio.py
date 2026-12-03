@@ -49,7 +49,8 @@ def main() -> None:
     filters.append(
         "".join(mix_labels)
         + f"amix=inputs={len(mix_labels)}:normalize=0:duration=longest,"
-        + f"atrim=0:{total:.3f},loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[out]"
+        + f"atrim=0:{total:.3f},loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,"
+        + f"asetpts=N/SR/TB,apad=pad_dur=0.5,atrim=0:{total:.3f}[out]"
     )
 
     OUT.parent.mkdir(parents=True, exist_ok=True)

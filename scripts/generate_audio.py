@@ -1,35 +1,34 @@
 #!/usr/bin/env python3
-"""Generate Indonesian male voiceover + word-level captions + scene timeline.
+"""Generate the Indonesian voiceover with F5-TTS and word timestamps.
 
-Pipeline contract:
-  input/script.txt       -> public/voiceover.mp3
-  input/storyboard.json  -> public/captions.json
-                         -> public/timeline.json
-                         -> public/video-data.json
-
-Timing is never hard-coded: every scene boundary and SFX cue is anchored to the
-words edge-tts actually spoke, so video and narration stay in sync.
+F5-TTS has no native word timestamps, so each generated scene is transcribed
+with faster-whisper and the recognized words are aligned back to the script.
+Scene boundaries come from the concatenation itself, never from guessing.
 """
 from __future__ import annotations
 
 import argparse
-import asyncio
 import difflib
 import json
+import os
 import re
 import subprocess
 import sys
+import time
 import unicodedata
 from pathlib import Path
 from typing import Any
 
-import edge_tts
-
 ROOT = Path(__file__).resolve().parent.parent
-TICKS_PER_SECOND = 10_000_000  # edge-tts WordBoundary offsets are 100 ns ticks
+F5_MODEL_ID = "Eempostor/F5-TTS-INDO-FINETUNE-V2"
+DEFAULT_CKPT = ROOT / "models" / "F5-TTS-INDO-FINETUNE-V2" / "f5_tts_indo_v2.pt"
+DEFAULT_VOCAB = ROOT / "models" / "F5-TTS-INDO-FINETUNE-V2" / "vocab.txt"
+DEFAULT_REF_AUDIO = ROOT / "input" / "ref" / "ref_voice.wav"
+REF_TEXT = (
+    "Eh, guys, gua udah sampai nih di hotel di hari kedua lagi ngerjain "
+    "beberapa hal, lagi upload-upload video YouTube."
+)
 
-# Podcast-style voice chain: clean low rumble, add warmth/presence, tame peaks,
-# and de-ess the 6-7 kHz band without making the narration sound processed.
 VOICE_FILTER = (
     "highpass=f=70,"
     "equalizer=f=170:t=q:w=1.0:g=2.2,"
@@ -67,7 +66,6 @@ def find_phrase(words: list[dict[str, Any]], phrase: str, start_at: int = 0) -> 
         if haystack[i : i + len(needle)] == needle:
             return i
 
-    # TTS occasionally merges or drops a token; accept a near match.
     best_score = 0.0
     best_index: int | None = None
     span = len(needle)
@@ -82,8 +80,27 @@ def find_phrase(words: list[dict[str, Any]], phrase: str, start_at: int = 0) -> 
     return None
 
 
+def probe_duration(path: Path) -> float:
+    out = subprocess.run(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "default=noprint_wrappers=1:nokey=1",
+            str(path),
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    return round(float(out), 3)
+
+
 def polish_voice(raw_path: Path, out_path: Path) -> None:
-    """Apply the podcast voice chain while keeping edge-tts timing intact."""
+    """Apply the podcast voice chain while preserving the generated timing."""
     cmd = [
         "ffmpeg",
         "-y",
@@ -101,104 +118,190 @@ def polish_voice(raw_path: Path, out_path: Path) -> None:
         "192k",
         str(out_path),
     ]
-    try:
-        subprocess.run(cmd, check=True, capture_output=True, text=True)
-        log(f"voice polish: {VOICE_FILTER}")
-        raw_path.unlink(missing_ok=True)
-    except Exception as exc:
-        log(f"voice polish failed ({exc}); keeping raw voiceover")
-        raw_path.replace(out_path)
+    subprocess.run(cmd, check=True, capture_output=True, text=True)
+    log(f"voice polish: {VOICE_FILTER}")
 
 
-def probe_duration(path: Path) -> float:
-    try:
-        out = subprocess.run(
-            [
-                "ffprobe",
-                "-v",
-                "error",
-                "-show_entries",
-                "format=duration",
-                "-of",
-                "default=noprint_wrappers=1:nokey=1",
-                str(path),
-            ],
-            check=True,
-            capture_output=True,
-            text=True,
-        ).stdout.strip()
-        return round(float(out), 3)
-    except Exception as exc:  # pragma: no cover - ffprobe should exist in CI image
-        log(f"ffprobe failed ({exc}); falling back to word timings")
-        return 0.0
+def split_sentences(text: str) -> list[str]:
+    parts = re.split(r"(?<=[.!?])\s+", text.strip())
+    return [part.strip() for part in parts if part.strip()]
 
 
-async def synthesize(text: str, voice: str, rate: str, pitch: str, out_path: Path) -> list[dict[str, Any]]:
-    last_error: Exception | None = None
-    for attempt in range(1, 4):
-        try:
-            communicate = edge_tts.Communicate(
-                text,
-                voice,
-                rate=rate,
-                pitch=pitch,
-                boundary="WordBoundary",
-            )
-            audio = bytearray()
-            words: list[dict[str, Any]] = []
-            async for chunk in communicate.stream():
-                if chunk["type"] == "audio":
-                    audio.extend(chunk["data"])
-                elif chunk["type"] == "WordBoundary":
-                    start = chunk["offset"] / TICKS_PER_SECOND
-                    duration = chunk["duration"] / TICKS_PER_SECOND
-                    text_value = str(chunk["text"]).strip()
-                    if text_value:
-                        words.append({"text": text_value, "start": round(start, 3), "end": round(start + duration, 3)})
-            if not audio:
-                raise RuntimeError("edge-tts returned no audio")
-            out_path.parent.mkdir(parents=True, exist_ok=True)
-            out_path.write_bytes(bytes(audio))
-            return words
-        except Exception as exc:
-            last_error = exc
-            log(f"TTS attempt {attempt} failed: {exc}")
-            await asyncio.sleep(2 * attempt)
-    raise RuntimeError(f"edge-tts failed after 3 attempts: {last_error}")
+def trim_silence(samples: Any, sr: int, threshold: float = 0.006, pad: float = 0.04) -> Any:
+    import numpy as np
+
+    if samples.ndim > 1:
+        samples = samples.mean(axis=1)
+    index = np.where(np.abs(samples) > threshold)[0]
+    if len(index) == 0:
+        return samples
+    start = max(0, int(index[0] - pad * sr))
+    end = min(len(samples), int(index[-1] + pad * sr))
+    return samples[start:end].astype("float32")
 
 
-def attach_punctuation(words: list[dict[str, Any]], script: str) -> list[dict[str, Any]]:
-    """edge-tts word events drop punctuation; re-attach it from the script.
+def concat_with_gap(parts: list[Any], gap_seconds: float, sr: int) -> Any:
+    import numpy as np
 
-    Punctuation is what lets the caption chunker break on real sentence ends.
+    gap = np.zeros(int(gap_seconds * sr), dtype="float32")
+    out: list[Any] = []
+    for i, part in enumerate(parts):
+        out.append(part)
+        if i < len(parts) - 1:
+            out.append(gap)
+    return np.concatenate(out)
+
+
+def align_scene_words(script_text: str, asr_words: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Align ASR word times to the exact script tokens.
+
+    Whisper may spell AI as "EI" or Exelyn as "excellent". Matching blocks give
+    reliable anchors; unmatched tokens are interpolated between their neighbors
+    so the displayed text always comes from the script, not the ASR transcript.
     """
-    tokens = script.split()
-    cursor = 0
-    for word in words:
-        target = normalize_word(word["text"])
-        if not target:
-            continue
-        probe = cursor
-        found = None
-        while probe < min(len(tokens), cursor + 8):
-            if normalize_word(tokens[probe]) == target:
-                found = probe
-                break
-            probe += 1
-        if found is None:
-            continue
-        suffix = re.search(r"[.?!,;:]+$", tokens[found])
-        if suffix:
-            word["text"] = word["text"] + suffix.group(0)
-        cursor = found + 1
-    return words
+    tokens = script_text.split()
+    if not tokens:
+        return []
+    if not asr_words:
+        return [{"text": t, "start": 0.0, "end": 0.2} for t in tokens]
+
+    script_norm = [normalize_word(t) for t in tokens]
+    asr_norm = [normalize_word(w["text"]) for w in asr_words]
+    times: list[tuple[float, float] | None] = [None] * len(tokens)
+
+    matcher = difflib.SequenceMatcher(None, script_norm, asr_norm, autojunk=False)
+    for a, b, size in matcher.get_matching_blocks():
+        for k in range(size):
+            if a + k < len(tokens) and b + k < len(asr_words):
+                times[a + k] = (float(asr_words[b + k]["start"]), float(asr_words[b + k]["end"]))
+
+    known = [i for i, value in enumerate(times) if value is not None]
+    if not known:
+        start = float(asr_words[0]["start"])
+        end = float(asr_words[-1]["end"])
+        step = max(0.08, (end - start) / max(1, len(tokens)))
+        for i in range(len(tokens)):
+            times[i] = (start + i * step, start + (i + 1) * step)
+    else:
+        first = known[0]
+        first_start = times[first][0]  # type: ignore[index]
+        weights = [max(1, len(normalize_word(t))) for t in tokens[:first]]
+        total = sum(weights) or 1
+        cursor = 0.0
+        for i in range(first):
+            span = (first_start - cursor) * weights[i] / total
+            times[i] = (cursor, cursor + span)
+            cursor += span
+
+        for left, right in zip(known, known[1:]):
+            left_end = times[left][1]  # type: ignore[index]
+            right_start = times[right][0]  # type: ignore[index]
+            gap_tokens = list(range(left + 1, right))
+            weights = [max(1, len(normalize_word(tokens[i]))) for i in gap_tokens]
+            total = sum(weights) or 1
+            cursor = left_end
+            for i, weight in zip(gap_tokens, weights):
+                span = max(0.0, (right_start - left_end)) * weight / total
+                times[i] = (cursor, cursor + span)
+                cursor += span
+
+        last = known[-1]
+        last_end = times[last][1]  # type: ignore[index]
+        tail_end = max(last_end + 0.4, float(asr_words[-1]["end"]))
+        remaining = list(range(last + 1, len(tokens)))
+        weights = [max(1, len(normalize_word(tokens[i]))) for i in remaining]
+        total = sum(weights) or 1
+        cursor = last_end
+        for i, weight in zip(remaining, weights):
+            span = (tail_end - last_end) * weight / total
+            times[i] = (cursor, cursor + span)
+            cursor += span
+
+    result: list[dict[str, Any]] = []
+    previous_end = 0.0
+    for token, value in zip(tokens, times):
+        start, end = value if value is not None else (previous_end, previous_end + 0.2)
+        start = max(start, previous_end)
+        end = max(end, start + 0.08)
+        result.append({"text": token, "start": round(start, 3), "end": round(end, 3)})
+        previous_end = end
+    return result
 
 
-def fallback_start(narration: str, script: str, duration: float) -> float:
-    index = script.find(narration[:40])
-    if index < 0:
-        return 0.0
-    return duration * (index / max(1, len(script)))
+def load_f5(args: argparse.Namespace) -> Any:
+    from f5_tts.api import F5TTS
+
+    log(f"loading F5-TTS {F5_MODEL_ID} on {args.device}")
+    return F5TTS(
+        model="F5TTS_v1_Base",
+        ckpt_file=str(args.ckpt),
+        vocab_file=str(args.vocab),
+        device=args.device,
+    )
+
+
+def load_whisper(args: argparse.Namespace) -> Any:
+    from faster_whisper import WhisperModel
+
+    download_root = ROOT / "models" / "whisper"
+    download_root.mkdir(parents=True, exist_ok=True)
+    log(f"loading faster-whisper '{args.whisper_model}' on cpu (int8)")
+    return WhisperModel(
+        args.whisper_model,
+        device="cpu",
+        compute_type="int8",
+        download_root=str(download_root),
+    )
+
+
+def generate_sentence(f5: Any, text: str, path: Path, args: argparse.Namespace) -> Any:
+    import soundfile as sf
+
+    started = time.time()
+    f5.infer(
+        ref_file=str(args.ref_audio),
+        ref_text=args.ref_text,
+        gen_text=text,
+        nfe_step=args.nfe_step,
+        speed=args.speed,
+        seed=args.seed,
+        file_wave=str(path),
+        show_info=lambda *a, **k: None,
+    )
+    samples, sr = sf.read(path, dtype="float32", always_2d=False)
+    samples = trim_silence(samples, sr)
+    sf.write(path, samples, sr, subtype="PCM_16")
+    log(f"  sentence {path.stem}: {len(text)} chars -> {len(samples)/sr:.2f}s in {time.time()-started:.1f}s")
+    return samples, sr
+
+
+def transcribe_scene(whisper: Any, path: Path, prompt: str) -> list[dict[str, Any]]:
+    def collect(segments: Any) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
+        for segment in segments:
+            for word in segment.words or []:
+                text = str(word.word).strip()
+                if text:
+                    out.append({"text": text, "start": float(word.start), "end": float(word.end)})
+        return out
+
+    attempts = [
+        {"vad_filter": False, "beam_size": 5, "condition_on_previous_text": False},
+        {"vad_filter": True, "beam_size": 5, "condition_on_previous_text": False},
+        {"vad_filter": False, "beam_size": 1, "condition_on_previous_text": True},
+    ]
+    target = max(3, int(len(prompt.split()) * 0.5))
+    best: list[dict[str, Any]] = []
+    for options in attempts:
+        segments, _info = whisper.transcribe(
+            str(path), language="id", word_timestamps=True, **options
+        )
+        words = collect(segments)
+        if len(words) > len(best):
+            best = words
+        if len(best) >= target:
+            break
+    return best
 
 
 def build_timeline(
@@ -206,6 +309,7 @@ def build_timeline(
     storyboard: dict[str, Any],
     words: list[dict[str, Any]],
     duration: float,
+    scene_starts: list[float] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     meta = storyboard["meta"]
     fps = int(meta["fps"])
@@ -213,35 +317,41 @@ def build_timeline(
     total_duration = round(duration + tail, 3)
     total_frames = int(round(total_duration * fps))
 
-    haystack = [normalize_word(w["text"]) for w in words]
     scenes_cfg = storyboard["scenes"]
     scene_ranges: list[tuple[int, int]] = []
     word_starts: list[int] = []
-    search_from = 0
     starts: list[float] = []
 
-    for index, scene in enumerate(scenes_cfg):
-        if index == 0:
-            start = 0.0
-            match = 0
-        else:
-            match = find_phrase(words, scene["narration"], search_from)
-            if match is None:
-                start = fallback_start(scene["narration"], script, duration)
-                log(f"scene '{scene['id']}' phrase not matched; proportional fallback {start:.2f}s")
+    if scene_starts is not None:
+        starts = [round(float(value), 3) for value in scene_starts]
+    else:
+        search_from = 0
+        for index, scene in enumerate(scenes_cfg):
+            if index == 0:
+                start = 0.0
+                match = 0
             else:
-                start = max(0.0, words[match]["start"] - 0.05)
-            if starts and start <= starts[-1] + 0.6:
-                start = starts[-1] + 0.6
-            start = min(start, duration - 0.4)
-        starts.append(round(start, 3))
-        search_from = max(0, match)
-        if match is None:
-            match = next((i for i, w in enumerate(words) if w["start"] >= start), len(words) - 1)
-        word_starts.append(match)
+                match = find_phrase(words, scene["narration"], search_from)
+                if match is None:
+                    index_in_script = script.find(scene["narration"][:40])
+                    start = duration * (max(0, index_in_script) / max(1, len(script)))
+                    log(f"scene '{scene['id']}' phrase not matched; proportional fallback {start:.2f}s")
+                else:
+                    start = max(0.0, words[match]["start"] - 0.05)
+                if starts and start <= starts[-1] + 0.6:
+                    start = starts[-1] + 0.6
+                start = min(start, duration - 0.4)
+            starts.append(round(start, 3))
+            search_from = max(0, match)
 
-    for index, scene in enumerate(scenes_cfg):
-        start = starts[index]
+    for start in starts:
+        index = next(
+            (i for i, word in enumerate(words) if word["start"] >= start - 0.02),
+            max(0, len(words) - 1),
+        )
+        word_starts.append(index)
+
+    for index, start in enumerate(starts):
         end = starts[index + 1] if index + 1 < len(starts) else total_duration
         if index + 1 < len(starts) and end <= start:
             end = start + 0.8
@@ -273,10 +383,7 @@ def build_timeline(
                 cue_start = scene_start + ratio * max(0.5, scene_end - scene_start)
                 log(f"cue '{cue['id']}' not matched in words; proportional {cue_start:.2f}s")
             resolved.append(
-                {
-                    "id": cue["id"],
-                    "start": round(max(scene_start, min(cue_start, scene_end - 0.2)), 3),
-                }
+                {"id": cue["id"], "start": round(max(scene_start, min(cue_start, scene_end - 0.2)), 3)}
             )
 
         resolved.sort(key=lambda item: item["start"])
@@ -362,7 +469,8 @@ def chunk_captions(words: list[dict[str, Any]], duration: float, fps: int) -> li
             word_end = chunk["words"][j + 1]["start"] if j + 1 < len(chunk["words"]) else chunk["end"]
             word["endFrame"] = int(round(word_end * fps))
         chunk["words"] = [
-            {"text": w["text"], "startFrame": w["startFrame"], "endFrame": w["endFrame"]} for w in chunk["words"]
+            {"text": w["text"], "startFrame": w["startFrame"], "endFrame": w["endFrame"]}
+            for w in chunk["words"]
         ]
     return chunks
 
@@ -372,41 +480,126 @@ def main() -> None:
     parser.add_argument("--script", default=str(ROOT / "input" / "script.txt"))
     parser.add_argument("--storyboard", default=str(ROOT / "input" / "storyboard.json"))
     parser.add_argument("--out", default=str(ROOT / "public" / "voiceover.mp3"))
+    parser.add_argument("--ckpt", default=str(DEFAULT_CKPT))
+    parser.add_argument("--vocab", default=str(DEFAULT_VOCAB))
+    parser.add_argument("--ref-audio", default=str(DEFAULT_REF_AUDIO))
+    parser.add_argument("--ref-text", default=REF_TEXT)
+    parser.add_argument("--nfe-step", type=int, default=int(os.getenv("F5_NFE_STEP", "16")))
+    parser.add_argument("--speed", type=float, default=float(os.getenv("F5_SPEED", "1.05")))
+    parser.add_argument("--seed", type=int, default=int(os.getenv("F5_SEED", "20261203")))
+    parser.add_argument("--whisper-model", default=os.getenv("WHISPER_MODEL", "small"))
+    parser.add_argument("--device", default=os.getenv("F5_DEVICE", "cpu"))
+    parser.add_argument("--reuse", action="store_true", help="reuse already generated sentence WAVs")
     args = parser.parse_args()
+
+    import numpy as np
+    import soundfile as sf
 
     script = re.sub(r"\s+", " ", Path(args.script).read_text(encoding="utf-8")).strip()
     storyboard = json.loads(Path(args.storyboard).read_text(encoding="utf-8"))
     meta = storyboard["meta"]
     fps = int(meta["fps"])
+    out_path = Path(args.out)
+    audio_dir = ROOT / "public" / "audio"
+    audio_dir.mkdir(parents=True, exist_ok=True)
 
     missing = [scene["id"] for scene in storyboard["scenes"] if scene["narration"] not in script]
     if missing:
         log(f"WARNING: narration text not found verbatim in script: {missing}")
 
-    out_path = Path(args.out)
-    raw_path = out_path.with_name(f"{out_path.stem}_raw{out_path.suffix}")
-    log(f"synthesizing {len(script)} chars with {meta['voice']} (rate {meta['rate']}, pitch {meta.get('pitch', '+0Hz')})")
-    words = asyncio.run(synthesize(script, meta["voice"], meta["rate"], meta.get("pitch", "+0Hz"), raw_path))
-    words = attach_punctuation(words, script)
-    polish_voice(raw_path, out_path)
+    f5 = load_f5(args)
+    whisper = load_whisper(args)
 
-    duration = probe_duration(out_path) or (words[-1]["end"] if words else 0.0)
-    log(f"voiceover: {out_path.relative_to(ROOT)} ({duration:.2f}s, {len(words)} words)")
+    sr = 24000
+    sentence_gap = float(os.getenv("F5_SENTENCE_GAP", "0.22"))
+    scene_gap = float(os.getenv("F5_SCENE_GAP", "0.38"))
+    lead_in = float(os.getenv("F5_LEAD_IN", "0.15"))
+    tail_pad = float(os.getenv("F5_TAIL_PAD", "0.45"))
+
+    scene_audios: list[Any] = []
+    scene_words: list[list[dict[str, Any]]] = []
+
+    for scene in storyboard["scenes"]:
+        sentences = split_sentences(scene["narration"])
+        parts: list[Any] = []
+        log(f"scene '{scene['id']}': {len(sentences)} sentence(s)")
+        for index, sentence in enumerate(sentences):
+            path = audio_dir / f"f5_{scene['id']}_{index:02d}.wav"
+            if args.reuse and path.exists() and path.stat().st_size > 1000:
+                samples, sample_rate = sf.read(path, dtype="float32", always_2d=False)
+                if sample_rate != sr:
+                    raise RuntimeError(f"{path} is {sample_rate} Hz, expected {sr} Hz")
+                log(f"  reuse {path.name} ({len(samples)/sr:.2f}s)")
+            else:
+                samples, sample_rate = generate_sentence(f5, sentence, path, args)
+                if sample_rate != sr:
+                    raise RuntimeError(f"{path} is {sample_rate} Hz, expected {sr} Hz")
+            parts.append(samples)
+
+        scene_audio = concat_with_gap(parts, sentence_gap, sr)
+        scene_path = audio_dir / f"f5_{scene['id']}.wav"
+        sf.write(scene_path, scene_audio, sr, subtype="PCM_16")
+        scene_audios.append(scene_audio)
+
+        asr_words = transcribe_scene(whisper, scene_path, scene["narration"])
+        aligned = align_scene_words(scene["narration"], asr_words)
+        log(f"  whisper words: {len(asr_words)} -> aligned {len(aligned)}")
+        scene_words.append(aligned)
+
+    parts: list[Any] = [np.zeros(int(lead_in * sr), dtype="float32")]
+    scene_starts: list[float] = []
+    cursor = lead_in
+    for scene_audio in scene_audios:
+        scene_starts.append(round(cursor, 3))
+        parts.append(scene_audio)
+        cursor += len(scene_audio) / sr
+        parts.append(np.zeros(int(scene_gap * sr), dtype="float32"))
+        cursor += scene_gap
+    parts.append(np.zeros(int(tail_pad * sr), dtype="float32"))
+    cursor += tail_pad
+
+    raw_path = audio_dir / "voiceover_raw.wav"
+    sf.write(raw_path, np.concatenate(parts), sr, subtype="PCM_16")
+    log(f"raw voiceover: {cursor:.2f}s -> {raw_path.relative_to(ROOT)}")
+    polish_voice(raw_path, out_path)
+    duration = probe_duration(out_path)
+    log(f"voiceover: {out_path.relative_to(ROOT)} ({duration:.2f}s)")
+
+    words: list[dict[str, Any]] = []
+    for scene_start, aligned in zip(scene_starts, scene_words):
+        for word in aligned:
+            words.append(
+                {
+                    "text": word["text"],
+                    "start": round(scene_start + word["start"], 3),
+                    "end": round(scene_start + word["end"], 3),
+                }
+            )
 
     captions = {
-        "voice": meta["voice"],
-        "rate": meta["rate"],
-        "pitch": meta.get("pitch", "+0Hz"),
+        "engine": "f5-tts",
+        "model": F5_MODEL_ID,
+        "ref_audio": str(Path(args.ref_audio).relative_to(ROOT)),
+        "ref_text": args.ref_text,
+        "speed": args.speed,
+        "nfe_step": args.nfe_step,
+        "voice": "F5-TTS-INDO-FINETUNE-V2 (male casual reference)",
+        "rate": f"{args.speed}x",
+        "pitch": "reference",
         "duration": duration,
         "words": [{"text": w["text"], "start": w["start"], "end": w["end"]} for w in words],
     }
-    (ROOT / "public" / "captions.json").write_text(json.dumps(captions, ensure_ascii=False, indent=2), encoding="utf-8")
+    (ROOT / "public" / "captions.json").write_text(
+        json.dumps(captions, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
 
-    scenes, sfx = build_timeline(script, storyboard, words, duration)
+    scenes, sfx = build_timeline(script, storyboard, words, duration, scene_starts)
     total_duration = round(duration + float(meta.get("tailSeconds", 0.9)), 3)
     total_frames = int(round(total_duration * fps))
 
     timeline = {
+        "engine": "f5-tts",
+        "model": F5_MODEL_ID,
         "duration": duration,
         "totalDuration": total_duration,
         "fps": fps,
@@ -416,7 +609,9 @@ def main() -> None:
         "scenes": scenes,
         "sfx": sfx,
     }
-    (ROOT / "public" / "timeline.json").write_text(json.dumps(timeline, ensure_ascii=False, indent=2), encoding="utf-8")
+    (ROOT / "public" / "timeline.json").write_text(
+        json.dumps(timeline, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
 
     video_data = {
         "fps": fps,
@@ -432,7 +627,10 @@ def main() -> None:
                 "component": scene["component"],
                 "startFrame": scene["startFrame"],
                 "endFrame": scene["endFrame"],
-                "cues": {cid: {"startFrame": c["startFrame"], "endFrame": c["endFrame"]} for cid, c in scene["cues"].items()},
+                "cues": {
+                    cid: {"startFrame": c["startFrame"], "endFrame": c["endFrame"]}
+                    for cid, c in scene["cues"].items()
+                },
                 "props": scene["props"],
             }
             for scene in scenes
@@ -448,7 +646,7 @@ def main() -> None:
             f"  {scene['id']:<11} {scene['start']:>6.2f}s -> {scene['end']:>6.2f}s "
             f"(frames {scene['startFrame']}-{scene['endFrame']})"
         )
-    log(f"captions: {len(captions['words'])} words / {len(video_data['captions']['chunks'])} chunks")
+    log(f"captions: {len(words)} words / {len(video_data['captions']['chunks'])} chunks")
     log("sfx: " + ", ".join(f"{item['file']}@{item['time']:.2f}s" for item in sfx))
     log(f"video: {total_frames} frames @ {fps}fps ({total_duration:.2f}s)")
 

@@ -13,8 +13,16 @@ output/*.mp4
 output/*.png
 !output/exelyn_ai_agent_pemula.mp4
 !output/exelyn_ai_agent_v2.mp4
+!output/exelyn_ai_agent_v3.mp4
 
 # Python
 __pycache__/
 *.pyc
 .venv/
+
+# F5-TTS reference clip (downloaded by scripts/setup_f5.sh)
+input/ref/
+
+# F5-TTS model weights and local Python env
+models/
+.venv-tts/
