@@ -1,0 +1,282 @@
+{
+  "duration": 49.728,
+  "totalDuration": 50.628,
+  "fps": 60,
+  "totalFrames": 3038,
+  "bgmVolume": 0.13,
+  "bgmFadeOutSeconds": 2.0,
+  "scenes": [
+    {
+      "id": "hook",
+      "component": "HookChat",
+      "start": 0.0,
+      "end": 3.852,
+      "startFrame": 0,
+      "endFrame": 231,
+      "cues": {
+        "reveal": {
+          "start": 1.163,
+          "end": 3.852,
+          "startFrame": 70,
+          "endFrame": 231
+        }
+      },
+      "props": {
+        "question": "Apa itu AI?",
+        "headlineTop": "BUKAN SEKADAR",
+        "headlineBottom": "CHATBOT!",
+        "badge": "CHATBOT BIASA"
+      }
+    },
+    {
+      "id": "brand",
+      "component": "BrandIntro",
+      "start": 3.852,
+      "end": 8.702,
+      "startFrame": 231,
+      "endFrame": 522,
+      "cues": {
+        "brand": {
+          "start": 3.902,
+          "end": 8.702,
+          "startFrame": 234,
+          "endFrame": 522
+        }
+      },
+      "props": {
+        "brand": "EXELYN",
+        "tagline": "AI & CODING MADE SIMPLE",
+        "kicker": "SELAMAT DATANG DI"
+      }
+    },
+    {
+      "id": "concept",
+      "component": "ConceptCompare",
+      "start": 8.702,
+      "end": 24.337,
+      "startFrame": 522,
+      "endFrame": 1460,
+      "cues": {
+        "chatbot": {
+          "start": 15.139,
+          "end": 18.576,
+          "startFrame": 908,
+          "endFrame": 1115
+        },
+        "agent": {
+          "start": 18.576,
+          "end": 20.278,
+          "startFrame": 1115,
+          "endFrame": 1217
+        },
+        "plan": {
+          "start": 20.278,
+          "end": 21.62,
+          "startFrame": 1217,
+          "endFrame": 1297
+        },
+        "execute": {
+          "start": 21.62,
+          "end": 22.766,
+          "startFrame": 1297,
+          "endFrame": 1366
+        },
+        "finish": {
+          "start": 22.766,
+          "end": 24.337,
+          "startFrame": 1366,
+          "endFrame": 1460
+        }
+      },
+      "props": {
+        "kicker": "HARI INI KITA BAHAS",
+        "title": "AI AGENT",
+        "chatbotTitle": "CHATBOT BIASA",
+        "chatbotLine": "Nunggu perintah → balas teks",
+        "agentTitle": "AI AGENT",
+        "agentLine": "Mikir → Rencana → Eksekusi",
+        "flow": [
+          "TUJUAN",
+          "RENCANA",
+          "BUKA TOOLS",
+          "SELESAI"
+        ]
+      }
+    },
+    {
+      "id": "simulation",
+      "component": "AgentSimulation",
+      "start": 24.337,
+      "end": 36.524,
+      "startFrame": 1460,
+      "endFrame": 2191,
+      "cues": {
+        "prompt": {
+          "start": 25.347,
+          "end": 30.509,
+          "startFrame": 1521,
+          "endFrame": 1831
+        },
+        "browser": {
+          "start": 30.509,
+          "end": 31.898,
+          "startFrame": 1831,
+          "endFrame": 1914
+        },
+        "compare": {
+          "start": 31.898,
+          "end": 33.056,
+          "startFrame": 1914,
+          "endFrame": 1983
+        },
+        "calendar": {
+          "start": 33.056,
+          "end": 34.086,
+          "startFrame": 1983,
+          "endFrame": 2045
+        },
+        "done": {
+          "start": 34.086,
+          "end": 36.524,
+          "startFrame": 2045,
+          "endFrame": 2191
+        }
+      },
+      "props": {
+        "appName": "AI Agent",
+        "url": "exelyn.ai/agent",
+        "prompt": "Cari tiket termurah & jadwalkan",
+        "steps": [
+          "Membuka Browser & Mencari Harga",
+          "Membandingkan Opsi Termurah",
+          "Menyimpan ke Kalender Otomatis"
+        ]
+      }
+    },
+    {
+      "id": "tools",
+      "component": "ToolsGrid",
+      "start": 36.524,
+      "end": 43.401,
+      "startFrame": 2191,
+      "endFrame": 2604,
+      "cues": {
+        "openhands": {
+          "start": 39.757,
+          "end": 40.544,
+          "startFrame": 2385,
+          "endFrame": 2433
+        },
+        "crewai": {
+          "start": 40.544,
+          "end": 41.725,
+          "startFrame": 2433,
+          "endFrame": 2504
+        },
+        "autogpt": {
+          "start": 41.725,
+          "end": 43.401,
+          "startFrame": 2504,
+          "endFrame": 2604
+        }
+      },
+      "props": {
+        "kicker": "COBA GRATIS UNTUK PEMULA",
+        "title": "3 PLATFORM OPEN-SOURCE",
+        "tools": [
+          {
+            "name": "OpenHands",
+            "url": "github.com/All-Hands-AI/OpenHands",
+            "tag": "AGENT SDK"
+          },
+          {
+            "name": "CrewAI",
+            "url": "crewai.com",
+            "tag": "MULTI-AGENT"
+          },
+          {
+            "name": "AutoGPT",
+            "url": "agpt.co",
+            "tag": "AUTONOMOUS"
+          }
+        ],
+        "source": "Sumber: Dokumentasi Resmi OpenHands, CrewAI & AutoGPT"
+      }
+    },
+    {
+      "id": "outro",
+      "component": "OutroCTA",
+      "start": 43.401,
+      "end": 50.628,
+      "startFrame": 2604,
+      "endFrame": 3038,
+      "cues": {
+        "save": {
+          "start": 45.87,
+          "end": 46.912,
+          "startFrame": 2752,
+          "endFrame": 2815
+        },
+        "follow": {
+          "start": 46.912,
+          "end": 50.628,
+          "startFrame": 2815,
+          "endFrame": 3038
+        }
+      },
+      "props": {
+        "brand": "EXELYN",
+        "tagline": "AI & CODING MADE SIMPLE",
+        "headline": "SIMPAN & FOLLOW EXELYN",
+        "saveLabel": "SIMPAN",
+        "followLabel": "FOLLOW",
+        "savedLabel": "TERSIMPAN",
+        "followingLabel": "DIIKUTI"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "file": "bass_impact_soft.wav",
+      "time": 0.0,
+      "gain": 0.55,
+      "scene": "hook"
+    },
+    {
+      "file": "brand_whoosh.wav",
+      "time": 3.852,
+      "gain": 0.5,
+      "scene": "brand"
+    },
+    {
+      "file": "ui_pop.wav",
+      "time": 8.702,
+      "gain": 0.45,
+      "scene": "concept"
+    },
+    {
+      "file": "typing_fast.wav",
+      "time": 24.337,
+      "gain": 0.4,
+      "scene": "simulation"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 34.086,
+      "gain": 0.55,
+      "scene": "simulation"
+    },
+    {
+      "file": "ui_pop.wav",
+      "time": 36.524,
+      "gain": 0.45,
+      "scene": "tools"
+    },
+    {
+      "file": "ui_pop.wav",
+      "time": 43.401,
+      "gain": 0.35,
+      "scene": "outro"
+    }
+  ]
+}

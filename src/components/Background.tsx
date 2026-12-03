@@ -1,0 +1,59 @@
+import React from 'react';
+import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {COLORS} from '../theme';
+
+export const Background: React.FC = () => {
+  const frame = useCurrentFrame();
+  const {durationInFrames} = useVideoConfig();
+  const drift = Math.sin(frame / 90) * 70;
+  const drift2 = Math.cos(frame / 120) * 60;
+  const gridY = (frame * 0.35) % 80;
+  const breathe = interpolate(Math.sin(frame / 70), [-1, 1], [0.55, 1]);
+
+  return (
+    <AbsoluteFill style={{backgroundColor: COLORS.bg}}>
+      <AbsoluteFill
+        style={{
+          backgroundImage: [
+            'linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px)',
+            'linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px)',
+          ].join(','),
+          backgroundSize: '80px 80px',
+          backgroundPosition: `0px ${gridY}px`,
+          maskImage: 'radial-gradient(circle at 50% 42%, black 0%, black 46%, transparent 78%)',
+          WebkitMaskImage: 'radial-gradient(circle at 50% 42%, black 0%, black 46%, transparent 78%)',
+          opacity: 0.7,
+        }}
+      />
+
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(560px 560px at ${50 + drift / 18}% ${26 + drift2 / 40}%, rgba(56,189,248,0.16), transparent 70%)`,
+          opacity: breathe,
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(620px 620px at ${28 + drift2 / 20}% ${78 + drift / 50}%, rgba(167,139,250,0.12), transparent 72%)`,
+          opacity: 0.9,
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          background: 'radial-gradient(900px 620px at 50% 108%, rgba(255,255,255,0.06), transparent 70%)',
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          background: 'radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,0.55) 100%)',
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          background: `linear-gradient(180deg, rgba(5,5,7,0.35) 0%, transparent 18%, transparent 78%, rgba(5,5,7,0.85) 100%)`,
+          opacity: interpolate(frame, [0, durationInFrames], [0.85, 1], {extrapolateRight: 'clamp'}),
+        }}
+      />
+    </AbsoluteFill>
+  );
+};

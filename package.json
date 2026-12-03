@@ -1,0 +1,27 @@
+{
+  "name": "short-content",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fully automated 9:16 YouTube Shorts / Instagram Reels production pipeline (edge-tts + Remotion).",
+  "scripts": {
+    "audio": "python3 scripts/generate_audio.py",
+    "sfx": "python3 scripts/generate_sfx.py",
+    "mix": "python3 scripts/mix_audio.py",
+    "build": "bash build_video.sh",
+    "studio": "remotion studio src/index.ts --browser-executable=/usr/bin/chromium",
+    "render": "remotion render src/index.ts ExelynAIAgent output/exelyn_ai_agent_pemula.mp4 --browser-executable=/usr/bin/chromium",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.548",
+    "@types/react": "^19.2.0",
+    "typescript": "^5.9.0"
+  }
+}

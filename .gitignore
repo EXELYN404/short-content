@@ -1,0 +1,19 @@
+node_modules/
+.remotion/
+.openhands/
+.DS_Store
+
+# Heavy generated audio (re-created by scripts/generate_*.py)
+public/voiceover.mp3
+public/audio/*.wav
+public/sfx/*.wav
+
+# Remotion render output
+output/*.mp4
+output/*.png
+!output/exelyn_ai_agent_pemula.mp4
+
+# Python
+__pycache__/
+*.pyc
+.venv/
