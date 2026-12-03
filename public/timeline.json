@@ -1,8 +1,8 @@
 {
-  "duration": 49.728,
-  "totalDuration": 50.628,
+  "duration": 49.992,
+  "totalDuration": 50.892,
   "fps": 60,
-  "totalFrames": 3038,
+  "totalFrames": 3054,
   "bgmVolume": 0.13,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
@@ -10,15 +10,15 @@
       "id": "hook",
       "component": "HookChat",
       "start": 0.0,
-      "end": 3.852,
+      "end": 4.15,
       "startFrame": 0,
-      "endFrame": 231,
+      "endFrame": 249,
       "cues": {
         "reveal": {
-          "start": 1.163,
-          "end": 3.852,
-          "startFrame": 70,
-          "endFrame": 231
+          "start": 1.548,
+          "end": 4.15,
+          "startFrame": 93,
+          "endFrame": 249
         }
       },
       "props": {
@@ -31,61 +31,61 @@
     {
       "id": "brand",
       "component": "BrandIntro",
-      "start": 3.852,
-      "end": 8.702,
-      "startFrame": 231,
-      "endFrame": 522,
+      "start": 4.15,
+      "end": 9.297,
+      "startFrame": 249,
+      "endFrame": 558,
       "cues": {
         "brand": {
-          "start": 3.902,
-          "end": 8.702,
-          "startFrame": 234,
-          "endFrame": 522
+          "start": 4.2,
+          "end": 9.297,
+          "startFrame": 252,
+          "endFrame": 558
         }
       },
       "props": {
         "brand": "EXELYN",
         "tagline": "AI & CODING MADE SIMPLE",
-        "kicker": "SELAMAT DATANG DI"
+        "kicker": "KENALIN, INI"
       }
     },
     {
       "id": "concept",
       "component": "ConceptCompare",
-      "start": 8.702,
-      "end": 24.337,
-      "startFrame": 522,
-      "endFrame": 1460,
+      "start": 9.297,
+      "end": 24.311,
+      "startFrame": 558,
+      "endFrame": 1459,
       "cues": {
         "chatbot": {
-          "start": 15.139,
-          "end": 18.576,
-          "startFrame": 908,
-          "endFrame": 1115
+          "start": 15.867,
+          "end": 19.167,
+          "startFrame": 952,
+          "endFrame": 1150
         },
         "agent": {
-          "start": 18.576,
-          "end": 20.278,
-          "startFrame": 1115,
-          "endFrame": 1217
+          "start": 19.167,
+          "end": 20.777,
+          "startFrame": 1150,
+          "endFrame": 1247
         },
         "plan": {
-          "start": 20.278,
-          "end": 21.62,
-          "startFrame": 1217,
-          "endFrame": 1297
+          "start": 20.777,
+          "end": 21.993,
+          "startFrame": 1247,
+          "endFrame": 1320
         },
         "execute": {
-          "start": 21.62,
-          "end": 22.766,
-          "startFrame": 1297,
-          "endFrame": 1366
+          "start": 21.993,
+          "end": 22.973,
+          "startFrame": 1320,
+          "endFrame": 1378
         },
         "finish": {
-          "start": 22.766,
-          "end": 24.337,
-          "startFrame": 1366,
-          "endFrame": 1460
+          "start": 22.973,
+          "end": 24.311,
+          "startFrame": 1378,
+          "endFrame": 1459
         }
       },
       "props": {
@@ -106,40 +106,40 @@
     {
       "id": "simulation",
       "component": "AgentSimulation",
-      "start": 24.337,
-      "end": 36.524,
-      "startFrame": 1460,
-      "endFrame": 2191,
+      "start": 24.311,
+      "end": 36.583,
+      "startFrame": 1459,
+      "endFrame": 2195,
       "cues": {
         "prompt": {
-          "start": 25.347,
-          "end": 30.509,
-          "startFrame": 1521,
-          "endFrame": 1831
+          "start": 25.284,
+          "end": 30.698,
+          "startFrame": 1517,
+          "endFrame": 1842
         },
         "browser": {
-          "start": 30.509,
-          "end": 31.898,
-          "startFrame": 1831,
-          "endFrame": 1914
+          "start": 30.698,
+          "end": 32.061,
+          "startFrame": 1842,
+          "endFrame": 1924
         },
         "compare": {
-          "start": 31.898,
-          "end": 33.056,
-          "startFrame": 1914,
-          "endFrame": 1983
+          "start": 32.061,
+          "end": 33.187,
+          "startFrame": 1924,
+          "endFrame": 1991
         },
         "calendar": {
-          "start": 33.056,
-          "end": 34.086,
-          "startFrame": 1983,
-          "endFrame": 2045
+          "start": 33.187,
+          "end": 34.257,
+          "startFrame": 1991,
+          "endFrame": 2055
         },
         "done": {
-          "start": 34.086,
-          "end": 36.524,
-          "startFrame": 2045,
-          "endFrame": 2191
+          "start": 34.257,
+          "end": 36.583,
+          "startFrame": 2055,
+          "endFrame": 2195
         }
       },
       "props": {
@@ -156,28 +156,28 @@
     {
       "id": "tools",
       "component": "ToolsGrid",
-      "start": 36.524,
-      "end": 43.401,
-      "startFrame": 2191,
-      "endFrame": 2604,
+      "start": 36.583,
+      "end": 43.173,
+      "startFrame": 2195,
+      "endFrame": 2590,
       "cues": {
         "openhands": {
-          "start": 39.757,
-          "end": 40.544,
-          "startFrame": 2385,
-          "endFrame": 2433
+          "start": 39.685,
+          "end": 40.417,
+          "startFrame": 2381,
+          "endFrame": 2425
         },
         "crewai": {
-          "start": 40.544,
-          "end": 41.725,
-          "startFrame": 2433,
-          "endFrame": 2504
+          "start": 40.417,
+          "end": 41.543,
+          "startFrame": 2425,
+          "endFrame": 2493
         },
         "autogpt": {
-          "start": 41.725,
-          "end": 43.401,
-          "startFrame": 2504,
-          "endFrame": 2604
+          "start": 41.543,
+          "end": 43.173,
+          "startFrame": 2493,
+          "endFrame": 2590
         }
       },
       "props": {
@@ -206,22 +206,22 @@
     {
       "id": "outro",
       "component": "OutroCTA",
-      "start": 43.401,
-      "end": 50.628,
-      "startFrame": 2604,
-      "endFrame": 3038,
+      "start": 43.173,
+      "end": 50.892,
+      "startFrame": 2590,
+      "endFrame": 3054,
       "cues": {
         "save": {
-          "start": 45.87,
-          "end": 46.912,
-          "startFrame": 2752,
-          "endFrame": 2815
+          "start": 45.586,
+          "end": 46.52,
+          "startFrame": 2735,
+          "endFrame": 2791
         },
         "follow": {
-          "start": 46.912,
-          "end": 50.628,
-          "startFrame": 2815,
-          "endFrame": 3038
+          "start": 46.52,
+          "end": 50.892,
+          "startFrame": 2791,
+          "endFrame": 3054
         }
       },
       "props": {
@@ -244,37 +244,37 @@
     },
     {
       "file": "brand_whoosh.wav",
-      "time": 3.852,
+      "time": 4.15,
       "gain": 0.5,
       "scene": "brand"
     },
     {
       "file": "ui_pop.wav",
-      "time": 8.702,
+      "time": 9.297,
       "gain": 0.45,
       "scene": "concept"
     },
     {
       "file": "typing_fast.wav",
-      "time": 24.337,
+      "time": 24.311,
       "gain": 0.4,
       "scene": "simulation"
     },
     {
       "file": "success_chime.wav",
-      "time": 34.086,
+      "time": 34.257,
       "gain": 0.55,
       "scene": "simulation"
     },
     {
       "file": "ui_pop.wav",
-      "time": 36.524,
+      "time": 36.583,
       "gain": 0.45,
       "scene": "tools"
     },
     {
       "file": "ui_pop.wav",
-      "time": 43.401,
+      "time": 43.173,
       "gain": 0.35,
       "scene": "outro"
     }

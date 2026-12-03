@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Apa Itu AI Agent? Penjelasan Simpel untuk Pemula",
-    "slug": "exelyn_ai_agent_pemula",
+    "slug": "exelyn_ai_agent_v2",
     "fps": 60,
     "width": 1080,
     "height": 1920,
@@ -9,16 +9,27 @@
     "bgmVolume": 0.13,
     "bgmFadeOutSeconds": 2.0,
     "voice": "id-ID-ArdiNeural",
-    "rate": "+8%",
-    "pitch": "+0Hz"
+    "rate": "+11%",
+    "pitch": "+4Hz"
   },
   "scenes": [
     {
       "id": "hook",
       "component": "HookChat",
-      "narration": "Kamu masih mikir AI itu cuma tempat tanya jawab kayak chatbot biasa?",
-      "sfx": [{ "file": "bass_impact_soft.wav", "at": 0.0, "gain": 0.55 }],
-      "cues": [{ "id": "reveal", "phrase": "cuma tempat tanya jawab" }],
+      "narration": "Kamu masih mikir AI itu... cuma tempat tanya jawab kayak chatbot biasa?",
+      "sfx": [
+        {
+          "file": "bass_impact_soft.wav",
+          "at": 0.0,
+          "gain": 0.55
+        }
+      ],
+      "cues": [
+        {
+          "id": "reveal",
+          "phrase": "cuma tempat tanya jawab"
+        }
+      ],
       "props": {
         "question": "Apa itu AI?",
         "headlineTop": "BUKAN SEKADAR",
@@ -29,26 +40,58 @@
     {
       "id": "brand",
       "component": "BrandIntro",
-      "narration": "Selamat datang di Exelyn, tempat kamu belajar AI dan coding dengan cara yang simpel.",
-      "sfx": [{ "file": "brand_whoosh.wav", "at": 0.0, "gain": 0.5 }],
-      "cues": [{ "id": "brand", "phrase": "Selamat datang di Exelyn" }],
+      "narration": "Kenalin, ini Exelyn, tempat kamu belajar AI dan coding dengan cara yang simpel banget.",
+      "sfx": [
+        {
+          "file": "brand_whoosh.wav",
+          "at": 0.0,
+          "gain": 0.5
+        }
+      ],
+      "cues": [
+        {
+          "id": "brand",
+          "phrase": "Kenalin, ini Exelyn"
+        }
+      ],
       "props": {
         "brand": "EXELYN",
         "tagline": "AI & CODING MADE SIMPLE",
-        "kicker": "SELAMAT DATANG DI"
+        "kicker": "KENALIN, INI"
       }
     },
     {
       "id": "concept",
       "component": "ConceptCompare",
-      "narration": "Hari ini kita bahas AI Agent, teknologi yang bikin kecerdasan buatan bisa kerja sendiri layaknya asisten pribadi. Kalau chatbot biasa cuma nunggu kamu kasih perintah lalu kasih jawaban teks, AI Agent justru bisa mikir, merencanakan langkah, dan langsung mengeksekusi tugasnya sampai selesai.",
-      "sfx": [{ "file": "ui_pop.wav", "at": 0.0, "gain": 0.45 }],
+      "narration": "Hari ini kita bahas AI Agent, teknologi yang bikin kecerdasan buatan bisa kerja sendiri... layaknya asisten pribadi kamu. Kalau chatbot biasa cuma nunggu kamu kasih perintah terus ngasih jawaban teks, AI Agent justru bisa mikir, nyusun rencana, dan langsung ngeksekusi tugasnya sampai kelar!",
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "at": 0.0,
+          "gain": 0.45
+        }
+      ],
       "cues": [
-        { "id": "chatbot", "phrase": "Kalau chatbot biasa cuma nunggu" },
-        { "id": "agent", "phrase": "AI Agent justru bisa mikir" },
-        { "id": "plan", "phrase": "merencanakan langkah" },
-        { "id": "execute", "phrase": "langsung mengeksekusi" },
-        { "id": "finish", "phrase": "sampai selesai" }
+        {
+          "id": "chatbot",
+          "phrase": "Kalau chatbot biasa cuma nunggu"
+        },
+        {
+          "id": "agent",
+          "phrase": "AI Agent justru bisa mikir"
+        },
+        {
+          "id": "plan",
+          "phrase": "nyusun rencana"
+        },
+        {
+          "id": "execute",
+          "phrase": "langsung ngeksekusi"
+        },
+        {
+          "id": "finish",
+          "phrase": "sampai kelar"
+        }
       ],
       "props": {
         "kicker": "HARI INI KITA BAHAS",
@@ -57,23 +100,51 @@
         "chatbotLine": "Nunggu perintah → balas teks",
         "agentTitle": "AI AGENT",
         "agentLine": "Mikir → Rencana → Eksekusi",
-        "flow": ["TUJUAN", "RENCANA", "BUKA TOOLS", "SELESAI"]
+        "flow": [
+          "TUJUAN",
+          "RENCANA",
+          "BUKA TOOLS",
+          "SELESAI"
+        ]
       }
     },
     {
       "id": "simulation",
       "component": "AgentSimulation",
-      "narration": "Misalnya, kamu cukup bilang tolong carikan tiket pesawat termurah bulan depan dan masukkan ke kalender. AI Agent bakal otomatis buka browser, bandingin harga, sampai atur jadwal kamu tanpa perlu kamu klik satu per satu.",
+      "narration": "Misalnya nih, kamu cukup bilang... tolong carikan tiket pesawat termurah bulan depan dan masukin ke kalender. AI Agent bakal otomatis buka browser, bandingin harga, sampai ngatur jadwal kamu tanpa perlu kamu klik satu per satu.",
       "sfx": [
-        { "file": "typing_fast.wav", "at": 0.0, "gain": 0.4 },
-        { "file": "success_chime.wav", "anchor": "tanpa perlu kamu klik", "gain": 0.55 }
+        {
+          "file": "typing_fast.wav",
+          "at": 0.0,
+          "gain": 0.4
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "tanpa perlu kamu klik",
+          "gain": 0.55
+        }
       ],
       "cues": [
-        { "id": "prompt", "phrase": "kamu cukup bilang tolong carikan tiket" },
-        { "id": "browser", "phrase": "otomatis buka browser" },
-        { "id": "compare", "phrase": "bandingin harga" },
-        { "id": "calendar", "phrase": "sampai atur jadwal kamu" },
-        { "id": "done", "phrase": "tanpa perlu kamu klik" }
+        {
+          "id": "prompt",
+          "phrase": "kamu cukup bilang"
+        },
+        {
+          "id": "browser",
+          "phrase": "otomatis buka browser"
+        },
+        {
+          "id": "compare",
+          "phrase": "bandingin harga"
+        },
+        {
+          "id": "calendar",
+          "phrase": "sampai ngatur jadwal kamu"
+        },
+        {
+          "id": "done",
+          "phrase": "tanpa perlu kamu klik"
+        }
       ],
       "props": {
         "appName": "AI Agent",
@@ -89,20 +160,47 @@
     {
       "id": "tools",
       "component": "ToolsGrid",
-      "narration": "Buat pemula yang mau coba gratis, kamu bisa mulai dari platform seperti OpenHands, CrewAI, atau AutoGPT.",
-      "sfx": [{ "file": "ui_pop.wav", "at": 0.0, "gain": 0.45 }],
+      "narration": "Buat pemula yang mau cobain gratis, kamu bisa mulai dari platform kayak OpenHands, CrewAI, atau AutoGPT.",
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "at": 0.0,
+          "gain": 0.45
+        }
+      ],
       "cues": [
-        { "id": "openhands", "phrase": "OpenHands" },
-        { "id": "crewai", "phrase": "CrewAI" },
-        { "id": "autogpt", "phrase": "AutoGPT" }
+        {
+          "id": "openhands",
+          "phrase": "OpenHands"
+        },
+        {
+          "id": "crewai",
+          "phrase": "CrewAI"
+        },
+        {
+          "id": "autogpt",
+          "phrase": "AutoGPT"
+        }
       ],
       "props": {
         "kicker": "COBA GRATIS UNTUK PEMULA",
         "title": "3 PLATFORM OPEN-SOURCE",
         "tools": [
-          { "name": "OpenHands", "url": "github.com/All-Hands-AI/OpenHands", "tag": "AGENT SDK" },
-          { "name": "CrewAI", "url": "crewai.com", "tag": "MULTI-AGENT" },
-          { "name": "AutoGPT", "url": "agpt.co", "tag": "AUTONOMOUS" }
+          {
+            "name": "OpenHands",
+            "url": "github.com/All-Hands-AI/OpenHands",
+            "tag": "AGENT SDK"
+          },
+          {
+            "name": "CrewAI",
+            "url": "crewai.com",
+            "tag": "MULTI-AGENT"
+          },
+          {
+            "name": "AutoGPT",
+            "url": "agpt.co",
+            "tag": "AUTONOMOUS"
+          }
         ],
         "source": "Sumber: Dokumentasi Resmi OpenHands, CrewAI & AutoGPT"
       }
@@ -110,11 +208,23 @@
     {
       "id": "outro",
       "component": "OutroCTA",
-      "narration": "Tertarik bikin asisten AI sendiri? Simpan video ini dan ikuti Exelyn biar nggak ketinggalan tutorialnya!",
-      "sfx": [{ "file": "ui_pop.wav", "at": 0.0, "gain": 0.35 }],
+      "narration": "Tertarik bikin asisten AI sendiri? Simpan video ini dan follow Exelyn, biar nggak ketinggalan tutorial seru lainnya!",
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "at": 0.0,
+          "gain": 0.35
+        }
+      ],
       "cues": [
-        { "id": "save", "phrase": "Simpan video ini" },
-        { "id": "follow", "phrase": "ikuti Exelyn" }
+        {
+          "id": "save",
+          "phrase": "Simpan video ini"
+        },
+        {
+          "id": "follow",
+          "phrase": "follow Exelyn"
+        }
       ],
       "props": {
         "brand": "EXELYN",

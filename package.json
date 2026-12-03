@@ -9,7 +9,7 @@
     "mix": "python3 scripts/mix_audio.py",
     "build": "bash build_video.sh",
     "studio": "remotion studio src/index.ts --browser-executable=/usr/bin/chromium",
-    "render": "remotion render src/index.ts ExelynAIAgent output/exelyn_ai_agent_pemula.mp4 --browser-executable=/usr/bin/chromium",
+    "render": "remotion render src/index.ts ExelynAIAgent output/exelyn_ai_agent_v2.mp4 --browser-executable=/usr/bin/chromium",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

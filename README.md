@@ -6,7 +6,7 @@ Indonesian male voiceover, word-perfect karaoke captions, procedural SFX,
 ambient BGM and animated motion graphics.
 
 **Sample production:** _Apa Itu AI Agent? Penjelasan Simpel untuk Pemula_ →
-`output/exelyn_ai_agent_pemula.mp4` (50.63 s, 60 fps).
+`output/exelyn_ai_agent_v2.mp4` (50.89 s, 60 fps).
 
 ---
 
@@ -26,7 +26,8 @@ npm install
 input/script.txt
       │
       ▼
-[1] generate_audio.py   edge-tts (id-ID-ArdiNeural, +8%) → voiceover.mp3
+[1] generate_audio.py   edge-tts (id-ID-ArdiNeural, +11%, pitch +4Hz)
+      │                 → podcast voice chain → voiceover.mp3
       │                 WordBoundary events → captions.json
       │                 word-anchored scenes/SFX → timeline.json + video-data.json
       ▼
@@ -34,7 +35,7 @@ input/script.txt
       ▼
 [3] mix_audio.py        narration + BGM 13% + SFX → audio/mix.wav (-14 LUFS)
       ▼
-[4] remotion render     1080×1920 @ 60fps → output/exelyn_ai_agent_pemula.mp4
+[4] remotion render     1080×1920 @ 60fps → output/exelyn_ai_agent_v2.mp4
 ```
 
 Useful scripts:
@@ -57,9 +58,10 @@ input/
   script.txt              narration, read verbatim by edge-tts
   storyboard.json         scenes, props, cue phrases and SFX cues
 scripts/
-  generate_audio.py       TTS + word timestamps + scene/SFX timing resolver
+  generate_audio.py       TTS + podcast voice chain + word timestamps
   generate_sfx.py         procedural SFX and ambient bed
   mix_audio.py            ffmpeg mix + loudness normalisation
+  extract_logo.py         SVG icon → 512×512 transparent PNG
 src/
   Root.tsx                Remotion composition (reads public/video-data.json)
   Video.tsx               timeline, captions, audio, progress bar
@@ -69,6 +71,8 @@ src/
   scenes/                 HookChat, BrandIntro, ConceptCompare,
                           AgentSimulation, ToolsGrid, OutroCTA
 public/
+  logo-exelyn.svg         original EXELYN origami icon (from exelyn-ai-canvas)
+  logo-exelyn.png         generated 512×512 transparent logo
   voiceover.mp3           generated narration
   captions.json           word-level timestamps (seconds)
   timeline.json           scene boundaries + absolute SFX times
@@ -77,7 +81,8 @@ public/
   audio/bgm.wav           generated ambient bed
   audio/mix.wav           final soundtrack
 output/
-  exelyn_ai_agent_pemula.mp4
+  exelyn_ai_agent_v2.mp4  current render
+  exelyn_ai_agent_pemula.mp4  previous render
 ```
 
 ---
@@ -95,8 +100,8 @@ visual cue and SFX is anchored to the words edge-tts actually spoke:
 3. SFX are resolved the same way (`anchor`) or as a relative offset (`at`).
 4. Video length = voiceover duration + `meta.tailSeconds`, rounded to frames.
 
-Result for the sample: voiceover 49.73 s, video 3038 frames (50.63 s), and the
-success chime lands on “tanpa perlu kamu klik” at 34.09 s — the same moment the
+Result for the sample: voiceover 49.99 s, video 3054 frames (50.89 s), and the
+success chime lands on “tanpa perlu kamu klik” at 34.26 s — the same moment the
 third task row turns green.
 
 ---
@@ -108,7 +113,7 @@ third task row turns green.
   "meta": {
     "fps": 60, "width": 1080, "height": 1920,
     "tailSeconds": 0.9, "bgmVolume": 0.13, "bgmFadeOutSeconds": 2.0,
-    "voice": "id-ID-ArdiNeural", "rate": "+8%", "pitch": "+0Hz"
+    "voice": "id-ID-ArdiNeural", "rate": "+11%", "pitch": "+4Hz"
   },
   "scenes": [
     {
@@ -136,7 +141,7 @@ filename.
 
 ## Visual system
 
-- Background `#050507`, animated grid, ambient cyan/violet glow, vignette.
+- Background `#09090b`, animated grid, ambient cyan/violet glow, vignette.
 - Glassmorphism: `rgba(255,255,255,0.04)`, `backdrop-filter: blur(16px)`,
   1 px `rgba(255,255,255,0.12)` border, soft inner highlight.
 - Typography: Plus Jakarta Sans (headings) and Inter (body), bundled locally via
@@ -163,7 +168,11 @@ frames; the sample uses the floating browser window for the agent demo.
 
 ## Audio
 
-- Voice: `id-ID-ArdiNeural`, rate `+8%`, pitch `+0Hz`.
+- Voice: `id-ID-ArdiNeural`, rate `+11%`, pitch `+4Hz` for a younger, casual
+  delivery. The script keeps natural pauses through punctuation and ellipses.
+- Podcast voice chain: high-pass at 70 Hz, +2.2 dB warmth at 170 Hz, +1.6 dB
+  presence at 3.2 kHz, −1.2 dB de-esser at 6.8 kHz, gentle 2.4:1 compression,
+  and a −0.26 dBFS limiter before the final mix.
 - BGM: procedurally generated dark ambient bed (55 Hz drone, filtered noise,
   slow LFO), mixed at 13% with a 2 s fade-out.
 - SFX: `bass_impact_soft`, `brand_whoosh`, `ui_pop`, `typing_fast`,
@@ -176,19 +185,29 @@ frames; the sample uses the floating browser window for the agent demo.
 
 | Scene | Time | Visual |
 | --- | --- | --- |
-| Hook | 0.00–3.85 s | Chatbot card, red X, “BUKAN SEKADAR CHATBOT!” |
-| Brand | 3.85–8.70 s | EXELYN glass card with light sweep |
-| Concept | 8.70–24.34 s | Chatbot vs AI Agent flow (Tujuan → Rencana → Buka Tools → Selesai) |
-| Simulation | 24.34–36.52 s | Agent window types the prompt, 3 tasks complete, cheapest fare + calendar |
-| Tools | 36.52–43.40 s | OpenHands, CrewAI, AutoGPT cards with source note |
-| Outro | 43.40–50.63 s | Save + Follow buttons animate, “SIMPAN & FOLLOW EXELYN” |
+| Hook | 0.00–4.15 s | Chatbot card, red X, “BUKAN SEKADAR CHATBOT!” |
+| Brand | 4.15–9.30 s | Origami logo above EXELYN, glass card with light sweep |
+| Concept | 9.30–24.31 s | Chatbot vs AI Agent flow (Tujuan → Rencana → Buka Tools → Selesai) |
+| Simulation | 24.31–36.58 s | Agent window types the prompt, 3 tasks complete, cheapest fare + calendar |
+| Tools | 36.58–43.17 s | OpenHands, CrewAI, AutoGPT cards with source note |
+| Outro | 43.17–50.89 s | Logo, Save + Follow buttons animate, “SIMPAN & FOLLOW EXELYN” |
 
 ---
 
-## Optional branding
+## Logo
 
-Drop a transparent `public/logo.png` and the brand scene will use it instead of
-the built-in sparkle icon. No other changes are required.
+The original EXELYN origami icon comes from
+[`EXELYN404/exelyn-ai-canvas`](https://github.com/EXELYN404/exelyn-ai-canvas)
+(`public/exelyn-icon.svg`). It is stored here as `public/logo-exelyn.svg` and
+rasterized to a 512×512 transparent `public/logo-exelyn.png`:
+
+```bash
+python3 scripts/extract_logo.py
+```
+
+`BrandIntro` and `OutroCTA` render the PNG above the EXELYN wordmark with a
+scale-up entrance and a soft cyan glow. The sparkle icon remains as a fallback
+if the PNG is missing.
 
 ## Troubleshooting
 

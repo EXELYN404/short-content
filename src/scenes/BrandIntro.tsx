@@ -63,7 +63,16 @@ export const BrandIntro: React.FC<{scene: SceneData; hasLogo: boolean}> = ({scen
               }}
             >
               {hasLogo ? (
-                <Img src={staticFile('logo.png')} style={{width: 128, height: 128, objectFit: 'contain'}} />
+                <Img
+                  src={staticFile('logo-exelyn.png')}
+                  style={{
+                    width: 138,
+                    height: 138,
+                    objectFit: 'contain',
+                    transform: `scale(${0.78 + zoom * 0.22})`,
+                    filter: `drop-shadow(0 0 ${18 + glow * 16}px rgba(56,189,248,0.45))`,
+                  }}
+                />
               ) : (
                 <SparkleIcon size={92} />
               )}

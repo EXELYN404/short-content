@@ -28,6 +28,17 @@ import edge_tts
 ROOT = Path(__file__).resolve().parent.parent
 TICKS_PER_SECOND = 10_000_000  # edge-tts WordBoundary offsets are 100 ns ticks
 
+# Podcast-style voice chain: clean low rumble, add warmth/presence, tame peaks,
+# and de-ess the 6-7 kHz band without making the narration sound processed.
+VOICE_FILTER = (
+    "highpass=f=70,"
+    "equalizer=f=170:t=q:w=1.0:g=2.2,"
+    "equalizer=f=3200:t=q:w=1.1:g=1.6,"
+    "equalizer=f=6800:t=q:w=1.6:g=-1.2,"
+    "acompressor=threshold=0.12:ratio=2.4:attack=10:release=180:makeup=1.7,"
+    "alimiter=limit=0.95"
+)
+
 
 def log(message: str) -> None:
     print(f"[audio] {message}", flush=True)
@@ -69,6 +80,34 @@ def find_phrase(words: list[dict[str, Any]], phrase: str, start_at: int = 0) -> 
     if best_score >= 0.72:
         return best_index
     return None
+
+
+def polish_voice(raw_path: Path, out_path: Path) -> None:
+    """Apply the podcast voice chain while keeping edge-tts timing intact."""
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-v",
+        "error",
+        "-i",
+        str(raw_path),
+        "-af",
+        VOICE_FILTER,
+        "-ar",
+        "48000",
+        "-ac",
+        "1",
+        "-b:a",
+        "192k",
+        str(out_path),
+    ]
+    try:
+        subprocess.run(cmd, check=True, capture_output=True, text=True)
+        log(f"voice polish: {VOICE_FILTER}")
+        raw_path.unlink(missing_ok=True)
+    except Exception as exc:
+        log(f"voice polish failed ({exc}); keeping raw voiceover")
+        raw_path.replace(out_path)
 
 
 def probe_duration(path: Path) -> float:
@@ -345,9 +384,11 @@ def main() -> None:
         log(f"WARNING: narration text not found verbatim in script: {missing}")
 
     out_path = Path(args.out)
-    log(f"synthesizing {len(script)} chars with {meta['voice']} (rate {meta['rate']})")
-    words = asyncio.run(synthesize(script, meta["voice"], meta["rate"], meta.get("pitch", "+0Hz"), out_path))
+    raw_path = out_path.with_name(f"{out_path.stem}_raw{out_path.suffix}")
+    log(f"synthesizing {len(script)} chars with {meta['voice']} (rate {meta['rate']}, pitch {meta.get('pitch', '+0Hz')})")
+    words = asyncio.run(synthesize(script, meta["voice"], meta["rate"], meta.get("pitch", "+0Hz"), raw_path))
     words = attach_punctuation(words, script)
+    polish_voice(raw_path, out_path)
 
     duration = probe_duration(out_path) or (words[-1]["end"] if words else 0.0)
     log(f"voiceover: {out_path.relative_to(ROOT)} ({duration:.2f}s, {len(words)} words)")
@@ -383,7 +424,7 @@ def main() -> None:
         "height": int(meta["height"]),
         "durationInFrames": total_frames,
         "audio": "audio/mix.wav",
-        "hasLogo": (ROOT / "public" / "logo.png").exists(),
+        "hasLogo": (ROOT / "public" / "logo-exelyn.png").exists(),
         "captions": {"chunks": chunk_captions(words, duration, fps)},
         "scenes": [
             {

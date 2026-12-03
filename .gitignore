@@ -12,6 +12,7 @@ public/sfx/*.wav
 output/*.mp4
 output/*.png
 !output/exelyn_ai_agent_pemula.mp4
+!output/exelyn_ai_agent_v2.mp4
 
 # Python
 __pycache__/

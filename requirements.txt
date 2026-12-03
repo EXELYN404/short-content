@@ -1,2 +1,6 @@
 edge-tts>=7.0.0
 numpy>=2.0.0
+
+# Logo extraction only (scripts/extract_logo.py)
+cairosvg>=2.7.0
+Pillow>=10.0.0

@@ -20,7 +20,7 @@ export const SceneRenderer: React.FC<{scene: SceneData; hasLogo?: boolean}> = ({
     case 'ToolsGrid':
       return <ToolsGrid scene={scene} />;
     case 'OutroCTA':
-      return <OutroCTA scene={scene} />;
+      return <OutroCTA scene={scene} hasLogo={hasLogo} />;
     default:
       return null;
   }

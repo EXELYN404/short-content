@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {GlassCard} from '../components/GlassCard';
 import {BookmarkIcon, Cursor, FollowIcon, SparkleIcon} from '../components/ui';
 import {localCue, seeded, usePop} from '../lib';
@@ -50,7 +50,7 @@ const ActionButton: React.FC<{
   </div>
 );
 
-export const OutroCTA: React.FC<{scene: SceneData}> = ({scene}) => {
+export const OutroCTA: React.FC<{scene: SceneData; hasLogo: boolean}> = ({scene, hasLogo}) => {
   const props = scene.props as unknown as OutroProps;
   const frame = useCurrentFrame();
   const saveCue = localCue(scene, 'save', 40);
@@ -95,19 +95,31 @@ export const OutroCTA: React.FC<{scene: SceneData}> = ({scene}) => {
             <div
               style={{
                 position: 'absolute',
-                top: 54,
+                top: 34,
                 left: 0,
                 right: 0,
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
-                gap: 10,
+                gap: 8,
               }}
             >
+              {hasLogo && (
+                <Img
+                  src={staticFile('logo-exelyn.png')}
+                  style={{
+                    width: 90,
+                    height: 90,
+                    objectFit: 'contain',
+                    transform: `scale(${0.78 + cardIn * 0.22})`,
+                    filter: `drop-shadow(0 0 ${14 + cardIn * 12}px rgba(56,189,248,0.45))`,
+                  }}
+                />
+              )}
               <div
                 style={{
                   fontFamily: FONT,
-                  fontSize: 86,
+                  fontSize: 78,
                   fontWeight: 800,
                   letterSpacing: 3,
                   lineHeight: 1,

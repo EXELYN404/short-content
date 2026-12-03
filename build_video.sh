@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-SLUG="${SLUG:-exelyn_ai_agent_pemula}"
+SLUG="${SLUG:-exelyn_ai_agent_v2}"
 BROWSER_EXECUTABLE="${BROWSER_EXECUTABLE:-/usr/bin/chromium}"
 CONCURRENCY="${CONCURRENCY:-4}"
 CRF="${CRF:-18}"
