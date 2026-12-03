@@ -14,7 +14,8 @@
     "setup:tts": "bash scripts/setup_f5.sh",
     "vibe": ".venv-tts/bin/python scripts/generate_audio.py --script input/vibe_coding_script.txt --storyboard input/vibe_coding_storyboard.json",
     "hermes": "F5_SPEED=0.96 .venv-tts/bin/python scripts/generate_audio.py --script input/hermes_vs_openclaw_script.txt --storyboard input/hermes_vs_openclaw_storyboard.json --nfe-step 20",
-    "build:hermes": "SLUG=exelyn_hermes_vs_openclaw SCRIPT=input/hermes_vs_openclaw_script.txt STORYBOARD=input/hermes_vs_openclaw_storyboard.json F5_SPEED=0.96 bash build_video.sh"
+    "build:hermes": "SLUG=exelyn_hermes_vs_openclaw SCRIPT=input/hermes_vs_openclaw_script.txt STORYBOARD=input/hermes_vs_openclaw_storyboard.json F5_SPEED=0.96 bash build_video.sh",
+    "thumbnail": "npx remotion still src/index.ts ExelynThumbnail output/thumbnail_hermes_vs_openclaw.png --frame=0 --browser-executable=/usr/bin/chromium"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",
