@@ -127,7 +127,18 @@ def split_sentences(text: str) -> list[str]:
     return [part.strip() for part in parts if part.strip()]
 
 
-def trim_silence(samples: Any, sr: int, threshold: float = 0.006, pad: float = 0.04) -> Any:
+def fade_edges(samples: Any, sr: int, seconds: float = 0.012) -> Any:
+    import numpy as np
+
+    samples = samples.astype("float32", copy=True)
+    frames = min(int(seconds * sr), len(samples) // 2)
+    if frames > 1:
+        samples[:frames] *= np.linspace(0.0, 1.0, frames, dtype="float32")
+        samples[-frames:] *= np.linspace(1.0, 0.0, frames, dtype="float32")
+    return samples
+
+
+def trim_silence(samples: Any, sr: int, threshold: float = 0.006, pad: float = 0.1) -> Any:
     import numpy as np
 
     if samples.ndim > 1:
@@ -140,13 +151,76 @@ def trim_silence(samples: Any, sr: int, threshold: float = 0.006, pad: float = 0
     return samples[start:end].astype("float32")
 
 
+def compress_silences(
+    samples: Any,
+    sr: int,
+    threshold: float = 0.012,
+    min_gap: float = 0.26,
+    target_gap: float = 0.17,
+    guard: float = 0.05,
+) -> Any:
+    """Cap long TTS pauses while leaving short sentence breath untouched.
+
+    F5 sometimes inserts half-second silences at sentence punctuation. Keeping
+    them makes the narration sound like separate clips. Shorten only internal
+    silences and preserve the head/tail so words never touch the cut.
+    """
+    import numpy as np
+
+    if samples.ndim > 1:
+        samples = samples.mean(axis=1)
+    if len(samples) < int(0.5 * sr):
+        return samples.astype("float32", copy=True)
+
+    win = int(0.02 * sr)
+    hop = int(0.005 * sr)
+    rms = np.array(
+        [np.sqrt(np.mean(samples[i : i + win] ** 2)) for i in range(0, len(samples) - win, hop)],
+        dtype="float32",
+    )
+    quiet = rms < threshold
+    runs: list[tuple[int, int]] = []
+    start: int | None = None
+    for i, is_quiet in enumerate(quiet):
+        if is_quiet and start is None:
+            start = i
+        elif not is_quiet and start is not None:
+            runs.append((start * hop, i * hop + win))
+            start = None
+    if start is not None:
+        runs.append((start * hop, len(samples)))
+
+    target = int(target_gap * sr)
+    min_len = int(min_gap * sr)
+    guard_samples = int(guard * sr)
+    out: list[Any] = []
+    cursor = 0
+    changed = False
+    for a, b in runs:
+        if b - a < min_len or a < guard_samples or b > len(samples) - guard_samples:
+            continue
+        lead = int(target * 0.45)
+        tail = target - lead
+        cut_start = a + lead
+        cut_end = b - tail
+        if cut_end <= cut_start:
+            continue
+        out.append(samples[cursor:cut_start])
+        cursor = cut_end
+        changed = True
+    if not changed:
+        return samples.astype("float32", copy=True)
+    out.append(samples[cursor:])
+    return fade_edges(np.concatenate(out), sr)
+
+
 def concat_with_gap(parts: list[Any], gap_seconds: float, sr: int) -> Any:
     import numpy as np
 
     gap = np.zeros(int(gap_seconds * sr), dtype="float32")
     out: list[Any] = []
     for i, part in enumerate(parts):
-        out.append(part)
+        out.append(fade_edges(part, sr, 0.015))
         if i < len(parts) - 1:
             out.append(gap)
     return np.concatenate(out)
@@ -489,7 +563,12 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=int(os.getenv("F5_SEED", "20261203")))
     parser.add_argument("--whisper-model", default=os.getenv("WHISPER_MODEL", "small"))
     parser.add_argument("--device", default=os.getenv("F5_DEVICE", "cpu"))
-    parser.add_argument("--reuse", action="store_true", help="reuse already generated sentence WAVs")
+    parser.add_argument("--reuse", action="store_true", help="reuse already generated clip WAVs")
+    parser.add_argument(
+        "--sentence-level",
+        action="store_true",
+        help="generate one clip per sentence instead of one continuous clip per scene",
+    )
     args = parser.parse_args()
 
     import numpy as np
@@ -511,32 +590,48 @@ def main() -> None:
     whisper = load_whisper(args)
 
     sr = 24000
-    sentence_gap = float(os.getenv("F5_SENTENCE_GAP", "0.22"))
-    scene_gap = float(os.getenv("F5_SCENE_GAP", "0.38"))
+    sentence_gap = float(os.getenv("F5_SENTENCE_GAP", "0.14"))
+    scene_gap = float(os.getenv("F5_SCENE_GAP", "0.24"))
     lead_in = float(os.getenv("F5_LEAD_IN", "0.15"))
     tail_pad = float(os.getenv("F5_TAIL_PAD", "0.45"))
+    scene_level = not args.sentence_level
 
     scene_audios: list[Any] = []
     scene_words: list[list[dict[str, Any]]] = []
 
     for scene in storyboard["scenes"]:
-        sentences = split_sentences(scene["narration"])
-        parts: list[Any] = []
-        log(f"scene '{scene['id']}': {len(sentences)} sentence(s)")
-        for index, sentence in enumerate(sentences):
-            path = audio_dir / f"f5_{scene['id']}_{index:02d}.wav"
+        if scene_level:
+            path = audio_dir / f"f5_{scene['id']}_full.wav"
             if args.reuse and path.exists() and path.stat().st_size > 1000:
                 samples, sample_rate = sf.read(path, dtype="float32", always_2d=False)
                 if sample_rate != sr:
                     raise RuntimeError(f"{path} is {sample_rate} Hz, expected {sr} Hz")
                 log(f"  reuse {path.name} ({len(samples)/sr:.2f}s)")
             else:
-                samples, sample_rate = generate_sentence(f5, sentence, path, args)
+                samples, sample_rate = generate_sentence(f5, scene["narration"], path, args)
                 if sample_rate != sr:
                     raise RuntimeError(f"{path} is {sample_rate} Hz, expected {sr} Hz")
-            parts.append(samples)
+            parts = [samples]
+            log(f"scene '{scene['id']}': continuous clip")
+        else:
+            sentences = split_sentences(scene["narration"])
+            parts = []
+            log(f"scene '{scene['id']}': {len(sentences)} sentence(s)")
+            for index, sentence in enumerate(sentences):
+                path = audio_dir / f"f5_{scene['id']}_{index:02d}.wav"
+                if args.reuse and path.exists() and path.stat().st_size > 1000:
+                    samples, sample_rate = sf.read(path, dtype="float32", always_2d=False)
+                    if sample_rate != sr:
+                        raise RuntimeError(f"{path} is {sample_rate} Hz, expected {sr} Hz")
+                    log(f"  reuse {path.name} ({len(samples)/sr:.2f}s)")
+                else:
+                    samples, sample_rate = generate_sentence(f5, sentence, path, args)
+                    if sample_rate != sr:
+                        raise RuntimeError(f"{path} is {sample_rate} Hz, expected {sr} Hz")
+                parts.append(samples)
 
         scene_audio = concat_with_gap(parts, sentence_gap, sr)
+        scene_audio = compress_silences(scene_audio, sr)
         scene_path = audio_dir / f"f5_{scene['id']}.wav"
         sf.write(scene_path, scene_audio, sr, subtype="PCM_16")
         scene_audios.append(scene_audio)

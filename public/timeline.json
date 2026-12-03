@@ -1,10 +1,10 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 49.152,
-  "totalDuration": 50.152,
+  "duration": 46.224,
+  "totalDuration": 47.224,
   "fps": 60,
-  "totalFrames": 3009,
+  "totalFrames": 2833,
   "bgmVolume": 0.12,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
@@ -12,21 +12,21 @@
       "id": "vibe_hook",
       "component": "VibeHook",
       "start": 0.15,
-      "end": 3.652,
+      "end": 3.537,
       "startFrame": 9,
-      "endFrame": 219,
+      "endFrame": 212,
       "cues": {
         "question": {
           "start": 0.15,
-          "end": 1.83,
+          "end": 1.87,
           "startFrame": 9,
-          "endFrame": 110
+          "endFrame": 112
         },
         "sentence": {
-          "start": 1.83,
-          "end": 3.652,
-          "startFrame": 110,
-          "endFrame": 219
+          "start": 1.87,
+          "end": 3.537,
+          "startFrame": 112,
+          "endFrame": 212
         }
       },
       "props": {
@@ -41,28 +41,28 @@
     {
       "id": "vibe_app",
       "component": "VibeApp",
-      "start": 3.652,
-      "end": 9.453,
-      "startFrame": 219,
-      "endFrame": 567,
+      "start": 3.537,
+      "end": 8.933,
+      "startFrame": 212,
+      "endFrame": 536,
       "cues": {
         "brand": {
-          "start": 4.252,
-          "end": 4.792,
-          "startFrame": 255,
-          "endFrame": 288
+          "start": 4.177,
+          "end": 5.177,
+          "startFrame": 251,
+          "endFrame": 311
         },
         "type": {
-          "start": 4.792,
-          "end": 5.452,
-          "startFrame": 288,
-          "endFrame": 327
+          "start": 5.177,
+          "end": 5.597,
+          "startFrame": 311,
+          "endFrame": 336
         },
         "prompt": {
-          "start": 5.452,
-          "end": 9.453,
-          "startFrame": 327,
-          "endFrame": 567
+          "start": 5.597,
+          "end": 8.933,
+          "startFrame": 336,
+          "endFrame": 536
         }
       },
       "props": {
@@ -76,40 +76,40 @@
     {
       "id": "vibe_magic",
       "component": "VibeMagic",
-      "start": 9.453,
-      "end": 21.025,
-      "startFrame": 567,
-      "endFrame": 1262,
+      "start": 8.933,
+      "end": 19.509,
+      "startFrame": 536,
+      "endFrame": 1171,
       "cues": {
         "click": {
-          "start": 9.453,
-          "end": 12.433,
-          "startFrame": 609,
-          "endFrame": 746
+          "start": 9.653,
+          "end": 11.493,
+          "startFrame": 579,
+          "endFrame": 690
         },
         "brief": {
-          "start": 12.433,
-          "end": 13.713,
-          "startFrame": 746,
-          "endFrame": 823
+          "start": 11.493,
+          "end": 12.693,
+          "startFrame": 690,
+          "endFrame": 762
         },
         "items": {
-          "start": 13.713,
-          "end": 17.353,
-          "startFrame": 823,
-          "endFrame": 1041
+          "start": 12.693,
+          "end": 16.353,
+          "startFrame": 762,
+          "endFrame": 981
         },
         "anti": {
-          "start": 17.353,
-          "end": 19.393,
-          "startFrame": 1041,
-          "endFrame": 1164
+          "start": 16.353,
+          "end": 18.353,
+          "startFrame": 981,
+          "endFrame": 1101
         },
         "inline": {
-          "start": 19.393,
-          "end": 21.025,
-          "startFrame": 1164,
-          "endFrame": 1262
+          "start": 18.353,
+          "end": 19.509,
+          "startFrame": 1101,
+          "endFrame": 1171
         }
       },
       "props": {
@@ -128,40 +128,40 @@
     {
       "id": "vibe_agent",
       "component": "VibeAgent",
-      "start": 21.025,
-      "end": 29.129,
-      "startFrame": 1262,
-      "endFrame": 1748,
+      "start": 19.509,
+      "end": 27.258,
+      "startFrame": 1171,
+      "endFrame": 1635,
       "cues": {
         "run": {
-          "start": 21.465,
-          "end": 22.805,
-          "startFrame": 1288,
-          "endFrame": 1368
+          "start": 20.029,
+          "end": 21.789,
+          "startFrame": 1202,
+          "endFrame": 1307
         },
         "read": {
-          "start": 22.805,
-          "end": 24.625,
-          "startFrame": 1368,
-          "endFrame": 1478
+          "start": 21.789,
+          "end": 23.709,
+          "startFrame": 1307,
+          "endFrame": 1423
         },
         "write": {
-          "start": 24.625,
-          "end": 25.785,
-          "startFrame": 1478,
-          "endFrame": 1547
+          "start": 23.709,
+          "end": 24.549,
+          "startFrame": 1423,
+          "endFrame": 1473
         },
         "terminal": {
-          "start": 25.785,
-          "end": 27.485,
-          "startFrame": 1547,
-          "endFrame": 1649
+          "start": 24.549,
+          "end": 26.009,
+          "startFrame": 1473,
+          "endFrame": 1561
         },
         "visible": {
-          "start": 27.485,
-          "end": 29.129,
-          "startFrame": 1649,
-          "endFrame": 1748
+          "start": 26.009,
+          "end": 27.258,
+          "startFrame": 1561,
+          "endFrame": 1635
         }
       },
       "props": {
@@ -179,32 +179,32 @@
     {
       "id": "vibe_preview",
       "component": "VibePreview",
-      "start": 29.129,
-      "end": 34.288,
-      "startFrame": 1748,
-      "endFrame": 2057,
+      "start": 27.258,
+      "end": 32.202,
+      "startFrame": 1635,
+      "endFrame": 1932,
       "cues": {
         "files": {
-          "start": 29.129,
-          "end": 31.569,
-          "startFrame": 1748,
-          "endFrame": 1894
+          "start": 27.258,
+          "end": 29.518,
+          "startFrame": 1635,
+          "endFrame": 1771
         },
         "browser": {
-          "start": 31.569,
-          "end": 32.049,
-          "startFrame": 1894,
-          "endFrame": 1923
+          "start": 29.518,
+          "end": 29.778,
+          "startFrame": 1771,
+          "endFrame": 1787
         },
         "preview": {
-          "start": 32.049,
-          "end": 34.288,
-          "startFrame": 1923,
-          "endFrame": 2057
+          "start": 29.778,
+          "end": 32.202,
+          "startFrame": 1787,
+          "endFrame": 1932
         }
       },
       "props": {
-        "kicker": "FILES → BROWSER",
+        "kicker": "FILES KE BROWSER",
         "title": "KODE → PREVIEW",
         "subtitle": "Cek diff, lalu lihat hasilnya langsung.",
         "url": "ruangteduh.id"
@@ -213,22 +213,22 @@
     {
       "id": "vibe_result",
       "component": "VibeResult",
-      "start": 34.288,
-      "end": 36.276,
-      "startFrame": 2057,
-      "endFrame": 2177,
+      "start": 32.202,
+      "end": 34.085,
+      "startFrame": 1932,
+      "endFrame": 2045,
       "cues": {
         "session": {
-          "start": 34.288,
-          "end": 35.308,
-          "startFrame": 2057,
-          "endFrame": 2118
+          "start": 32.202,
+          "end": 33.242,
+          "startFrame": 1932,
+          "endFrame": 1995
         },
         "done": {
-          "start": 35.308,
-          "end": 36.276,
-          "startFrame": 2118,
-          "endFrame": 2177
+          "start": 33.242,
+          "end": 34.085,
+          "startFrame": 1995,
+          "endFrame": 2045
         }
       },
       "props": {
@@ -246,40 +246,40 @@
     {
       "id": "vibe_warning",
       "component": "VibeWarning",
-      "start": 36.276,
-      "end": 44.068,
-      "startFrame": 2177,
-      "endFrame": 2644,
+      "start": 34.085,
+      "end": 41.497,
+      "startFrame": 2045,
+      "endFrame": 2490,
       "cues": {
         "trap": {
-          "start": 36.276,
-          "end": 37.836,
-          "startFrame": 2177,
-          "endFrame": 2270
+          "start": 34.085,
+          "end": 35.945,
+          "startFrame": 2045,
+          "endFrame": 2157
         },
         "control": {
-          "start": 37.836,
-          "end": 40.176,
-          "startFrame": 2270,
-          "endFrame": 2411
+          "start": 35.945,
+          "end": 38.145,
+          "startFrame": 2157,
+          "endFrame": 2289
         },
         "read": {
-          "start": 40.176,
-          "end": 40.816,
-          "startFrame": 2411,
-          "endFrame": 2449
+          "start": 38.145,
+          "end": 38.805,
+          "startFrame": 2289,
+          "endFrame": 2328
         },
         "check": {
-          "start": 40.816,
-          "end": 41.996,
-          "startFrame": 2449,
-          "endFrame": 2520
+          "start": 38.805,
+          "end": 39.825,
+          "startFrame": 2328,
+          "endFrame": 2390
         },
         "verify": {
-          "start": 41.996,
-          "end": 44.068,
-          "startFrame": 2520,
-          "endFrame": 2644
+          "start": 39.825,
+          "end": 41.497,
+          "startFrame": 2390,
+          "endFrame": 2490
         }
       },
       "props": {
@@ -307,34 +307,34 @@
     {
       "id": "vibe_outro",
       "component": "VibeOutro",
-      "start": 44.068,
-      "end": 50.152,
-      "startFrame": 2644,
-      "endFrame": 3009,
+      "start": 41.497,
+      "end": 47.224,
+      "startFrame": 2490,
+      "endFrame": 2833,
       "cues": {
         "brand": {
-          "start": 44.068,
-          "end": 44.268,
-          "startFrame": 2644,
-          "endFrame": 2654
+          "start": 41.497,
+          "end": 42.217,
+          "startFrame": 2490,
+          "endFrame": 2533
         },
         "line": {
-          "start": 44.228,
-          "end": 45.588,
-          "startFrame": 2654,
-          "endFrame": 2735
+          "start": 42.217,
+          "end": 42.957,
+          "startFrame": 2533,
+          "endFrame": 2577
         },
         "app": {
-          "start": 45.588,
-          "end": 46.468,
-          "startFrame": 2735,
-          "endFrame": 2788
+          "start": 42.957,
+          "end": 43.877,
+          "startFrame": 2577,
+          "endFrame": 2633
         },
         "url": {
-          "start": 46.468,
-          "end": 50.152,
-          "startFrame": 2788,
-          "endFrame": 3009
+          "start": 43.877,
+          "end": 47.224,
+          "startFrame": 2633,
+          "endFrame": 2833
         }
       },
       "props": {
@@ -356,115 +356,115 @@
     },
     {
       "file": "card_snap_1.wav",
-      "time": 2.45,
+      "time": 2.47,
       "gain": 0.4,
       "scene": "vibe_hook"
     },
     {
       "file": "ui_pop.wav",
-      "time": 4.792,
+      "time": 5.177,
       "gain": 0.45,
       "scene": "vibe_app"
     },
     {
       "file": "card_snap_1.wav",
-      "time": 10.153,
+      "time": 9.653,
       "gain": 0.55,
       "scene": "vibe_magic"
     },
     {
       "file": "brand_whoosh.wav",
-      "time": 12.993,
+      "time": 11.973,
       "gain": 0.5,
       "scene": "vibe_magic"
     },
     {
       "file": "success_chime.wav",
-      "time": 17.353,
+      "time": 16.353,
       "gain": 0.4,
       "scene": "vibe_magic"
     },
     {
       "file": "ui_pop.wav",
-      "time": 20.033,
+      "time": 18.753,
       "gain": 0.4,
       "scene": "vibe_magic"
     },
     {
       "file": "card_snap_2.wav",
-      "time": 24.625,
+      "time": 23.709,
       "gain": 0.5,
       "scene": "vibe_agent"
     },
     {
       "file": "typing_fast.wav",
-      "time": 26.785,
+      "time": 25.529,
       "gain": 0.45,
       "scene": "vibe_agent"
     },
     {
       "file": "ui_pop.wav",
-      "time": 27.485,
+      "time": 26.009,
       "gain": 0.4,
       "scene": "vibe_agent"
     },
     {
       "file": "ui_pop.wav",
-      "time": 29.389,
+      "time": 27.578,
       "gain": 0.4,
       "scene": "vibe_preview"
     },
     {
       "file": "brand_whoosh.wav",
-      "time": 31.869,
+      "time": 29.638,
       "gain": 0.5,
       "scene": "vibe_preview"
     },
     {
       "file": "success_chime.wav",
-      "time": 33.309,
+      "time": 31.138,
       "gain": 0.45,
       "scene": "vibe_preview"
     },
     {
       "file": "success_chime.wav",
-      "time": 35.308,
+      "time": 33.242,
       "gain": 0.55,
       "scene": "vibe_result"
     },
     {
       "file": "glitch_error_soft.wav",
-      "time": 36.276,
+      "time": 34.085,
       "gain": 0.45,
       "scene": "vibe_warning"
     },
     {
       "file": "card_snap_1.wav",
-      "time": 40.176,
+      "time": 38.145,
       "gain": 0.45,
       "scene": "vibe_warning"
     },
     {
       "file": "card_snap_2.wav",
-      "time": 40.816,
+      "time": 38.805,
       "gain": 0.45,
       "scene": "vibe_warning"
     },
     {
       "file": "card_snap_3.wav",
-      "time": 41.996,
+      "time": 39.825,
       "gain": 0.5,
       "scene": "vibe_warning"
     },
     {
       "file": "brand_whoosh.wav",
-      "time": 44.068,
+      "time": 41.497,
       "gain": 0.55,
       "scene": "vibe_outro"
     },
     {
       "file": "success_chime.wav",
-      "time": 45.588,
+      "time": 42.957,
       "gain": 0.4,
       "scene": "vibe_outro"
     }
