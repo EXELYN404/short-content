@@ -26,6 +26,13 @@ import {VersusFeatures} from './scenes/VersusFeatures';
 import {VersusSecurity} from './scenes/VersusSecurity';
 import {VersusVerdict} from './scenes/VersusVerdict';
 import {VersusOutro} from './scenes/VersusOutro';
+import {
+  MultiAgentHook,
+  MultiAgentProblem,
+  MultiAgentTransform,
+  MultiAgentSim,
+  MultiAgentOutro,
+} from './scenes/MultiAgentSwarm';
 
 export const SceneRenderer: React.FC<{scene: SceneData; hasLogo?: boolean}> = ({scene, hasLogo = false}) => {
   switch (scene.component) {
@@ -81,6 +88,16 @@ export const SceneRenderer: React.FC<{scene: SceneData; hasLogo?: boolean}> = ({
       return <VersusVerdict scene={scene} />;
     case 'VersusOutro':
       return <VersusOutro scene={scene} hasLogo={hasLogo} />;
+    case 'Hook':
+      return <MultiAgentHook scene={scene} />;
+    case 'MasalahChatbot':
+      return <MultiAgentProblem scene={scene} />;
+    case 'TransformasiSwarm':
+      return <MultiAgentTransform scene={scene} />;
+    case 'SimulasiAgen':
+      return <MultiAgentSim scene={scene} />;
+    case 'PenutupCTA':
+      return <MultiAgentOutro scene={scene} />;
     default:
       return null;
   }
