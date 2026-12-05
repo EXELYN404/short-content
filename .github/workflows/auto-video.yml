@@ -41,13 +41,19 @@ jobs:
           '
           ln -sfn ~/.motion-skills ~/.agents/skills
 
-      - name: Jalankan Agen AI untuk Membuat Audio & Video MP4
+           - name: Jalankan Agen AI untuk Membuat Audio & Video MP4
         run: |
-          opencode run "MODE HEADLESS CI/CD OTOMATIS: Baca file ide.txt di folder ini sebagai instruksi utama proyek. Baca juga seluruh aturan penulisan TTS, skrip F5-TTS, sampel suara, dan style video di repo ini, lalu gabungkan dengan skill permanen di ~/.motion-skills/. Kerjakan semua tahapan di dalam ide.txt secara berurutan tanpa interaksi manual sampai file hasil_akhir.mp4 (H.264 + AAC) benar-benar tercipta di folder root ini."
+          opencode run --model opencode/free "MODE HEADLESS CI/CD OTOMATIS: Baca file ide.txt di folder ini sebagai instruksi utama proyek. Baca juga seluruh aturan penulisan TTS, skrip F5-TTS, dan style video di repo ini beserta skill di ~/.motion-skills/. Kerjakan semua tahapan di dalam ide.txt secara berurutan tanpa interaksi manual sampai file video final bernama persis hasil_akhir.mp4 (format H.264 + AAC) tercipta di direktori root ini."
 
-      - name: Upload Hasil Video MP4
+      - name: Upload Semua Hasil (MP4, Audio, HTML)
         uses: actions/upload-artifact@v4
         with:
-          name: video-motion-graphics
-          path: hasil_akhir.mp4
+          name: hasil-produksi-video
+          path: |
+            **/*.mp4
+            **/*.wav
+            **/*.mp3
+            **/index.html
+            !node_modules/**
           retention-days: 7
+
