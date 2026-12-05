@@ -1,325 +1,153 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 46.2,
-  "totalDuration": 47.1,
-  "fps": 60,
-  "totalFrames": 2826,
-  "bgmVolume": 0.12,
+  "duration": 55.536,
+  "totalDuration": 56.436,
+  "fps": 30,
+  "totalFrames": 1693,
+  "bgmVolume": 0.13,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
     {
-      "id": "versus_hook",
-      "component": "VersusHook",
+      "id": "hook",
+      "component": "Hook",
       "start": 0.15,
-      "end": 8.219,
-      "startFrame": 9,
-      "endFrame": 493,
+      "end": 6.632,
+      "startFrame": 4,
+      "endFrame": 199,
       "cues": {
-        "openclaw": {
-          "start": 0.15,
-          "end": 3.37,
-          "startFrame": 9,
-          "endFrame": 202
-        },
-        "hermes": {
-          "start": 3.37,
-          "end": 6.79,
-          "startFrame": 202,
-          "endFrame": 407
-        },
-        "answer": {
-          "start": 6.79,
-          "end": 8.219,
-          "startFrame": 407,
-          "endFrame": 493
+        "reveal": {
+          "start": 2.71,
+          "end": 6.632,
+          "startFrame": 81,
+          "endFrame": 199
         }
       },
       "props": {
-        "kicker": "OPENCLAW vs HERMES AGENT",
-        "titleTop": "STARS",
-        "titleMid": "BUKAN",
-        "titleBottom": "JAWABAN",
-        "leftName": "OPENCLAW",
-        "leftStars": "390K",
-        "leftLabel": "EKOSISTEM",
-        "rightName": "HERMES",
-        "rightStars": "260K",
-        "rightLabel": "BELAJAR",
-        "badge": "OPEN-SOURCE • SELF-HOSTED • 2026"
+        "kicker": "HOOK",
+        "headline": "3 AI DISKUSI BARENG?"
       }
     },
     {
-      "id": "versus_position",
-      "component": "VersusPosition",
-      "start": 8.219,
-      "end": 14.486,
-      "startFrame": 493,
-      "endFrame": 869,
+      "id": "masalah",
+      "component": "MasalahChatbot",
+      "start": 6.632,
+      "end": 14.667,
+      "startFrame": 199,
+      "endFrame": 440,
       "cues": {
-        "split": {
-          "start": 8.219,
-          "end": 10.839,
-          "startFrame": 493,
-          "endFrame": 650
+        "chatbot": {
+          "start": 6.632,
+          "end": 10.912,
+          "startFrame": 199,
+          "endFrame": 327
         },
-        "ecosystem": {
-          "start": 10.839,
-          "end": 12.879,
-          "startFrame": 650,
-          "endFrame": 773
+        "revisi": {
+          "start": 10.912,
+          "end": 12.752,
+          "startFrame": 327,
+          "endFrame": 383
         },
-        "learn": {
-          "start": 12.879,
-          "end": 14.486,
-          "startFrame": 773,
-          "endFrame": 869
+        "meleset": {
+          "start": 12.752,
+          "end": 14.667,
+          "startFrame": 383,
+          "endFrame": 440
         }
       },
       "props": {
-        "kicker": "BEDA PALING GEDE",
-        "title": "EKOSISTEM vs BELAJAR",
-        "subtitle": "Dua filosofi agent yang beda.",
-        "leftTitle": "OPENCLAW",
-        "leftSub": "LEBIH LUAS",
-        "leftItems": [
-          "26+ CHANNEL CHAT",
-          "SKILL REGISTRY",
-          "INTEGRASI"
-        ],
-        "rightTitle": "HERMES",
-        "rightSub": "LEBIH PINTAR",
-        "rightItems": [
-          "PERSISTENT MEMORY",
-          "SELF-GENERATED SKILLS",
-          "WORKFLOW BERULANG"
-        ]
+        "kicker": "MASALAH",
+        "title": "CHATBOT BIASA"
       }
     },
     {
-      "id": "versus_features",
-      "component": "VersusFeatures",
-      "start": 14.486,
-      "end": 21.933,
-      "startFrame": 869,
-      "endFrame": 1316,
+      "id": "transformasi",
+      "component": "TransformasiSwarm",
+      "start": 14.667,
+      "end": 22.374,
+      "startFrame": 440,
+      "endFrame": 671,
       "cues": {
-        "channels": {
-          "start": 15.406,
-          "end": 16.646,
-          "startFrame": 924,
-          "endFrame": 999
+        "swarm": {
+          "start": 15.505,
+          "end": 18.047,
+          "startFrame": 465,
+          "endFrame": 541
         },
-        "skills": {
-          "start": 16.646,
-          "end": 17.646,
-          "startFrame": 999,
-          "endFrame": 1059
-        },
-        "memory": {
-          "start": 17.646,
-          "end": 19.226,
-          "startFrame": 1059,
-          "endFrame": 1154
-        },
-        "selfskill": {
-          "start": 19.226,
-          "end": 21.933,
-          "startFrame": 1154,
-          "endFrame": 1316
+        "perintah": {
+          "start": 18.047,
+          "end": 22.374,
+          "startFrame": 541,
+          "endFrame": 671
         }
       },
       "props": {
-        "kicker": "FITUR",
-        "title": "BANYAK CHANNEL vs BISA BELAJAR",
-        "subtitle": "Yang satu luas. Yang satu tumbuh.",
-        "openclawTitle": "OPENCLAW",
-        "openclawSub": "CHANNEL + SKILL",
-        "channels": [
-          "WhatsApp",
-          "Telegram",
-          "Slack",
-          "Discord",
-          "iMessage",
-          "Signal",
-          "Teams",
-          "Matrix",
-          "Email",
-          "SMS"
-        ],
-        "hermesTitle": "HERMES",
-        "hermesSub": "TASK → SKILL",
-        "terminalTitle": "hermes — skill loop",
-        "terminalLines": [
-          "$ hermes",
-          "task complete",
-          "skill saved: weekly-ai-brief",
-          "memory updated"
-        ],
-        "badge": "SKILL BARU • TANPA NULIS ULANG"
+        "kicker": "TRANSFORMASI",
+        "title": "AI OTONOM"
       }
     },
     {
-      "id": "versus_security",
-      "component": "VersusSecurity",
-      "start": 21.933,
-      "end": 31.218,
-      "startFrame": 1316,
-      "endFrame": 1873,
+      "id": "simulasi",
+      "component": "SimulasiAgen",
+      "start": 22.374,
+      "end": 46.098,
+      "startFrame": 671,
+      "endFrame": 1383,
       "cues": {
-        "tradeoff": {
-          "start": 21.933,
-          "end": 24.493,
-          "startFrame": 1316,
-          "endFrame": 1470
+        "riset": {
+          "start": 22.374,
+          "end": 29.414,
+          "startFrame": 671,
+          "endFrame": 882
         },
-        "host": {
-          "start": 24.493,
-          "end": 25.853,
-          "startFrame": 1470,
-          "endFrame": 1551
+        "eksekutor": {
+          "start": 29.414,
+          "end": 36.974,
+          "startFrame": 882,
+          "endFrame": 1109
         },
-        "sandbox": {
-          "start": 25.853,
-          "end": 27.593,
-          "startFrame": 1551,
-          "endFrame": 1656
+        "kritikus": {
+          "start": 36.974,
+          "end": 44.794,
+          "startFrame": 1109,
+          "endFrame": 1344
         },
-        "strict": {
-          "start": 27.593,
-          "end": 28.513,
-          "startFrame": 1656,
-          "endFrame": 1711
-        },
-        "approval": {
-          "start": 28.513,
-          "end": 31.218,
-          "startFrame": 1711,
-          "endFrame": 1873
+        "sempurna": {
+          "start": 44.794,
+          "end": 46.098,
+          "startFrame": 1344,
+          "endFrame": 1383
         }
       },
       "props": {
-        "kicker": "TRADE-OFF",
-        "title": "AKSES vs KONTROL",
-        "subtitle": "Default-nya beda. Cek sebelum kasih akses.",
-        "leftTitle": "OPENCLAW",
-        "leftSub": "DEFAULT: HOST ACCESS",
-        "leftItems": [
-          "sandbox: opt-in",
-          "skill registry: terbuka",
-          "setup: lebih berat"
-        ],
-        "rightTitle": "HERMES",
-        "rightSub": "DEFAULT: APPROVAL",
-        "rightItems": [
-          "manual approvals",
-          "allowlist",
-          "container backend"
-        ],
-        "warning": "Jangan kasih akses penuh sebelum paham risikonya."
+        "kicker": "SIMULASI",
+        "title": "3 AGEN"
       }
     },
     {
-      "id": "versus_verdict",
-      "component": "VersusVerdict",
-      "start": 31.218,
-      "end": 37.592,
-      "startFrame": 1873,
-      "endFrame": 2256,
+      "id": "penutup",
+      "component": "PenutupCTA",
+      "start": 46.098,
+      "end": 56.436,
+      "startFrame": 1383,
+      "endFrame": 1693,
       "cues": {
-        "chat": {
-          "start": 31.918,
-          "end": 33.158,
-          "startFrame": 1915,
-          "endFrame": 1989
+        "selesai": {
+          "start": 49.758,
+          "end": 50.598,
+          "startFrame": 1493,
+          "endFrame": 1518
         },
-        "openclaw": {
-          "start": 33.158,
-          "end": 34.558,
-          "startFrame": 1989,
-          "endFrame": 2073
-        },
-        "workflow": {
-          "start": 34.558,
-          "end": 36.878,
-          "startFrame": 2073,
-          "endFrame": 2213
-        },
-        "hermes": {
-          "start": 36.878,
-          "end": 37.592,
-          "startFrame": 2213,
-          "endFrame": 2256
+        "simpan": {
+          "start": 50.598,
+          "end": 56.436,
+          "startFrame": 1518,
+          "endFrame": 1693
         }
       },
       "props": {
-        "kicker": "VERDICT",
-        "title": "PILIH SESUAI WORKFLOW",
-        "subtitle": "Bukan sesuai jumlah stars.",
-        "leftTitle": "BUTUH BANYAK INTEGRASI?",
-        "leftPick": "OPENCLAW",
-        "leftItems": [
-          "WhatsApp / iMessage / Slack",
-          "ekosistem besar",
-          "siap tinkering"
-        ],
-        "rightTitle": "PUNYA WORKFLOW BERULANG?",
-        "rightPick": "HERMES",
-        "rightItems": [
-          "ingat konteks",
-          "bikin skill sendiri",
-          "lebih ketat"
-        ],
-        "footer": "STARS BUKAN JAWABAN"
-      }
-    },
-    {
-      "id": "versus_outro",
-      "component": "VersusOutro",
-      "start": 37.592,
-      "end": 47.1,
-      "startFrame": 2256,
-      "endFrame": 2826,
-      "cues": {
-        "stars": {
-          "start": 37.592,
-          "end": 39.192,
-          "startFrame": 2256,
-          "endFrame": 2352
-        },
-        "workflow": {
-          "start": 39.192,
-          "end": 40.272,
-          "startFrame": 2352,
-          "endFrame": 2416
-        },
-        "next": {
-          "start": 40.272,
-          "end": 42.612,
-          "startFrame": 2416,
-          "endFrame": 2557
-        },
-        "brand": {
-          "start": 42.612,
-          "end": 43.532,
-          "startFrame": 2557,
-          "endFrame": 2612
-        },
-        "tagline": {
-          "start": 43.532,
-          "end": 47.1,
-          "startFrame": 2612,
-          "endFrame": 2826
-        }
-      },
-      "props": {
-        "kicker": "NEXT",
-        "headlineTop": "MAU BEDAH",
-        "headlineBottom": "KEAMANAN OPENCLAW?",
-        "sub": "Komentar OPENCLAW.",
-        "brand": "EXELYN",
-        "tagline": "AI & CODING MADE SIMPLE",
-        "cta": "OPENCLAW"
+        "kicker": "PENUTUP",
+        "headline": "100% SELESAI OTOMATIS"
       }
     }
   ],
@@ -328,115 +156,37 @@
       "file": "bass_impact_soft.wav",
       "time": 0.15,
       "gain": 0.55,
-      "scene": "versus_hook"
-    },
-    {
-      "file": "card_snap_1.wav",
-      "time": 0.15,
-      "gain": 0.42,
-      "scene": "versus_hook"
-    },
-    {
-      "file": "card_snap_2.wav",
-      "time": 3.37,
-      "gain": 0.42,
-      "scene": "versus_hook"
+      "scene": "hook"
     },
     {
       "file": "ui_pop.wav",
-      "time": 6.79,
-      "gain": 0.38,
-      "scene": "versus_hook"
-    },
-    {
-      "file": "brand_whoosh.wav",
-      "time": 8.219,
+      "time": 6.632,
       "gain": 0.45,
-      "scene": "versus_position"
+      "scene": "masalah"
+    },
+    {
+      "file": "whoosh.wav",
+      "time": 14.667,
+      "gain": 0.5,
+      "scene": "transformasi"
+    },
+    {
+      "file": "scan.wav",
+      "time": 22.374,
+      "gain": 0.4,
+      "scene": "simulasi"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 22.374,
+      "gain": 0.5,
+      "scene": "simulasi"
     },
     {
       "file": "ui_pop.wav",
-      "time": 12.119,
-      "gain": 0.4,
-      "scene": "versus_position"
-    },
-    {
-      "file": "card_snap_1.wav",
-      "time": 13.419,
-      "gain": 0.45,
-      "scene": "versus_position"
-    },
-    {
-      "file": "typing_fast.wav",
-      "time": 15.406,
-      "gain": 0.4,
-      "scene": "versus_features"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 16.646,
+      "time": 46.098,
       "gain": 0.35,
-      "scene": "versus_features"
-    },
-    {
-      "file": "success_chime.wav",
-      "time": 19.226,
-      "gain": 0.42,
-      "scene": "versus_features"
-    },
-    {
-      "file": "glitch_error_soft.wav",
-      "time": 21.933,
-      "gain": 0.35,
-      "scene": "versus_security"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 25.853,
-      "gain": 0.38,
-      "scene": "versus_security"
-    },
-    {
-      "file": "card_snap_2.wav",
-      "time": 27.593,
-      "gain": 0.45,
-      "scene": "versus_security"
-    },
-    {
-      "file": "card_snap_1.wav",
-      "time": 31.918,
-      "gain": 0.45,
-      "scene": "versus_verdict"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 33.158,
-      "gain": 0.38,
-      "scene": "versus_verdict"
-    },
-    {
-      "file": "success_chime.wav",
-      "time": 34.558,
-      "gain": 0.42,
-      "scene": "versus_verdict"
-    },
-    {
-      "file": "brand_whoosh.wav",
-      "time": 39.192,
-      "gain": 0.45,
-      "scene": "versus_outro"
-    },
-    {
-      "file": "card_snap_3.wav",
-      "time": 41.772,
-      "gain": 0.4,
-      "scene": "versus_outro"
-    },
-    {
-      "file": "success_chime.wav",
-      "time": 42.612,
-      "gain": 0.42,
-      "scene": "versus_outro"
+      "scene": "penutup"
     }
   ]
 }

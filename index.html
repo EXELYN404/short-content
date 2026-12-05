@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Multi-Agent Swarm — Exelyn</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root{
+    --bg:#050506;
+    --bgElevated:#0a0a0c;
+    --ink:#f4f4f5;
+    --muted:rgba(244,244,245,0.62);
+    --dim:rgba(244,244,245,0.34);
+    --line:rgba(255,255,255,0.10);
+    --accent:#e4e4e7;
+    --glow:#67e8f9;
+    --blue:#3b82f6;
+    --violet:#a78bfa;
+    --cyan:#22d3ee;
+    --green:#4ade80;
+    --red:#f87171;
+    --amber:#fbbf24;
+    --surface:rgba(255,255,255,0.035);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--ink)}
+  body{font-family:'Inter','Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  #root{position:relative;width:1080px;height:1920px;background:var(--bg);overflow:hidden}
+
+  /* ---------- background : dark perspective grid ---------- */
+  #grid{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(var(--line),transparent 1px),
+      linear-gradient(90deg,var(--line),transparent 1px);
+    background-size:90px 90px;
+    opacity:0.30;
+    transform:perspective(900px) rotateX(55deg) translateY(-260px);
+    transform-origin:bottom;
+  }
+  #gridFade{position:absolute;inset:0;background:linear-gradient(to bottom,transparent,rgba(5,5,6,0.95))}
+
+  /* ---------- ambient glow ---------- */
+  .glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:0.50;pointer-events:none}
+  #g1{width:700px;height:700px;background:var(--glow);top:-260px;left:-120px;opacity:0.35}
+  #g2{width:620px;height:620px;background:var(--violet);right:-140px;bottom:-180px;opacity:0.25}
+  #g3{width:500px;height:500px;background:var(--blue);left:10%;top:10%;opacity:0.20}
+
+  /* ---------- floating light particles ---------- */
+  .particle{position:absolute;width:7px;height:7px;background:#fff;border-radius:50%;box-shadow:0 0 12px rgba(255,255,255,0.6);opacity:0}
+
+  /* ---------- subtle grain ---------- */
+  #grain{
+    position:absolute;inset:0;opacity:0.25;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%%' height='100%%' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- lockup / logo (header mark) ---------- */
+  #lockup{position:absolute;top:46px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;opacity:0.9}
+  #lockup img{width:34px;height:34px;display:block}
+  #lockup .word{font-weight:800;letter-spacing:-0.02em;font-size:22px;color:var(--ink)}
+  #lockup .word b{color:var(--glow)}
+
+  /* ---------- subtitle (lower third, dynamic) ---------- */
+  #subtitle{
+    position:absolute;left:50%;bottom:150px;transform:translateX(-50%);
+    width:920px;text-align:center;color:#fff;
+    font-weight:800;font-size:40px;line-height:1.15;
+    opacity:0;pointer-events:none;
+    text-shadow:0 2px 14px rgba(0,0,0,0.75);
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,0.5));
+  }
+  #subtitle .mark{color:var(--glow)}
+  #subtitle .err{color:var(--red)}
+  #subtitle .ok{color:var(--green)}
+
+  /* ---------- scenes ---------- */
+  #scenes{position:absolute;inset:0}
+  .scene{position:absolute;inset:0;opacity:0;pointer-events:none}
+  .scene.on{pointer-events:auto}
+
+  /* glass card */
+  .glass{
+    position:absolute;background:var(--surface);
+    border:1px solid var(--line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    box-shadow:0 18px 40px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.08);
+    border-radius:18px;
+  }
+
+  .kicker{font-weight:600;font-size:15px;letter-spacing:0.22em;text-transform:uppercase;color:var(--glow);opacity:0.85}
+  .h1{font-weight:800;font-size:56px;line-height:1.08;letter-spacing:-0.02em;color:var(--ink)}
+  .p{font-weight:400;font-size:20px;line-height:1.45;color:var(--muted)}
+
+  /* chat (scene 2) */
+  #chat{position:relative;width:760px;margin:0 auto;padding:40px 28px;display:flex;flex-direction:column;gap:14px}
+  .bubble{position:relative;display:inline-block;max-width:62%;padding:14px 20px;border-radius:16px;font-size:17px;line-height:1.35}
+  .bubble.me{align-self:flex-end;background:var(--bgElevated);border:1px solid var(--line);color:var(--ink)}
+  .bubble.them{align-self:flex-start;background:rgba(59,130,246,0.16);border:1px solid rgba(59,130,246,0.35);color:#dbeafe}
+  .bubble .who{font-size:12px;font-weight:600;opacity:0.6;margin-bottom:6px;display:block}
+  .loading{position:relative;height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;margin-top:10px}
+  .loading .fill{position:absolute;top:0;left:0;height:100%;width:38%;background:linear-gradient(90deg,var(--red),var(--amber));border-radius:3px}
+  .rev{font-family:'Courier New',Courier New,monospace;font-size:14px;color:var(--red);font-weight:600}
+
+  /* agent cards (scene 4) */
+  #agents{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:34px;padding:0 60px}
+  .card{position:relative;width:300px;height:430px;display:flex;flex-direction:column;align-items:center}
+  .card .head{position:absolute;top:16px;left:16px;right:16px;font-family:'Courier New',Courier New,monospace;font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}
+  .card .body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}
+  .card .title{font-weight:800;font-size:21px;line-height:1.2;text-align:center;color:var(--ink);margin-top:10px}
+  .code{font-family:'Courier New',Courier New,monospace;font-size:12px;line-height:1.5;color:var(--accent);white-space:pre;width:250px;text-align:left;opacity:0}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,0.05);border:1px solid var(--line);font-weight:600;font-size:13px;color:var(--ink);opacity:0}
+  .scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);opacity:0}
+  .bug{position:absolute;width:20px;height:20px;background:var(--red);border-radius:4px;opacity:0;box-shadow:0 0 14px var(--red)}
+  .bug::after{content:"\u00D7";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#050506;font-weight:800;font-size:14px}
+  .shield{position:absolute;width:64px;height:64px;background:var(--green);border-radius:50%;opacity:0;box-shadow:0 0 24px var(--green),0 0 45px rgba(74,222,128,0.45);display:flex;align-items:center;justify-content:center}
+  .shield .tick{font-weight:900;font-size:30px;color:#050506}
+  .shot{position:absolute;width:30px;height:30px;background:var(--blue);border-radius:50%;box-shadow:0 0 14px var(--blue);opacity:0}
+  .pipe{position:absolute;border-radius:3px;background:linear-gradient(90deg,var(--glow),#fff);opacity:0}
+  .lightdot{position:absolute;width:10px;height:10px;background:#fff;border-radius:50%;box-shadow:0 0 12px var(--glow);opacity:0}
+  .orbit{position:absolute;border-radius:50%;border:2px solid transparent;pointer-events:none}
+  .orbit.b{border-color:var(--blue)}
+  .orbit.v{border-color:var(--violet)}
+  .orbit.c{border-color:var(--cyan)}
+  .sun{position:absolute;width:30px;height:30px;background:#fff;border-radius:50%;box-shadow:0 0 22px var(--glow);top:50%;left:50%;transform:translate(-50%,-50%);z-index:3}
+  .big{font-weight:800;color:#fff;text-align:center;mix-blend-mode:screen;filter:drop-shadow(0 0 14px rgba(255,255,255,0.4))}
+  .finishbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:700px;background:var(--bgElevated);border:1px solid var(--line);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 20px 50px rgba(0,0,0,0.6),inset 0 1px 0 rgba(255,255,255,0.06);border-radius:22px;padding:46px 34px;text-align:center;opacity:0}
+  .finishbox .bigtext{font-weight:800;font-size:54px;color:var(--ink);letter-spacing:-0.02em}
+  .finishbox .bigtext b{color:var(--green)}
+  .finishbox .sub{margin-top:16px;font-size:19px;color:var(--muted)}
+  .bookmark{position:absolute;width:44px;height:54px;background:#fff;clip-path:polygon(35% 0,100% 0,100% 70%,50% 100%,0 70%,0 0);opacity:0;filter:drop-shadow(0 0 14px rgba(255,255,255,0.6))}
+  .sweep{position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);transform:translateX(-120%)}
+</style>
+</head>
+<body>
+<div id="root">
+  <div id="grid"></div><div id="gridFade"></div><div id="grain"></div>
+  <div class="glow" id="g1"></div><div class="glow" id="g2"></div><div class="glow" id="g3"></div>
+
+  <div id="lockup"><img src="public/logo-exelyn.svg" alt=""><div class="word">EXELYN <b>AI</b></div></div>
+
+  <div id="subtitle"></div>
+
+  <div id="scenes">
+    <!-- SCENE 1 : Hook 0 - 6.63 -->
+    <div id="scene1" class="scene">
+      <div class="sun" id="s1sun"></div>
+      <div class="orbit b" id="o1" style="top:50%;left:50%;width:340px;height:340px;margin:-170px 0 0 -170px"></div>
+      <div class="orbit v" id="o2" style="top:50%;left:50%;width:520px;height:520px;margin:-260px 0 0 -260px"></div>
+      <div class="orbit c" id="o3" style="top:50%;left:50%;width:700px;height:700px;margin:-350px 0 0 -350px;opacity:0.55"></div>
+      <div id="s1group" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+        <div class="big" id="s1num" style="font-size:250px;line-height:1">3</div>
+        <div class="kicker" id="s1k" style="margin-top:26px">3 AI DISKUSI BARENG?</div>
+        <div class="p" id="s1p" style="margin-top:16px;font-size:22px;max-width:820px;text-align:center;opacity:0">Tiga AI, satu tugas, diskusi bareng.</div>
+      </div>
+    </div>
+
+    <!-- SCENE 2 : Masalah chatbot 6.63 - 14.67 -->
+    <div id="scene2" class="scene">
+      <div id="chatbox" class="glass" style="width:760px;height:820px;top:200px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column">
+        <div style="position:absolute;top:20px;left:24px;right:24px;display:flex;justify-content:space-between">
+          <span class="kicker" style="text-transform:none;font-size:15px">CHATBOT BIASA</span>
+          <span style="font-family:'Courier New',Courier New,monospace;font-size:12px;color:var(--dim)">ACTIVE &bull; REVISI BERULANG</span>
+        </div>
+        <div id="chat" style="flex:1;overflow:hidden"></div>
+        <div class="loading" id="load"><div class="fill" id="loadfill"></div></div>
+        <div class="rev" id="rev" style="margin-top:10px;align-self:center">Revisi ke-1</div>
+      </div>
+    </div>
+
+    <!-- SCENE 3 : Transformasi swarm 14.67 - 22.37 -->
+    <div id="scene3" class="scene">
+      <div id="s3explode" style="position:absolute;width:760px;height:820px;top:180px;left:50%;transform:translateX(-50%)"></div>
+      <div id="s3cards" style="position:absolute;top:430px;left:50%;transform:translateX(-50%);display:flex;gap:26px;opacity:0"></div>
+      <div class="pipe" id="pipeA" style="top:600px;left:calc(50% - 120px);width:0;height:4px;transform:translate(-50%,0);transform-origin:left center"></div>
+      <div class="pipe" id="pipeB" style="top:600px;left:calc(50% + 120px);width:0;height:4px;transform:translate(-50%,0);transform-origin:left center"></div>
+      <div class="kicker" id="s3k" style="position:absolute;top:130px;left:50%;transform:translateX(-50%);opacity:0">SATU PERINTAH &rarr; TIM AI OTONOM</div>
+    </div>
+
+    <!-- SCENE 4 : Simulasi 3 agen 22.37 - 46.10 -->
+    <div id="scene4" class="scene">
+      <div id="agents">
+        <!-- Kartu 1 : AI RISET -->
+        <div class="card" id="c1">
+          <div class="head" style="left:auto;right:20px;text-align:right">AI &bull; RISET</div>
+          <div class="body">
+            <svg id="s1radar" width="160" height="160" viewBox="0 0 160 160">
+              <circle cx="80" cy="80" r="72" fill="none" stroke="var(--blue)" stroke-width="2" opacity="0.35"/>
+              <circle cx="80" cy="80" r="44" fill="none" stroke="var(--blue)" stroke-width="1" opacity="0.25"/>
+              <circle cx="80" cy="80" r="18" fill="none" stroke="var(--blue)" stroke-width="2.5" opacity="0.9"/>
+              <line id="r1line" x1="80" y1="80" x2="152" y2="80" stroke="var(--blue)" stroke-width="3"/>
+            </svg>
+            <div class="glass" id="s1datacard" style="width:150px;height:90px;border-radius:10px;opacity:0;margin-top:10px"></div>
+            <div class="glass" id="s1datacard2" style="width:110px;height:64px;border-radius:10px;opacity:0;margin-top:8px"></div>
+          </div>
+          <div class="title" style="color:var(--blue)">AI RISET</div>
+        </div>
+        <div class="pipe" id="p12" style="top:50%;left:350px;width:240px;height:4px;transform:translateY(-50%)"></div>
+        <div class="lightdot" id="ld1" style="top:50%;left:350px;transform:translateY(-50%)"></div>
+
+        <!-- Kartu 2 : AI EKSEKUTOR -->
+        <div class="card" id="c2">
+          <div class="head" style="left:20px;text-align:left">AI &bull; EKSEKUTOR</div>
+          <div class="body">
+            <div class="code" id="c2code">const build = async () => {\n  await ui.render();\n  await design.compose();\n  return assembler.pack();\n};\nbuild();</div>
+            <div class="glass" id="c2ui" style="width:170px;height:200px;border-radius:12px;opacity:0;transform:scale(0.85)"></div>
+          </div>
+          <div class="title" style="color:var(--ink)">AI EKSEKUTOR</div>
+        </div>
+        <div class="pipe" id="p23" style="top:50%;left:700px;width:240px;height:4px;transform:translateY(-50%)"></div>
+        <div class="lightdot" id="ld2" style="top:50%;left:700px;transform:translateY(-50%)"></div>
+
+        <!-- Kartu 3 : AI KRITIKUS -->
+        <div class="card" id="c3">
+          <div class="head" style="left:20px;text-align:left">AI &bull; KRITIKUS</div>
+          <div class="body">
+            <div class="scan" id="c3scan" style="top:40%"></div>
+            <div class="bug" id="c3bug" style="left:44%;top:56%"></div>
+            <div class="shield" id="c3shield"><span class="tick">&#10003;</span></div>
+          </div>
+          <div class="title" style="color:var(--ink)">AI KRITIKUS</div>
+        </div>
+      </div>
+      <div class="badge" id="s4badge" style="position:absolute;bottom:90px;left:50%;transform:translateX(-50%);color:var(--green)">1 TUGAS &rarr; 3 AGEN &rarr; 0 REVISI</div>
+    </div>
+
+    <!-- SCENE 5 : Penutup & CTA 46.10 - 56.44 -->
+    <div id="scene5" class="scene">
+      <div class="finishbox" id="finish">
+        <div class="bigtext">100% SELESAI <b>OTOMATIS</b></div>
+        <div class="sub">Tanpa bolak-balik perintah. Tanpa revisi berulang.</div>
+      </div>
+      <div class="bookmark" id="bookmark" style="left:50%;bottom:130px;transform:translateX(-50%)"></div>
+      <div class="sweep" id="sweep"></div>
+      <div class="kicker" id="s5k" style="position:absolute;bottom:200px;left:50%;transform:translateX(-50%);opacity:0">Simpan &mdash; jangan ketinggalan tren AI.</div>
+    </div>
+  </div>
+</div>
+<script src="lib/gsap.min.js"></script>
+<script>
+// ===================== Subtitles (F5-TTS word-aligned) =====================
+const SUBS = [
+  {t:0.150,e:6.150,text:"Pernah kepikiran nggak, gimana jadinya kalau <span class='mark'>tiga AI</span> disuruh diskusi bareng, buat ngerjain satu tugas?"},
+  {t:6.632,e:10.672,text:"Kalau pakai chatbot biasa, kamu harus bolak-balik kasih perintah manual."},
+  {t:10.912,e:14.032,text:"Minta revisi berkali-kali, tapi hasilnya sering <span class='err'>meleset</span>."},
+  {t:14.667,e:17.847,text:"Nah, di sistem <span class='mark'>Multi-Agent Swarm</span>, cara kerjanya beda total."},
+  {t:18.047,e:21.827,text:"Cukup satu perintah dari kamu, sistem membagi tugas ke tim <span class='mark'>AI otonom</span>."},
+  {t:22.374,e:25.074,text:"Agen pertama berperan sebagai <span class='mark'>Riset</span>."},
+  {t:25.074,e:29.414,text:"Dia otomatis mencari data terbaru, lalu melempar hasilnya ke agen kedua."},
+  {t:29.414,e:31.034,text:"Agen kedua adalah <span class='mark'>Eksekutor</span>."},
+  {t:31.294,e:36.754,text:"Dia menulis kode, menyusun desain, dan merakit semuanya otomatis."},
+  {t:36.974,e:38.694,text:"Terakhir, ada <span class='mark'>Agen Kritikus</span>."},
+  {t:38.874,e:40.674,text:"Dia memindai semua hasil kerja tadi."},
+  {t:40.894,e:45.754,text:"Kalau ada <span class='err'>error</span>, dikembalikan dan diperbaiki otomatis sampai sempurna."},
+  {t:46.098,e:50.598,text:"Hasilnya sudah beres <span class='ok'>seratus persen</span>."},
+  {t:50.598,e:54.658,text:"Simpan video ini sekarang, biar nggak ketinggalan tren AI."}
+];
+const G = gsap.globalTimeline;
+const TOTAL = 56.44;
+
+// ---------- scene fades ----------
+const sc = [
+  ["#scene1",0,6.63],["#scene2",6.63,14.67],["#scene3",14.67,22.37],
+  ["#scene4",22.37,46.10],["#scene5",46.10,56.44]
+];
+sc.forEach(([sel,st,en])=>{
+  G.to(sel,{opacity:1,duration:0.5},st);
+  G.to(sel,{opacity:0,duration:0.5},en);
+});
+
+// ---------- ambient glow drift ----------
+G.to("#g1",{x:120,y:-140,repeat:-1,yoyo:true,duration:8,ease:"sine.inOut"},0);
+G.to("#g2",{x:-110,y:130,repeat:-1,yoyo:true,duration:7,ease:"sine.inOut"},0.5);
+G.to("#g3",{x:90,y:-110,repeat:-1,yoyo:true,duration:9,ease:"sine.inOut"},1);
+
+// ---------- floating particles ----------
+for(let i=0;i<14;i++){
+  const p=document.createElement('div');p.className='particle';p.id='fp'+i;
+  document.getElementById('root').appendChild(p);
+  const sx=Math.random()*1080, sy=Math.random()*1920;
+  G.set(p,{x:sx,y:sy,opacity:0},0);
+  G.to(p,{duration:1+Math.random(),opacity:0.4+Math.random()*0.4,repeat:-1,yoyo:true,ease:"sine.inOut"},i*0.3);
+  G.to(p,{x:sx+(Math.random()*120-60),y:sy+(Math.random()*120-60),duration:6+Math.random()*4,repeat:-1,yoyo:true,ease:"sine.inOut"},i*0.3);
+}
+
+// ---------- SCENE 1 : Hook ----------
+G.set("#s1num",{scale:0.45,opacity:0},0);
+G.to("#s1num",{duration:1.1,scale:1,opacity:1,ease:"back.out(1.7)"},0.15);
+G.to("#s1k",{duration:0.7,opacity:1,y:-10,ease:"power2.out"},1.3);
+G.to("#s1p",{duration:0.7,opacity:1,y:-10,ease:"power2.out"},1.6);
+G.fromTo("#scene1",{scale:1.30},{duration:2.2,scale:1,ease:"power2.out"},0);
+G.to("#s1group",{x:-6,duration:0.06,yoyo:true,repeat:11,ease:"power1.out"},0.45); // impact shake
+G.to("#o1",{duration:6,rotation:360,repeat:-1,ease:"none"},0);
+G.to("#o2",{duration:9,rotation:-360,repeat:-1,ease:"none"},0);
+G.to("#o3",{duration:12,rotation:360,repeat:-1,ease:"none"},0);
+
+// ---------- SCENE 2 : Chatbot problem ----------
+const chat=document.getElementById("chat");
+const turns=["Halo, tolong buatkan desain landing page.","Baik, ini hasilnya.","Revisi: ubah warna jadi gelap.","Oke, sudah.","Revisi: tambah tombol CTA.","Siap.","Revisi: perbaiki typo di hero.","Done.","Revisi: ganti font.","Selesai."];
+turns.forEach((t,i)=>{
+  const b=document.createElement("div");
+  b.className="bubble "+(i%2===0?"them":"me");
+  b.innerHTML=(i%2===0?"<span class='who'>Kamu</span>":"<span class='who'>Bot</span>")+t;
+  b.style.opacity=0;b.style.y="10px";
+  chat.appendChild(b);
+  G.to(b,{duration:0.25,opacity:1,y:0,ease:"power2.out"},7.4+i*0.34);
+  G.to(b,{duration:0.25,opacity:0,y:-10,ease:"power2.in"},7.4+i*0.34+0.30);
+});
+G.to("#rev",{duration:0.3,opacity:1,text:"Revisi ke-1",ease:"none"},10.0);
+G.to("#rev",{duration:0.3,text:"Revisi ke-2",ease:"none"},10.85);
+G.to("#rev",{duration:0.3,text:"Revisi ke-3",ease:"none"},11.70);
+G.to("#rev",{duration:0.3,text:"Revisi ke-4",ease:"none"},12.55);
+G.to("#rev",{duration:0.3,text:"Revisi ke-5",ease:"none"},13.40);
+G.to("#loadfill",{duration:1.2,width:"92%",ease:"none"},8.0);
+G.to("#loadfill",{duration:0.9,width:"38%",ease:"power2.inOut"},9.4);
+G.to("#loadfill",{duration:1.1,width:"76%",ease:"power2.inOut"},10.6);
+G.to("#loadfill",{duration:0.7,width:"92%",ease:"none"},11.9);
+G.set("#loadfill",{background:"linear-gradient(90deg,var(--red),var(--amber))"},8.0);
+
+// ---------- SCENE 3 : Transformasi ----------
+G.fromTo("#s3explode",{scale:1,opacity:1},{duration:0.5,scale:1.35,opacity:0,ease:"power2.in"},14.8);
+G.to("#s3cards",{duration:0.8,opacity:1,y:-20,ease:"power2.out"},15.8);
+G.to("#s3k",{duration:0.7,opacity:1,y:-10,ease:"power2.out"},16.2);
+const cards=[{id:"a1",x:-230,w:240,h:340,t:"AGEN 1"},{id:"a2",x:0,w:240,h:340,t:"AGEN 2"},{id:"a3",x:230,w:240,h:340,t:"AGEN 3"}];
+cards.forEach((c,i)=>{
+  const d=document.createElement("div");
+  d.id=c.id;d.className="glass";
+  d.style.width=c.w+"px";d.style.height=c.h+"px";d.style.top=(430+(440-c.h)/2)+"px";d.style.left="50%";
+  d.style.opacity=0;
+  d.innerHTML='<div style="position:absolute;top:20px;left:20px;right:20px;font-family:Courier New,monospace;font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)">'+c.t+'</div><div style="position:absolute;bottom:28px;left:28px;right:28px;font-weight:800;font-size:20px;color:var(--ink)">Modul '+c.t.slice(-1)+'</div>';
+  document.getElementById("s3cards").appendChild(d);
+  G.set(d,{x:c.x,y:0,scale:0.55,opacity:0},15.8);
+  G.to(d,{duration:0.75,scale:1,opacity:1,ease:"back.out(1.4)"},16.0+i*0.22);
+});
+G.to("#pipeA",{duration:0.5,opacity:1,scaleX:1,ease:"power2.out"},17.0);
+G.to("#pipeB",{duration:0.5,opacity:1,scaleX:1,ease:"power2.out"},17.3);
+
+// ---------- SCENE 4 : Simulasi 3 agen ----------
+const cam4=document.createElement("div");cam4.id="cam4";cam4.style.position="absolute";cam4.style.inset="0";cam4.style.transformOrigin="center";
+document.getElementById("agents").parentNode.insertBefore(cam4,document.getElementById("agents"));
+document.getElementById("agents").style.position="absolute";document.getElementById("agents").style.inset="0";
+cam4.appendChild(document.getElementById("agents"));
+G.to("#r1line",{duration:1.6,rotation:360,transformOrigin:"80px 80px",repeat:-1,ease:"none"},22.6);
+G.to("#s1datacard",{duration:0.4,opacity:1,y:-14,ease:"power2.out"},23.2);
+G.to("#s1datacard2",{duration:0.4,opacity:1,y:-10,ease:"power2.out"},23.5);
+for(let k=0;k<6;k++){
+  const pr=document.createElement("div");pr.className="shot";pr.id="pt"+k;
+  document.getElementById("c1").appendChild(pr);
+  G.set(pr,{x:150,y:190,opacity:0},24.0+k*0.12);
+  G.to(pr,{duration:0.5,x:690,y:190,opacity:1,ease:"power2.out"},24.1+k*0.12);
+  G.to(pr,{duration:0.25,opacity:0,scale:0},24.6+k*0.12);
+}
+G.to("#c2code",{duration:1.0,opacity:1,y:0,ease:"power2.out"},26.8);
+G.to("#c2ui",{duration:0.8,scale:1,opacity:1,ease:"back.out(1.7)"},27.6);
+G.to("#c2ui",{duration:0.5,opacity:0,scale:1.15,ease:"power2.in"},28.6);
+G.to("#c3scan",{duration:1.0,top:"92%",ease:"none"},29.6);
+G.to("#c3scan",{duration:1.0,top:"40%",ease:"none"},31.0);
+G.to("#c3bug",{duration:0.4,opacity:1,scale:1.2,ease:"back.out(1.7)"},31.4);
+G.to("#c3bug",{duration:0.4,opacity:1,scale:1,ease:"none"},32.0);
+G.to("#c3shield",{duration:0.5,opacity:1,scale:1,ease:"back.out(1.8)"},32.6);
+G.to("#c3shield .tick",{duration:0.4,scale:1.4,opacity:1,ease:"back.out(1.7)"},32.8);
+G.to("#s4badge",{duration:0.6,opacity:1,y:-8,ease:"power2.out"},33.6);
+G.fromTo("#cam4",{scale:1,x:0},{duration:3,scale:1.05,x:-140,ease:"sine.inOut"},23.2);
+G.fromTo("#cam4",{scale:1.05,x:-140},{duration:3,scale:1,x:0,ease:"sine.inOut"},29.2);
+G.fromTo("#cam4",{scale:1,x:0},{duration:3,scale:1.02,x:120,ease:"sine.inOut"},33.2);
+
+// ---------- SCENE 5 : Outro CTA ----------
+G.to("#finish",{duration:0.9,opacity:1,scale:1,ease:"back.out(1.4)"},46.6);
+G.to("#sweep",{duration:1.6,transform:"translateX(120%)",ease:"power2.out"},47.2);
+G.to("#bookmark",{duration:0.6,opacity:1,scale:1,ease:"back.out(1.7)",y:-14},48.0);
+G.to("#bookmark",{duration:0.35,y:-18,yoyo:true,repeat:3,ease:"power1.inOut"},49.0);
+G.to("#s5k",{duration:0.6,opacity:1,y:-8,ease:"power2.out"},50.0);
+
+// ---------- runtime subtitle hook ----------
+window.__setSubtitle = function(t){
+  const el=document.getElementById("subtitle");
+  let active=null;
+  for(const s of SUBS){ if(t>=s.t && t<s.e){ active=s; break; } }
+  if(active){ el.innerHTML=active.text; el.style.opacity="1"; }
+  else { el.style.opacity="0"; }
+};
+
+G.seek(0);
+window.__setSubtitle(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+Pernah kepikiran nggak, gimana jadinya kalau tiga AI disuruh diskusi bareng, buat ngerjain satu tugas?
+Kalau pakai chatbot biasa, kamu harus bolak-balik kasih perintah manual. Minta revisi berkali-kali, tapi hasilnya sering meleset.
+Nah, di sistem Multi-Agent Swarm, cara kerjanya beda total. Cukup satu perintah dari kamu, sistem langsung membagi tugas ke tim AI otonom.
+Agen pertama berperan sebagai Riset. Dia otomatis mencari data terbaru di internet, lalu melempar hasilnya ke agen kedua.
+Agen kedua adalah Eksekutor. Dia langsung menulis kode, menyusun desain, dan merakit semuanya tanpa perlu kamu suruh lagi.
+Terakhir, ada Agen Kritikus. Dia memindai semua hasil kerja tadi. Kalau ada error, langsung dikembalikan dan diperbaiki otomatis sampai sempurna.
+Kamu cukup duduk santai, dan terima hasil akhirnya yang sudah beres seratus persen. Simpan video ini sekarang, biar kamu nggak ketinggalan tren AI berikutnya!

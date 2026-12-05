@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "title": "Multi-Agent Swarm — Tiga AI Kerja Bareng",
+    "slug": "multi_agent_swarm",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "tailSeconds": 0.9,
+    "bgmVolume": 0.13,
+    "bgmFadeOutSeconds": 2.0,
+    "voice": "f5-tts:Eempostor/F5-TTS-INDO-FINETUNE-V2 (ref_prabowo)",
+    "rate": "1.0x",
+    "pitch": "reference"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "component": "Hook",
+      "narration": "Pernah kepikiran nggak, gimana jadinya kalau tiga AI disuruh diskusi bareng, buat ngerjain satu tugas?",
+      "sfx": [{"file": "bass_impact_soft.wav", "at": 0.0, "gain": 0.55}],
+      "cues": [{"id": "reveal", "phrase": "tiga AI disuruh diskusi bareng"}],
+      "props": {"kicker": "HOOK", "headline": "3 AI DISKUSI BARENG?"}
+    },
+    {
+      "id": "masalah",
+      "component": "MasalahChatbot",
+      "narration": "Kalau pakai chatbot biasa, kamu harus bolak-balik kasih perintah manual. Minta revisi berkali-kali, tapi hasilnya sering meleset.",
+      "sfx": [{"file": "ui_pop.wav", "at": 0.0, "gain": 0.45}],
+      "cues": [
+        {"id": "chatbot", "phrase": "Kalau pakai chatbot biasa"},
+        {"id": "revisi", "phrase": "Minta revisi berkali-kali"},
+        {"id": "meleset", "phrase": "hasilnya sering meleset"}
+      ],
+      "props": {"kicker": "MASALAH", "title": "CHATBOT BIASA"}
+    },
+    {
+      "id": "transformasi",
+      "component": "TransformasiSwarm",
+      "narration": "Nah, di sistem Multi-Agent Swarm, cara kerjanya beda total. Cukup satu perintah dari kamu, sistem langsung membagi tugas ke tim AI otonom.",
+      "sfx": [{"file": "whoosh.wav", "at": 0.0, "gain": 0.5}],
+      "cues": [
+        {"id": "swarm", "phrase": "Multi-Agent Swarm"},
+        {"id": "perintah", "phrase": "Cukup satu perintah dari kamu"}
+      ],
+      "props": {"kicker": "TRANSFORMASI", "title": "AI OTONOM"}
+    },
+    {
+      "id": "simulasi",
+      "component": "SimulasiAgen",
+      "narration": "Agen pertama berperan sebagai Riset. Dia otomatis mencari data terbaru di internet, lalu melempar hasilnya ke agen kedua. Agen kedua adalah Eksekutor. Dia langsung menulis kode, menyusun desain, dan merakit semuanya tanpa perlu kamu suruh lagi. Terakhir, ada Agen Kritikus. Dia memindai semua hasil kerja tadi. Kalau ada error, langsung dikembalikan dan diperbaiki otomatis sampai sempurna.",
+      "sfx": [
+        {"file": "scan.wav", "at": 0.0, "gain": 0.4},
+        {"file": "success_chime.wav", "at": 0.0, "gain": 0.5}
+      ],
+      "cues": [
+        {"id": "riset", "phrase": "Agen pertama berperan sebagai Riset"},
+        {"id": "eksekutor", "phrase": "Agen kedua adalah Eksekutor"},
+        {"id": "kritikus", "phrase": "Terakhir, ada Agen Kritikus"},
+        {"id": "sempurna", "phrase": "sampai sempurna"}
+      ],
+      "props": {"kicker": "SIMULASI", "title": "3 AGEN"}
+    },
+    {
+      "id": "penutup",
+      "component": "PenutupCTA",
+      "narration": "Kamu cukup duduk santai, dan terima hasil akhirnya yang sudah beres seratus persen. Simpan video ini sekarang, biar kamu nggak ketinggalan tren AI berikutnya!",
+      "sfx": [{"file": "ui_pop.wav", "at": 0.0, "gain": 0.35}],
+      "cues": [
+        {"id": "selesai", "phrase": "seratus persen"},
+        {"id": "simpan", "phrase": "Simpan video ini sekarang"}
+      ],
+      "props": {"kicker": "PENUTUP", "headline": "100% SELESAI OTOMATIS"}
+    }
+  ]
+}

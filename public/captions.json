@@ -2,603 +2,683 @@
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
   "ref_audio": "input/ref/ref_voice.wav",
-  "ref_text": "Eh, guys, gua udah sampai nih di hotel di hari kedua lagi ngerjain beberapa hal, lagi upload-upload video YouTube.",
-  "speed": 0.96,
-  "nfe_step": 20,
+  "ref_text": "Selamat pagi, salam sejahtera bagi kita sekalian.",
+  "speed": 1.0,
+  "nfe_step": 16,
   "voice": "F5-TTS-INDO-FINETUNE-V2 (male casual reference)",
-  "rate": "0.96x",
+  "rate": "1.0x",
   "pitch": "reference",
-  "duration": 46.2,
+  "duration": 55.536,
   "words": [
     {
-      "text": "OpenClaw",
+      "text": "Pernah",
       "start": 0.15,
-      "end": 0.518
+      "end": 0.51
     },
     {
-      "text": "tiga",
-      "start": 0.518,
-      "end": 0.653
+      "text": "kepikiran",
+      "start": 0.51,
+      "end": 0.99
     },
     {
-      "text": "ratus",
-      "start": 0.653,
-      "end": 0.799
+      "text": "nggak,",
+      "start": 0.99,
+      "end": 1.25
     },
     {
-      "text": "sembilan",
-      "start": 0.799,
-      "end": 0.994
+      "text": "gimana",
+      "start": 1.25,
+      "end": 1.75
     },
     {
-      "text": "puluh",
-      "start": 0.994,
-      "end": 1.083
-    },
-    {
-      "text": "ribu",
-      "start": 1.53,
-      "end": 2.53
-    },
-    {
-      "text": "stars.",
-      "start": 2.53,
-      "end": 2.79
-    },
-    {
-      "text": "Hermes",
-      "start": 3.37,
-      "end": 3.87
-    },
-    {
-      "text": "dua",
-      "start": 3.87,
-      "end": 3.986
-    },
-    {
-      "text": "ratus",
-      "start": 3.986,
-      "end": 4.181
-    },
-    {
-      "text": "enam",
-      "start": 4.181,
-      "end": 4.336
-    },
-    {
-      "text": "puluh",
-      "start": 4.336,
-      "end": 4.53
-    },
-    {
-      "text": "ribu.",
-      "start": 4.53,
-      "end": 5.53
-    },
-    {
-      "text": "Tapi",
-      "start": 5.59,
-      "end": 5.79
-    },
-    {
-      "text": "yang",
-      "start": 5.79,
-      "end": 5.89
-    },
-    {
-      "text": "paling",
-      "start": 5.89,
-      "end": 6.05
-    },
-    {
-      "text": "cocok",
-      "start": 6.05,
-      "end": 6.41
-    },
-    {
-      "text": "buat",
-      "start": 6.41,
-      "end": 6.51
-    },
-    {
-      "text": "kamu",
-      "start": 6.51,
-      "end": 6.79
-    },
-    {
-      "text": "belum",
-      "start": 6.79,
-      "end": 6.99
-    },
-    {
-      "text": "tentu",
-      "start": 6.99,
-      "end": 7.35
-    },
-    {
-      "text": "yang",
-      "start": 7.35,
-      "end": 7.45
-    },
-    {
-      "text": "paling",
-      "start": 7.45,
-      "end": 7.61
-    },
-    {
-      "text": "rame.",
-      "start": 7.61,
-      "end": 8.01
-    },
-    {
-      "text": "Dua-duanya",
-      "start": 8.219,
-      "end": 8.539
-    },
-    {
-      "text": "agent",
-      "start": 8.539,
-      "end": 9.099
-    },
-    {
-      "text": "open-source.",
-      "start": 9.099,
-      "end": 9.279
-    },
-    {
-      "text": "Beda",
-      "start": 10.059,
-      "end": 10.339
-    },
-    {
-      "text": "paling",
-      "start": 10.339,
-      "end": 10.519
-    },
-    {
-      "text": "gede:",
-      "start": 10.519,
-      "end": 10.839
-    },
-    {
-      "text": "OpenClaw",
-      "start": 10.839,
-      "end": 11.439
-    },
-    {
-      "text": "juara",
-      "start": 11.439,
-      "end": 11.859
-    },
-    {
-      "text": "di",
-      "start": 11.859,
-      "end": 12.119
-    },
-    {
-      "text": "ekosistem.",
-      "start": 12.119,
-      "end": 12.779
-    },
-    {
-      "text": "Hermes",
-      "start": 12.879,
-      "end": 13.119
-    },
-    {
-      "text": "juara",
-      "start": 13.119,
-      "end": 13.319
-    },
-    {
-      "text": "di",
-      "start": 13.319,
-      "end": 13.419
-    },
-    {
-      "text": "cara",
-      "start": 13.419,
-      "end": 13.599
-    },
-    {
-      "text": "dia",
-      "start": 13.599,
-      "end": 13.739
-    },
-    {
-      "text": "belajar.",
-      "start": 13.739,
-      "end": 14.119
-    },
-    {
-      "text": "OpenClaw",
-      "start": 14.486,
-      "end": 15.026
-    },
-    {
-      "text": "punya",
-      "start": 15.026,
-      "end": 15.406
-    },
-    {
-      "text": "puluhan",
-      "start": 15.406,
-      "end": 15.786
-    },
-    {
-      "text": "channel",
-      "start": 15.786,
-      "end": 16.086
-    },
-    {
-      "text": "chat",
-      "start": 16.086,
-      "end": 16.386
-    },
-    {
-      "text": "dan",
-      "start": 16.386,
-      "end": 16.646
-    },
-    {
-      "text": "ribuan",
-      "start": 16.646,
-      "end": 17.186
-    },
-    {
-      "text": "skill.",
-      "start": 17.186,
-      "end": 17.426
-    },
-    {
-      "text": "Hermes",
-      "start": 17.646,
-      "end": 18.106
-    },
-    {
-      "text": "punya",
-      "start": 18.106,
-      "end": 18.326
-    },
-    {
-      "text": "memori,",
-      "start": 18.326,
-      "end": 18.726
-    },
-    {
-      "text": "dan",
-      "start": 18.726,
-      "end": 19.046
-    },
-    {
-      "text": "bisa",
-      "start": 19.046,
-      "end": 19.226
-    },
-    {
-      "text": "bikin",
-      "start": 19.226,
-      "end": 19.526
-    },
-    {
-      "text": "skill",
-      "start": 19.526,
-      "end": 19.706
-    },
-    {
-      "text": "sendiri",
-      "start": 19.706,
-      "end": 20.026
-    },
-    {
-      "text": "dari",
-      "start": 20.026,
-      "end": 20.226
-    },
-    {
-      "text": "tugas",
-      "start": 20.226,
-      "end": 20.766
-    },
-    {
-      "text": "yang",
-      "start": 20.766,
-      "end": 20.986
-    },
-    {
-      "text": "dia",
-      "start": 20.986,
-      "end": 21.166
-    },
-    {
-      "text": "selesaikan.",
-      "start": 21.166,
-      "end": 21.606
-    },
-    {
-      "text": "Tapi",
-      "start": 21.933,
-      "end": 22.253
-    },
-    {
-      "text": "ada",
-      "start": 22.253,
-      "end": 22.433
-    },
-    {
-      "text": "trade-off.",
-      "start": 22.433,
-      "end": 22.613
-    },
-    {
-      "text": "OpenClaw",
-      "start": 22.613,
-      "end": 23.509
-    },
-    {
-      "text": "default-nya",
-      "start": 23.509,
-      "end": 24.293
-    },
-    {
-      "text": "kasih",
-      "start": 24.293,
-      "end": 24.493
-    },
-    {
-      "text": "akses",
-      "start": 24.493,
-      "end": 24.973
-    },
-    {
-      "text": "host",
-      "start": 25.053,
-      "end": 25.213
-    },
-    {
-      "text": "penuh",
-      "start": 25.213,
-      "end": 25.593
+      "text": "jadinya",
+      "start": 1.75,
+      "end": 2.21
     },
     {
       "text": "kalau",
-      "start": 25.713,
-      "end": 25.853
+      "start": 2.21,
+      "end": 2.71
     },
     {
-      "text": "sandbox",
-      "start": 25.853,
-      "end": 26.233
-    },
-    {
-      "text": "nggak",
-      "start": 26.233,
-      "end": 26.513
-    },
-    {
-      "text": "dinyalain.",
-      "start": 26.513,
-      "end": 27.073
-    },
-    {
-      "text": "Hermes",
-      "start": 27.593,
-      "end": 28.033
-    },
-    {
-      "text": "lebih",
-      "start": 28.033,
-      "end": 28.233
-    },
-    {
-      "text": "ketat:",
-      "start": 28.233,
-      "end": 28.513
-    },
-    {
-      "text": "approval",
-      "start": 28.513,
-      "end": 28.893
-    },
-    {
-      "text": "manual,",
-      "start": 28.893,
-      "end": 29.333
-    },
-    {
-      "text": "allowlist,",
-      "start": 29.333,
-      "end": 30.173
-    },
-    {
-      "text": "dan",
-      "start": 30.173,
-      "end": 30.253
-    },
-    {
-      "text": "backend",
-      "start": 30.253,
-      "end": 30.493
-    },
-    {
-      "text": "container.",
-      "start": 30.493,
-      "end": 30.953
-    },
-    {
-      "text": "Jadi:",
-      "start": 31.218,
-      "end": 31.538
-    },
-    {
-      "text": "butuh",
-      "start": 31.538,
-      "end": 31.918
-    },
-    {
-      "text": "integrasi",
-      "start": 31.918,
-      "end": 32.498
-    },
-    {
-      "text": "chat",
-      "start": 32.498,
-      "end": 32.738
-    },
-    {
-      "text": "terbanyak?",
-      "start": 32.738,
-      "end": 33.158
-    },
-    {
-      "text": "OpenClaw.",
-      "start": 33.158,
-      "end": 33.978
-    },
-    {
-      "text": "Punya",
-      "start": 33.978,
-      "end": 34.558
-    },
-    {
-      "text": "workflow",
-      "start": 34.558,
-      "end": 34.898
-    },
-    {
-      "text": "berulang",
-      "start": 34.898,
-      "end": 35.458
-    },
-    {
-      "text": "dan",
-      "start": 35.458,
-      "end": 35.658
-    },
-    {
-      "text": "mau",
-      "start": 35.658,
-      "end": 35.818
-    },
-    {
-      "text": "agent",
-      "start": 35.818,
-      "end": 36.138
-    },
-    {
-      "text": "yang",
-      "start": 36.138,
-      "end": 36.238
-    },
-    {
-      "text": "makin",
-      "start": 36.238,
-      "end": 36.478
-    },
-    {
-      "text": "pinter?",
-      "start": 36.478,
-      "end": 36.778
-    },
-    {
-      "text": "Hermes.",
-      "start": 36.878,
-      "end": 37.318
-    },
-    {
-      "text": "Jangan",
-      "start": 37.592,
-      "end": 38.012
-    },
-    {
-      "text": "pilih",
-      "start": 38.012,
-      "end": 38.332
-    },
-    {
-      "text": "karena",
-      "start": 38.332,
-      "end": 38.412
-    },
-    {
-      "text": "stars.",
-      "start": 38.412,
-      "end": 38.772
-    },
-    {
-      "text": "Pilih",
-      "start": 39.192,
-      "end": 39.432
-    },
-    {
-      "text": "karena",
-      "start": 39.432,
-      "end": 39.552
-    },
-    {
-      "text": "workflow.",
-      "start": 39.552,
-      "end": 39.992
-    },
-    {
-      "text": "Mau",
-      "start": 40.272,
-      "end": 40.872
-    },
-    {
-      "text": "aku",
-      "start": 40.872,
-      "end": 41.052
-    },
-    {
-      "text": "bedah",
-      "start": 41.052,
-      "end": 41.332
-    },
-    {
-      "text": "keamanan",
-      "start": 41.332,
-      "end": 41.772
-    },
-    {
-      "text": "OpenClaw",
-      "start": 41.772,
-      "end": 42.172
-    },
-    {
-      "text": "berikutnya?",
-      "start": 42.172,
-      "end": 42.612
-    },
-    {
-      "text": "EXELYN.",
-      "start": 42.612,
-      "end": 43.532
+      "text": "tiga",
+      "start": 2.71,
+      "end": 3.05
     },
     {
       "text": "AI",
-      "start": 43.532,
-      "end": 43.912
+      "start": 3.05,
+      "end": 3.29
+    },
+    {
+      "text": "disuruh",
+      "start": 3.29,
+      "end": 3.63
+    },
+    {
+      "text": "diskusi",
+      "start": 3.63,
+      "end": 4.01
+    },
+    {
+      "text": "bareng,",
+      "start": 4.01,
+      "end": 4.65
+    },
+    {
+      "text": "buat",
+      "start": 4.65,
+      "end": 4.91
+    },
+    {
+      "text": "ngerjain",
+      "start": 4.91,
+      "end": 5.39
+    },
+    {
+      "text": "satu",
+      "start": 5.39,
+      "end": 5.63
+    },
+    {
+      "text": "tugas?",
+      "start": 5.63,
+      "end": 6.15
+    },
+    {
+      "text": "Kalau",
+      "start": 6.632,
+      "end": 6.892
+    },
+    {
+      "text": "pakai",
+      "start": 6.892,
+      "end": 7.152
+    },
+    {
+      "text": "chatbot",
+      "start": 7.152,
+      "end": 7.532
+    },
+    {
+      "text": "biasa,",
+      "start": 7.532,
+      "end": 8.072
+    },
+    {
+      "text": "kamu",
+      "start": 8.332,
+      "end": 8.552
+    },
+    {
+      "text": "harus",
+      "start": 8.552,
+      "end": 8.792
+    },
+    {
+      "text": "bolak-balik",
+      "start": 8.792,
+      "end": 9.152
+    },
+    {
+      "text": "kasih",
+      "start": 9.552,
+      "end": 9.832
+    },
+    {
+      "text": "perintah",
+      "start": 9.832,
+      "end": 10.312
+    },
+    {
+      "text": "manual.",
+      "start": 10.312,
+      "end": 10.672
+    },
+    {
+      "text": "Minta",
+      "start": 10.912,
+      "end": 11.192
+    },
+    {
+      "text": "revisi",
+      "start": 11.192,
+      "end": 11.632
+    },
+    {
+      "text": "berkali-kali,",
+      "start": 11.632,
+      "end": 12.032
+    },
+    {
+      "text": "tapi",
+      "start": 12.592,
+      "end": 12.752
+    },
+    {
+      "text": "hasilnya",
+      "start": 12.752,
+      "end": 13.272
+    },
+    {
+      "text": "sering",
+      "start": 13.272,
+      "end": 13.592
+    },
+    {
+      "text": "meleset.",
+      "start": 13.592,
+      "end": 14.032
+    },
+    {
+      "text": "Nah,",
+      "start": 14.667,
+      "end": 14.907
+    },
+    {
+      "text": "di",
+      "start": 15.167,
+      "end": 15.247
+    },
+    {
+      "text": "sistem",
+      "start": 15.247,
+      "end": 15.487
+    },
+    {
+      "text": "Multi-Agent",
+      "start": 15.487,
+      "end": 15.787
+    },
+    {
+      "text": "Swarm,",
+      "start": 15.787,
+      "end": 16.567
+    },
+    {
+      "text": "cara",
+      "start": 16.567,
+      "end": 16.767
+    },
+    {
+      "text": "kerjanya",
+      "start": 16.767,
+      "end": 17.247
+    },
+    {
+      "text": "beda",
+      "start": 17.247,
+      "end": 17.547
+    },
+    {
+      "text": "total.",
+      "start": 17.547,
+      "end": 17.847
+    },
+    {
+      "text": "Cukup",
+      "start": 18.047,
+      "end": 18.387
+    },
+    {
+      "text": "satu",
+      "start": 18.387,
+      "end": 18.547
+    },
+    {
+      "text": "perintah",
+      "start": 18.547,
+      "end": 18.927
+    },
+    {
+      "text": "dari",
+      "start": 18.927,
+      "end": 19.047
+    },
+    {
+      "text": "kamu,",
+      "start": 19.047,
+      "end": 19.387
+    },
+    {
+      "text": "sistem",
+      "start": 19.567,
+      "end": 19.927
+    },
+    {
+      "text": "langsung",
+      "start": 19.927,
+      "end": 20.247
+    },
+    {
+      "text": "membagi",
+      "start": 20.247,
+      "end": 20.627
+    },
+    {
+      "text": "tugas",
+      "start": 20.627,
+      "end": 20.907
+    },
+    {
+      "text": "ke",
+      "start": 20.907,
+      "end": 21.027
+    },
+    {
+      "text": "tim",
+      "start": 21.027,
+      "end": 21.187
+    },
+    {
+      "text": "AI",
+      "start": 21.187,
+      "end": 21.347
+    },
+    {
+      "text": "otonom.",
+      "start": 21.347,
+      "end": 21.827
+    },
+    {
+      "text": "Agen",
+      "start": 22.374,
+      "end": 23.414
+    },
+    {
+      "text": "pertama",
+      "start": 23.414,
+      "end": 23.794
+    },
+    {
+      "text": "berperan",
+      "start": 23.794,
+      "end": 24.274
+    },
+    {
+      "text": "sebagai",
+      "start": 24.274,
+      "end": 24.474
+    },
+    {
+      "text": "Riset.",
+      "start": 24.474,
+      "end": 25.074
+    },
+    {
+      "text": "Dia",
+      "start": 25.074,
+      "end": 25.154
+    },
+    {
+      "text": "otomatis",
+      "start": 25.154,
+      "end": 25.674
+    },
+    {
+      "text": "mencari",
+      "start": 25.674,
+      "end": 25.994
+    },
+    {
+      "text": "data",
+      "start": 25.994,
+      "end": 26.294
+    },
+    {
+      "text": "terbaru",
+      "start": 26.294,
+      "end": 26.854
+    },
+    {
+      "text": "di",
+      "start": 26.854,
+      "end": 26.934
+    },
+    {
+      "text": "internet,",
+      "start": 26.934,
+      "end": 27.314
+    },
+    {
+      "text": "lalu",
+      "start": 27.554,
+      "end": 27.774
+    },
+    {
+      "text": "melempar",
+      "start": 27.774,
+      "end": 28.194
+    },
+    {
+      "text": "hasilnya",
+      "start": 28.194,
+      "end": 28.614
+    },
+    {
+      "text": "ke",
+      "start": 28.614,
+      "end": 28.774
+    },
+    {
+      "text": "agen",
+      "start": 28.774,
+      "end": 29.014
+    },
+    {
+      "text": "kedua.",
+      "start": 29.014,
+      "end": 29.414
+    },
+    {
+      "text": "Agen",
+      "start": 29.414,
+      "end": 29.834
+    },
+    {
+      "text": "kedua",
+      "start": 29.834,
+      "end": 30.194
+    },
+    {
+      "text": "adalah",
+      "start": 30.194,
+      "end": 30.454
+    },
+    {
+      "text": "Eksekutor.",
+      "start": 30.454,
+      "end": 31.034
+    },
+    {
+      "text": "Dia",
+      "start": 31.294,
+      "end": 31.474
+    },
+    {
+      "text": "langsung",
+      "start": 31.474,
+      "end": 31.974
+    },
+    {
+      "text": "menulis",
+      "start": 31.974,
+      "end": 32.334
+    },
+    {
+      "text": "kode,",
+      "start": 32.334,
+      "end": 32.634
+    },
+    {
+      "text": "menyusun",
+      "start": 32.954,
+      "end": 33.354
+    },
+    {
+      "text": "desain,",
+      "start": 33.354,
+      "end": 33.794
     },
     {
       "text": "dan",
-      "start": 43.912,
-      "end": 44.152
+      "start": 34.074,
+      "end": 34.154
     },
     {
-      "text": "coding,",
-      "start": 44.152,
-      "end": 44.452
+      "text": "merakit",
+      "start": 34.154,
+      "end": 34.594
     },
     {
-      "text": "dibuat",
-      "start": 44.452,
-      "end": 45.012
+      "text": "semuanya",
+      "start": 34.594,
+      "end": 35.074
     },
     {
-      "text": "simpel.",
-      "start": 45.012,
-      "end": 45.412
+      "text": "tanpa",
+      "start": 35.074,
+      "end": 35.574
+    },
+    {
+      "text": "perlu",
+      "start": 35.574,
+      "end": 35.834
+    },
+    {
+      "text": "kamu",
+      "start": 35.834,
+      "end": 36.094
+    },
+    {
+      "text": "suruh",
+      "start": 36.094,
+      "end": 36.454
+    },
+    {
+      "text": "lagi.",
+      "start": 36.454,
+      "end": 36.754
+    },
+    {
+      "text": "Terakhir,",
+      "start": 36.974,
+      "end": 37.374
+    },
+    {
+      "text": "ada",
+      "start": 37.374,
+      "end": 37.754
+    },
+    {
+      "text": "Agen",
+      "start": 37.754,
+      "end": 38.094
+    },
+    {
+      "text": "Kritikus.",
+      "start": 38.094,
+      "end": 38.694
+    },
+    {
+      "text": "Dia",
+      "start": 38.874,
+      "end": 38.974
+    },
+    {
+      "text": "memindai",
+      "start": 38.974,
+      "end": 39.414
+    },
+    {
+      "text": "semua",
+      "start": 39.414,
+      "end": 39.634
+    },
+    {
+      "text": "hasil",
+      "start": 39.634,
+      "end": 39.994
+    },
+    {
+      "text": "kerja",
+      "start": 39.994,
+      "end": 40.374
+    },
+    {
+      "text": "tadi.",
+      "start": 40.374,
+      "end": 40.674
+    },
+    {
+      "text": "Kalau",
+      "start": 40.894,
+      "end": 41.114
+    },
+    {
+      "text": "ada",
+      "start": 41.114,
+      "end": 41.354
+    },
+    {
+      "text": "error,",
+      "start": 41.354,
+      "end": 41.654
+    },
+    {
+      "text": "langsung",
+      "start": 41.654,
+      "end": 42.334
+    },
+    {
+      "text": "dikembalikan",
+      "start": 42.334,
+      "end": 43.294
+    },
+    {
+      "text": "dan",
+      "start": 43.294,
+      "end": 43.594
+    },
+    {
+      "text": "diperbaiki",
+      "start": 43.594,
+      "end": 44.074
+    },
+    {
+      "text": "otomatis",
+      "start": 44.074,
+      "end": 44.794
+    },
+    {
+      "text": "sampai",
+      "start": 44.794,
+      "end": 45.134
+    },
+    {
+      "text": "sempurna.",
+      "start": 45.134,
+      "end": 45.754
+    },
+    {
+      "text": "Kamu",
+      "start": 46.098,
+      "end": 46.418
+    },
+    {
+      "text": "cukup",
+      "start": 46.418,
+      "end": 46.738
+    },
+    {
+      "text": "duduk",
+      "start": 46.738,
+      "end": 46.998
+    },
+    {
+      "text": "santai,",
+      "start": 46.998,
+      "end": 47.518
+    },
+    {
+      "text": "dan",
+      "start": 47.518,
+      "end": 47.758
+    },
+    {
+      "text": "terima",
+      "start": 47.758,
+      "end": 48.078
+    },
+    {
+      "text": "hasil",
+      "start": 48.078,
+      "end": 48.358
+    },
+    {
+      "text": "akhirnya",
+      "start": 48.358,
+      "end": 48.818
+    },
+    {
+      "text": "yang",
+      "start": 48.818,
+      "end": 49.098
+    },
+    {
+      "text": "sudah",
+      "start": 49.098,
+      "end": 49.298
+    },
+    {
+      "text": "beres",
+      "start": 49.298,
+      "end": 49.758
+    },
+    {
+      "text": "seratus",
+      "start": 49.758,
+      "end": 50.21
+    },
+    {
+      "text": "persen.",
+      "start": 50.21,
+      "end": 50.598
+    },
+    {
+      "text": "Simpan",
+      "start": 50.598,
+      "end": 51.178
+    },
+    {
+      "text": "video",
+      "start": 51.178,
+      "end": 51.378
+    },
+    {
+      "text": "ini",
+      "start": 51.378,
+      "end": 51.538
+    },
+    {
+      "text": "sekarang,",
+      "start": 51.538,
+      "end": 51.918
+    },
+    {
+      "text": "biar",
+      "start": 51.918,
+      "end": 52.578
+    },
+    {
+      "text": "kamu",
+      "start": 52.578,
+      "end": 52.758
+    },
+    {
+      "text": "nggak",
+      "start": 52.758,
+      "end": 52.918
+    },
+    {
+      "text": "ketinggalan",
+      "start": 52.918,
+      "end": 53.478
+    },
+    {
+      "text": "tren",
+      "start": 53.478,
+      "end": 53.618
+    },
+    {
+      "text": "AI",
+      "start": 53.618,
+      "end": 53.938
+    },
+    {
+      "text": "berikutnya!",
+      "start": 53.938,
+      "end": 54.658
     }
   ]
 }
