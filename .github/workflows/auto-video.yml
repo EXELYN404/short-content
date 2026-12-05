@@ -6,14 +6,10 @@ on:
       - 'ide.txt'
   workflow_dispatch:
 
-concurrency:
-  group: auto-video
-  cancel-in-progress: true
-
 jobs:
   build-video:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 15
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
@@ -63,46 +59,34 @@ jobs:
           mkdir -p ~/.config/opencode
           cat << 'EOF' > ~/.config/opencode/opencode.json
           {
-            "$schema": "https://opencode.ai/config.json",
+            "$schema": "https://opencode.ai",
             "permission": {
               "bash": "allow",
               "edit": "allow",
-              "webfetch": "allow",
-              "external_directory": "allow"
+              "write": "allow"
             }
           }
           EOF
 
-      - name: Tandai Waktu Mulai
-        run: touch /tmp/agent-start
-
       - name: Jalankan Agen AI (Buat Video Baru + Suara Prabowo di /output)
         run: |
           export PATH="$HOME/.npm-global/bin:$PATH"
-          mkdir -p output/new
+          mkdir -p output
           opencode run "MODE HEADLESS CI/CD OTOMATIS - WAJIB BUAT BARU:
           1. ABAIKAN video lama. Kamu WAJIB membuat video motion graphics baru yang segar dari nol sesuai instruksi di dalam file ide.txt.
           2. Baca file ide.txt serta seluruh aturan penulisan TTS dan style video di repo ini.
           3. Gunakan model F5-TTS Bahasa Indonesia dari Hugging Face repo Eempostor/F5-TTS-INDO-FINETUNE-V2 (checkpoint f5_tts_indo_v2.pt dan sampel referensi ref_prabowo.mp3 - suara PRABOWO), baik melalui skrip di repo ini maupun mengunduhnya via huggingface_hub / f5-tts CLI. (Gunakan fallback edge-tts id-ID-ArdiNeural HANYA jika inferensi CPU melewati batas 6 menit).
           4. Gabungkan aturan style repo dengan skill di ~/.motion-skills/ (gsap-core, gsap-timeline, motion-design, Motion-graphics-skill) untuk membuat index.html (1080x1920, 30fps) yang kaya animasi dan sinkron dengan durasi audio suara Prabowo tersebut.
-          5. Render frame-by-frame secara deterministik lalu gabungkan video dan audio menggunakan ffmpeg (H.264 + AAC) ke dalam folder output/new/ dengan nama file unik acak sesuai topik di ide.txt (contoh: output/new/multi_agent_swarm_8391.mp4). Buat juga thumbnail 1080x1920 di output/new/ dengan nama yang sama ditambah _thumbnail.png.
-          6. JANGAN menimpa atau menghapus file lama di output/. Semua hasil baru WAJIB di output/new/.
-          7. BUDGET WAKTU: seluruh proses maksimal 40 menit. Render dengan worker paralel; jangan membaca gambar berkali-kali. Setelah 2 still representatif terlihat benar, langsung render penuh.
-          8. Selesaikan sampai file MP4 final benar-benar ada dan lolos ffprobe (H.264 + AAC, 1080x1920)."
+          5. Render frame-by-frame secara deterministik lalu gabungkan video dan audio menggunakan ffmpeg (H.264 + AAC) ke dalam folder output/ dengan nama file unik acak sesuai topik di ide.txt (contoh: output/multi_agent_swarm_8391.mp4)."
 
-      - name: Kumpulkan Hasil Baru
+      - name: Cek Isi Folder Output
         run: |
-          mkdir -p output/new
-          find output -maxdepth 1 -type f \( -name '*.mp4' -o -name '*.png' \) -newer /tmp/agent-start -exec cp -v {} output/new/ \;
-          echo "--- hasil baru ---"
-          ls -la output/new
+          ls -la output/
 
       - name: Upload Hasil Video dari Folder /output
         uses: actions/upload-artifact@v4
         with:
           name: video-motion-graphics-baru
-          path: |
-            output/new/*.mp4
-            output/new/*.png
+          path: output/*.mp4
           if-no-files-found: error
           retention-days: 7
