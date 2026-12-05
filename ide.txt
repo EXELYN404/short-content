@@ -1,0 +1,32 @@
+BUAT VIDEO MOTION GRAPHICS LENGKAP (45-55 DETIK, RASIO 9:16, 1080x1920, 30FPS) HINGGA MENJADI `hasil_akhir.mp4`.
+
+### TAHAP 1: SESUAIKAN NASKAH & GENERATE SUARA F5-TTS
+Gunakan draf naskah narasi berikut (sesuaikan ejaan kata asing, singkatan, dan angka seperti "A-I", "Multi-Agent Swarm", "seratus persen" agar 100% patuh pada aturan pelafalan dan tanda baca F5-TTS di repo ini):
+
+"Pernah kepikiran nggak, gimana jadinya kalau tiga A-I disuruh diskusi bareng, buat ngerjain satu tugas?
+Kalau pakai chatbot biasa, kamu harus bolak-balik kasih perintah manual. Minta revisi berkali-kali, tapi hasilnya sering meleset.
+Nah, di sistem Multi-Agent Swarm, cara kerjanya beda total. Cukup satu perintah dari kamu, sistem langsung membagi tugas ke tim A-I otonom.
+Agen pertama berperan sebagai Riset. Dia otomatis mencari data terbaru di internet, lalu melempar hasilnya ke agen kedua.
+Agen kedua adalah Eksekutor. Dia langsung menulis kode, menyusun desain, dan merakit semuanya tanpa perlu kamu suruh lagi.
+Terakhir, ada Agen Kritikus. Dia memindai semua hasil kerja tadi. Kalau ada error, langsung dikembalikan dan diperbaiki otomatis sampai sempurna.
+Kamu cukup duduk santai, dan terima hasil akhirnya yang sudah beres seratus persen. Simpan video ini sekarang, biar kamu nggak ketinggalan tren A-I berikutnya!"
+
+1. Simpan naskah final yang sudah disesuaikan dengan aturan repo ke file input teks sesuai standar repo.
+2. Jalankan skrip F5-TTS asli yang ada di repo ini untuk menghasilkan file audio (`narasi.wav` atau `narasi.mp3`). (Gunakan `edge-tts` hanya jika skrip lokal gagal/butuh GPU).
+3. Ukur durasi pasti file audio menggunakan `ffprobe` agar timing setiap scene animasi pas 100% dengan ucapan narasi.
+
+### TAHAP 2: ART DIRECTION & MOTION GRAPHICS (1080x1920)
+Buat 1 file `index.html` menggunakan GSAP + SVG dinamis + CSS Grid/Glassmorphism sesuai style visual repo `short-content`:
+- **Atmosfer & Subtitle**: Gunakan latar belakang *dark grid* perspektif halus, *ambient glow* bergerak, tekstur *subtle grain*, dan tampilkan subtitle dinamis per kalimat/frasa di layar yang muncul tepat saat kalimat tersebut diucapkan di audio.
+- **Alur Visual Sinkron dengan Ucapan**:
+  1. **Scene 1 (0-5d - Hook)**: Angka raksasa `"3"` efek kaca (*glassmorphism*) dengan *camera zoom-out* cepat, dikelilingi 3 orbit lingkaran cahaya (Biru, Ungu, Cyan) dan teks kinetik `"3 AI DISKUSI BARENG?"` dengan *screen shake* halus.
+  2. **Scene 2 (5-15d - Masalah Chatbot)**: Antarmuka chat minimalis dengan gelembung pesan bolak-balik berulang kali, penghitung `"Revisi ke-1... ke-5..."`, dan bilah *loading* macet warna merah/oranye.
+  3. **Scene 3 (15-23d - Transformasi Swarm)**: Kotak chatbot meledak/berubah (*morphing*) menjadi 3 kartu modul (*Glass Cards*) yang terhubung jalur pipa SVG bercahaya.
+  4. **Scene 4 (23-44d - Simulasi 3 Agen)**: Kamera virtual melakukan *zoom-in* dan *pan* mengikuti perpindahan cahaya antar agen:
+     - **Kartu 1 (AI RISET)**: Animasi radar pemindai, kaca pembesar, dan kartu data tersusun cepat, lalu menembakkan partikel biru ke Kartu 2.
+     - **Kartu 2 (AI EKSEKUTOR)**: Simulasi blok kode terketik kilat dan UI merakit diri otomatis, lalu meneruskan ke Kartu 3.
+     - **Kartu 3 (AI KRITIKUS)**: Sinar laser merah memindai hasil, mendeteksi 1 ikon *bug*, memantulkannya untuk revisi kilat, lalu memunculkan perisai dengan **centang hijau menyala**.
+  5. **Scene 5 (44-54d - Penutup & CTA)**: Kamera *zoom-out* memperlihatkan ekosistem 3 AI menyatu menjadi kotak `"100% SELESAI OTOMATIS"` dengan efek kilau (*light sweep*) dan ikon *bookmark* memantul sesuai style repo.
+
+### TAHAP 3: RENDER OTOMATIS KE `hasil_akhir.mp4`
+- Render `index.html` secara deterministik frame-by-frame pada 30fps (memajukan `gsap.globalTimeline.seek()` per frame memakai chromium/playwright/timesnap) lalu gabungkan dengan file audio F5-TTS menggunakan `ffmpeg` menjadi file final **`hasil_akhir.mp4`** (format H.264 + AAC).
