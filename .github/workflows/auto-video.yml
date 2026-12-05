@@ -24,9 +24,9 @@ jobs:
             ~/.cache/ms-playwright
             ~/.cache/huggingface
             ~/.npm-global
-          key: motion-studio-v2-${{ runner.os }}
+          key: motion-studio-v3-${{ runner.os }}
 
-      - name: Instal Dependensi & Skills (Otomatis Lewati Jika Sudah di Cache)
+      - name: Instal Dependensi & Skills
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg chromium-browser python3-pip
@@ -54,21 +54,34 @@ jobs:
             ln -sfn ~/.motion-skills ~/.agents/skills
           fi
 
+      - name: Konfigurasi Auto-Approve OpenCode
+        run: |
+          mkdir -p ~/.config/opencode
+          cat << 'EOF' > ~/.config/opencode/opencode.json
+          {
+            "$schema": "https://opencode.ai",
+            "permission": {
+              "bash": "allow",
+              "edit": "allow",
+              "write": "allow"
+            }
+          }
+          EOF
+
       - name: Jalankan Agen AI (Buat Video Baru + Suara Prabowo di /output)
         run: |
           export PATH="$HOME/.npm-global/bin:$PATH"
           mkdir -p output
-          opencode run "MODE HEADLESS CI/CD OTOMATIS - WAJIB BUAT BARU DARI NOL:
-          1. ABAIKAN file video (.mp4) atau HTML lama yang mungkin sudah ada di repo ini. Kamu WAJIB membuat video baru yang segar sesuai instruksi di dalam file ide.txt.
-          2. Baca file ide.txt serta seluruh aturan penulisan TTS dan style video yang ada di repo ini.
-          3. Untuk suara narasi (TTS), gunakan model F5-TTS Bahasa Indonesia dari Hugging Face repo Eempostor/F5-TTS-INDO-FINETUNE-V2 (checkpoint f5_tts_indo_v2.pt dan sampel referensi ref_prabowo.mp3 - suara PRABOWO), baik memakai skrip di repo ini maupun mengunduhnya via huggingface_hub / f5-tts CLI. (Gunakan fallback edge-tts id-ID-ArdiNeural HANYA jika inferensi CPU melewati batas 6 menit).
-          4. Gabungkan aturan style repo dengan skill animasi di ~/.motion-skills/ (gsap-core, gsap-timeline, motion-design, Motion-graphics-skill) untuk merakit animasi motion graphics 1080x1920 30fps baru yang 100% sinkron dengan durasi asli audio suara Prabowo tersebut.
-          5. Render frame-by-frame secara deterministik lalu gabungkan video dan audio menggunakan ffmpeg (H.264 + AAC) ke dalam folder output/ dengan nama file unik acak yang mencerminkan topik di ide.txt (contoh: output/multi_agent_swarm_9482.mp4).
-          6. Pastikan file baru tersebut benar-benar ada di dalam folder output/ sebelum mengakhiri sesi."
+          opencode run "MODE HEADLESS CI/CD OTOMATIS - WAJIB BUAT BARU:
+          1. ABAIKAN video lama. Kamu WAJIB membuat video motion graphics baru yang segar dari nol sesuai instruksi di dalam file ide.txt.
+          2. Baca file ide.txt serta seluruh aturan penulisan TTS dan style video di repo ini.
+          3. Gunakan model F5-TTS Bahasa Indonesia dari Hugging Face repo Eempostor/F5-TTS-INDO-FINETUNE-V2 (checkpoint f5_tts_indo_v2.pt dan sampel referensi ref_prabowo.mp3 - suara PRABOWO), baik melalui skrip di repo ini maupun mengunduhnya via huggingface_hub / f5-tts CLI. (Gunakan fallback edge-tts id-ID-ArdiNeural HANYA jika inferensi CPU melewati batas 6 menit).
+          4. Gabungkan aturan style repo dengan skill di ~/.motion-skills/ (gsap-core, gsap-timeline, motion-design, Motion-graphics-skill) untuk membuat index.html (1080x1920, 30fps) yang kaya animasi dan sinkron dengan durasi audio suara Prabowo tersebut.
+          5. Render frame-by-frame secara deterministik lalu gabungkan video dan audio menggunakan ffmpeg (H.264 + AAC) ke dalam folder output/ dengan nama file unik acak sesuai topik di ide.txt (contoh: output/multi_agent_swarm_8391.mp4)."
 
-      - name: Cek & Tampilkan File Baru di Folder /output
+      - name: Cek Isi Folder Output
         run: |
-          ls -lh output/
+          ls -la output/
 
       - name: Upload Hasil Video dari Folder /output
         uses: actions/upload-artifact@v4
