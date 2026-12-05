@@ -1,0 +1,13 @@
+Mau bikin websait, tapi nggak bisa koding?
+
+Kenalin, Ekselin A-I. Di sini kamu cukup nulis satu perintah. Nggak perlu instal editor.
+
+Misalnya: buat websait landing pej portofolio, gaya dark, likuid glas. Bingung nulis prom? Klik Mejik Prom. Satu kalimat tadi langsung jadi brif lengkap: tujuan, struktur halaman, arah visual, sampai ceklis. Kamu bisa cek dulu sebelum kirim.
+
+Tinggal kirim. Eijen langsung kerja. Dia baca brif, susun fail, jalankan terminal. Semua langkah kelihatan. Kalau ada error, eijen baca log dan perbaiki.
+
+Di tab, Fails, cek kode yang dibuat. Di tab, Brauser, previu websitenya langsung muncul. Semua fail bisa dibuka.
+
+Satu perintah. Satu sesi. Websitenya jadi. Bukan cuma mokap.
+
+Ekselin A-I. A-I dan koding, dibuat simpel. Coba di Ekselin A-I.

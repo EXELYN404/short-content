@@ -1,0 +1,318 @@
+{
+  "meta": {
+    "title": "EXELYN AI: Bikin Website Tanpa Coding",
+    "slug": "exelyn_website_builder",
+    "fps": 60,
+    "width": 1080,
+    "height": 1920,
+    "audioMode": "master",
+    "ttsScript": "input/website_builder_tts.txt",
+    "tailSeconds": 0.9,
+    "bgmVolume": 0.11,
+    "bgmFadeOutSeconds": 2.0,
+    "voice": "f5-tts:Eempostor/F5-TTS-INDO-FINETUNE-V2",
+    "rate": "1.0x",
+    "pitch": "reference"
+  },
+  "scenes": [
+    {
+      "id": "site_hook",
+      "component": "VibeHook",
+      "narration": "Mau bikin website, tapi nggak bisa coding?",
+      "cues": [
+        {
+          "id": "question",
+          "phrase": "Mau bikin website"
+        },
+        {
+          "id": "sentence",
+          "phrase": "tapi nggak bisa coding"
+        }
+      ],
+      "props": {
+        "kicker": "WEBSITE TANPA CODING",
+        "lineTop": "MAU BIKIN",
+        "lineMid": "WEBSITE?",
+        "lineBottom": "TANPA CODING?",
+        "prompt": "buat website landing page portfolio style dark liquid glass",
+        "badge": "1 PERINTAH • TANPA CODING"
+      }
+    },
+    {
+      "id": "site_app",
+      "component": "VibeApp",
+      "narration": "Kenalin, EXELYN AI. Di sini kamu cukup nulis satu perintah. Nggak perlu install editor.",
+      "cues": [
+        {
+          "id": "intro",
+          "phrase": "Kenalin"
+        },
+        {
+          "id": "perintah",
+          "phrase": "cukup nulis satu perintah"
+        }
+      ],
+      "props": {
+        "kicker": "KENALIN EXELYN AI",
+        "title": "SATU PERINTAH. ITU AJA.",
+        "subtitle": "Nggak perlu jago coding. Cukup jelas soal ide.",
+        "prompt": "buat website landing page portfolio style dark liquid glass",
+        "callout": "PROMPT AWAL • 1 BARIS",
+        "activeTitle": "Portfolio — Dark Liquid Glass"
+      }
+    },
+    {
+      "id": "site_magic",
+      "component": "VibeMagic",
+      "narration": "Misalnya: buat website landing page portfolio, gaya dark liquid glass. Bingung nulis prompt? Klik Magic Prompt. Satu kalimat tadi langsung jadi brief lengkap: tujuan, struktur halaman, arah visual, sampai checklist. Kamu bisa cek dulu sebelum kirim.",
+      "cues": [
+        {
+          "id": "prompt",
+          "phrase": "Misalnya"
+        },
+        {
+          "id": "click",
+          "phrase": "Magic Prompt"
+        },
+        {
+          "id": "brief",
+          "phrase": "brief lengkap"
+        },
+        {
+          "id": "items",
+          "phrase": "tujuan"
+        },
+        {
+          "id": "inline",
+          "phrase": "checklist"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Magic Prompt",
+          "gain": 0.34
+        }
+      ],
+      "props": {
+        "kicker": "MAGIC PROMPT",
+        "title": "1 KALIMAT → BRIEF SIAP",
+        "subtitle": "Dari ide mentah jadi instruksi yang bisa dieksekusi.",
+        "items": [
+          "TUJUAN",
+          "STRUKTUR HALAMAN",
+          "ARAH VISUAL",
+          "CHECKLIST"
+        ],
+        "badge": "BRIEF SIAP DIKIRIM",
+        "prompt": "buat website landing page portfolio style dark liquid glass",
+        "activeTitle": "Portfolio — Dark Liquid Glass",
+        "brief": [
+          [
+            "h",
+            "## Tujuan"
+          ],
+          [
+            "p",
+            "Landing page portfolio untuk product designer yang ingin terlihat premium, tenang, dan siap menerima klien."
+          ],
+          [
+            "h",
+            "## Audiens"
+          ],
+          [
+            "p",
+            "Founder dan tim produk yang butuh desainer untuk website, aplikasi, atau design system."
+          ],
+          [
+            "h",
+            "## Arah visual"
+          ],
+          [
+            "li",
+            "Palet: near-black #06070a, glass putih 6%, aksen cyan dingin #67e8f9."
+          ],
+          [
+            "li",
+            "Tipografi: sans tegas untuk headline, mono untuk detail."
+          ],
+          [
+            "li",
+            "Efek liquid glass halus, ruang napas lega, tanpa gradient ungu."
+          ],
+          [
+            "h",
+            "## Struktur halaman"
+          ],
+          [
+            "li",
+            "Hero: nama, positioning, dan CTA lihat karya."
+          ],
+          [
+            "li",
+            "Tiga project cards dengan hasil dan peran."
+          ],
+          [
+            "li",
+            "About singkat, layanan, dan kontak."
+          ],
+          [
+            "h",
+            "## Checklist"
+          ],
+          [
+            "li",
+            "Mobile-first, kontras 4.5:1, tanpa placeholder."
+          ],
+          [
+            "li",
+            "Setiap section punya tujuan dan bukti."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "site_agent",
+      "component": "VibeAgent",
+      "narration": "Tinggal kirim. Agent langsung kerja. Dia baca brief, susun file, jalankan terminal. Semua langkah kelihatan. Kalau ada error, agent baca log dan perbaiki.",
+      "cues": [
+        {
+          "id": "run",
+          "phrase": "Tinggal kirim"
+        },
+        {
+          "id": "read",
+          "phrase": "baca brief"
+        },
+        {
+          "id": "write",
+          "phrase": "susun file"
+        },
+        {
+          "id": "terminal",
+          "phrase": "jalankan terminal"
+        },
+        {
+          "id": "visible",
+          "phrase": "Semua langkah"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "typing_fast.wav",
+          "anchor": "jalankan terminal",
+          "gain": 0.28
+        }
+      ],
+      "props": {
+        "kicker": "AGENT JALAN",
+        "title": "SEMUA LANGKAH KELIHATAN.",
+        "subtitle": "Baca brief. Susun file. Jalankan terminal.",
+        "steps": [
+          "BACA BRIEF",
+          "SUSUN FILE",
+          "JALANKAN TERMINAL"
+        ],
+        "badge": "TRANSPARAN • BISA DICEK",
+        "prompt": "buat website landing page portfolio style dark liquid glass",
+        "answer": "Website portfolio-nya sudah siap. Saya membuat hero liquid glass, tiga project cards, about, dan contact di index.html.",
+        "activeTitle": "Portfolio — Dark Liquid Glass"
+      }
+    },
+    {
+      "id": "site_preview",
+      "component": "VibePreview",
+      "narration": "Di tab Files, cek kode yang dibuat. Di tab Browser, preview websitenya langsung muncul. Semua file bisa dibuka.",
+      "cues": [
+        {
+          "id": "files",
+          "phrase": "Di tab Files"
+        },
+        {
+          "id": "browser",
+          "phrase": "Di tab Browser"
+        },
+        {
+          "id": "preview",
+          "phrase": "preview websitenya"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "success_chime.wav",
+          "anchor": "preview websitenya",
+          "gain": 0.3
+        }
+      ],
+      "props": {
+        "kicker": "FILES → BROWSER",
+        "title": "KODE → PREVIEW",
+        "subtitle": "Cek file, lalu lihat hasilnya langsung.",
+        "url": "portfolio-raka.vercel.app",
+        "preview": "portfolio"
+      }
+    },
+    {
+      "id": "site_result",
+      "component": "VibeResult",
+      "narration": "Satu perintah. Satu sesi. Websitenya jadi. Bukan cuma mockup.",
+      "cues": [
+        {
+          "id": "session",
+          "phrase": "Satu perintah"
+        },
+        {
+          "id": "done",
+          "phrase": "Websitenya jadi"
+        }
+      ],
+      "props": {
+        "kicker": "SATU SESI",
+        "title": "WEBSITE JADI.",
+        "subtitle": "Dari satu perintah, jadi website.",
+        "badge": "1 SESI • JADI",
+        "stats": [
+          "1 PERINTAH",
+          "1 SESI",
+          "TANPA CODING"
+        ],
+        "url": "portfolio-raka.vercel.app",
+        "preview": "portfolio"
+      }
+    },
+    {
+      "id": "site_outro",
+      "component": "VibeOutro",
+      "narration": "EXELYN AI. AI dan coding, dibuat simpel. Coba di EXELYN AI.",
+      "cues": [
+        {
+          "id": "brand",
+          "phrase": "EXELYN AI"
+        },
+        {
+          "id": "tagline",
+          "phrase": "AI dan coding"
+        },
+        {
+          "id": "cta",
+          "phrase": "Coba di"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "success_chime.wav",
+          "anchor": "EXELYN AI",
+          "gain": 0.28
+        }
+      ],
+      "props": {
+        "brand": "EXELYN",
+        "tagline": "AI & CODING MADE SIMPLE",
+        "headlineTop": "DARI 1 PERINTAH,",
+        "headlineBottom": "JADI WEBSITE.",
+        "url": "exelyn-ai-cloud.vercel.app",
+        "cta": "COBA SEKARANG"
+      }
+    }
+  ]
+}

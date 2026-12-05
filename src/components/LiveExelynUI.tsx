@@ -4,6 +4,7 @@ import {FONT_BODY, FONT_MONO} from '../theme';
 import {Cursor, SparkleIcon} from './ui';
 
 type CursorState = {x: number; y: number; visible?: boolean; pressed?: boolean; label?: string};
+export type BriefEntry = [string, string];
 
 type LiveExelynUIProps = {
   mode?: 'prompt' | 'brief';
@@ -18,6 +19,9 @@ type LiveExelynUIProps = {
   height?: number;
   scale?: number;
   style?: React.CSSProperties;
+  promptText?: string;
+  brief?: BriefEntry[];
+  activeTitle?: string;
 };
 
 const UI_W = 1440;
@@ -29,7 +33,7 @@ const COMPOSER_TOP = 510;
 
 const BRIEF_PROMPT = 'buatkan landing page untuk jasa desain interior yang bersih dan premium';
 
-const BRIEF: [string, string][] = [
+const BRIEF: BriefEntry[] = [
   ['h', '## Tujuan'],
   ['p', 'Landing page premium untuk Ruang Teduh, studio desain interior yang menjual ruang tinggal hangat, rapi, dan personal.'],
   ['h', '## Audiens'],
@@ -108,7 +112,7 @@ const FeedbackIcon = () => (
   <Ico size={17}><path d="M4 5h16v10H9l-5 4V5Z" /></Ico>
 );
 
-export const Sidebar: React.FC = () => (
+export const Sidebar: React.FC<{activeTitle?: string}> = ({activeTitle = 'Ruang Teduh — Landing Page'}) => (
   <div
     style={{
       width: SIDEBAR,
@@ -187,7 +191,7 @@ export const Sidebar: React.FC = () => (
     </div>
 
     {[
-      ['Ruang Teduh — Landing Page', '2m', true],
+      [activeTitle, '2m', true],
       ['Buat landing page premium untuk j...', '3m', true],
       ['Buatkan mesin produksi video otom...', '4h', false],
     ].map(([title, time, done], i) => (
@@ -238,9 +242,9 @@ export const Sidebar: React.FC = () => (
   </div>
 );
 
-const BriefText: React.FC = () => (
+const BriefText: React.FC<{brief: BriefEntry[]}> = ({brief}) => (
   <div style={{fontFamily: FONT_BODY, fontSize: 15.5, lineHeight: 1.62, color: '#d4d4d8'}}>
-    {BRIEF.map(([kind, text], i) => {
+    {brief.map(([kind, text], i) => {
       if (kind === 'h') {
         return (
           <div key={i} style={{fontSize: 16.5, fontWeight: 700, color: '#fafafa', marginTop: i === 0 ? 0 : 12, marginBottom: 4}}>
@@ -278,15 +282,18 @@ export const LiveExelynUI: React.FC<LiveExelynUIProps> = ({
   height = 660,
   scale = 0.68,
   style,
+  promptText = BRIEF_PROMPT,
+  brief = BRIEF,
+  activeTitle,
 }) => {
   const composerHeight = 146 + briefProgress * 292;
-  const typed = BRIEF_PROMPT.slice(0, Math.max(0, Math.min(BRIEF_PROMPT.length, typedChars)));
+  const typed = promptText.slice(0, Math.max(0, Math.min(promptText.length, typedChars)));
   const briefOpacity = Math.max(0, Math.min(1, (briefProgress - 0.25) / 0.75));
 
   return (
     <div style={{width, height, overflow: 'hidden', position: 'relative', background: '#09090b', ...style}}>
       <div style={{width: UI_W, height: UI_H, transform: `translate(${offsetX}px, ${offsetY}px) scale(${scale})`, transformOrigin: 'top left', display: 'flex', background: '#09090b'}}>
-        <Sidebar />
+        <Sidebar activeTitle={activeTitle} />
         <div style={{flex: 1, position: 'relative', background: '#09090b'}}>
           <div style={{position: 'absolute', top: 22, right: 30, display: 'flex', alignItems: 'center', gap: 7, color: '#a1a1aa', fontFamily: FONT_BODY, fontSize: 13}}>
             <FeedbackIcon />
@@ -340,7 +347,7 @@ export const LiveExelynUI: React.FC<LiveExelynUIProps> = ({
               <div style={{position: 'absolute', left: 0, right: 0, top: 47, bottom: 52, overflow: 'hidden'}}>
                 {briefProgress > 0.28 ? (
                   <div style={{padding: '14px 20px 0', transform: `translateY(${-briefScroll}px)`, opacity: briefOpacity}}>
-                    <BriefText />
+                    <BriefText brief={brief} />
                   </div>
                 ) : (
                   <div style={{padding: '9px 20px 0', fontFamily: FONT_BODY, fontSize: 16.5, lineHeight: 1.45, color: '#e4e4e7'}}>

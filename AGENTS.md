@@ -32,6 +32,12 @@ Read `docs/STYLE_DARK_GLASS_MONO.md` before writing a scene.
 - Keep the EXELYN logo in the real app header, and show the full brand lockup in
   the intro and outro.
 
+## Audio rules
+
+Read `docs/AUDIO_PRODUCTION_RULES.md` before generating narration. One
+assembled master per video, generated in sentence-group chunks that stay under
+F5's internal batch limit; never per-word or per-scene concatenation.
+
 ## Storyboard rules
 
 - `narration` must appear verbatim in the active script file.

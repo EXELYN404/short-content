@@ -14,6 +14,9 @@ type AgentProps = {
   subtitle: string;
   steps: string[];
   badge: string;
+  prompt?: string;
+  answer?: string;
+  activeTitle?: string;
 };
 
 const TerminalLine: React.FC<{children: React.ReactNode; show: number; tone?: 'muted' | 'ok' | 'cmd'}> = ({
@@ -121,7 +124,7 @@ export const VibeAgent: React.FC<{scene: SceneData}> = ({scene}) => {
           }}
         >
           <GlassCard glow={COLORS.accent} intensity={0.12} style={{height: 338}}>
-            <LiveChatUI width={920} height={338} scale={0.86} showSidebar={false} appear={chatAppear} showAnswer={showAnswer} frame={frame} />
+            <LiveChatUI width={920} height={338} scale={0.86} showSidebar={false} appear={chatAppear} showAnswer={showAnswer} frame={frame} title={props.activeTitle} prompt={props.prompt} answer={props.answer} steps={props.steps} activeTitle={props.activeTitle} />
           </GlassCard>
         </div>
 

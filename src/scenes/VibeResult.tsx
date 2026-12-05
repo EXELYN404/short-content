@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {CameraRig} from '../components/CameraRig';
+import {PortfolioLiquidPreview} from '../components/PortfolioLiquidPreview';
 import {RuangTeduhPreview} from '../components/RuangTeduhPreview';
 import {CheckIcon, Kicker, SparkleIcon} from '../components/ui';
 import {localCue, usePop} from '../lib';
@@ -13,6 +14,8 @@ type ResultProps = {
   subtitle: string;
   badge: string;
   stats: string[];
+  url?: string;
+  preview?: 'interior' | 'portfolio';
 };
 
 export const VibeResult: React.FC<{scene: SceneData}> = ({scene}) => {
@@ -32,7 +35,7 @@ export const VibeResult: React.FC<{scene: SceneData}> = ({scene}) => {
       keys={[
         {at: 0, x: 0, y: 0, zoom: 1.08, rotateX: 2, rotateY: -1},
         {at: sessionCue, x: -4, y: 4, zoom: 1.0, rotateX: 0, rotateY: 0},
-        {at: doneCue, x: 6, y: -8, zoom: 1.05, rotateX: 0, rotateY: 1},
+        {at: doneCue, x: 6, y: -8, zoom: 1.0, rotateX: 0, rotateY: 1},
       ]}
     >
       <AbsoluteFill>
@@ -124,13 +127,17 @@ export const VibeResult: React.FC<{scene: SceneData}> = ({scene}) => {
                   color: COLORS.dim,
                 }}
               >
-                ruangteduh.id
+                {props.url ?? 'ruangteduh.id'}
               </div>
               <div style={{fontFamily: FONT, fontSize: 10, fontWeight: 800, letterSpacing: 1.2, color: COLORS.success}}>LIVE</div>
             </div>
             <div style={{position: 'relative', height: 1020, overflow: 'hidden', background: '#0b0908'}}>
               <div style={{position: 'absolute', left: 40, top: 0}}>
-                <RuangTeduhPreview scale={0.9} scrollY={scroll} />
+                {props.preview === 'portfolio' ? (
+                  <PortfolioLiquidPreview scale={0.9} scrollY={scroll} />
+                ) : (
+                  <RuangTeduhPreview scale={0.9} scrollY={scroll} />
+                )}
               </div>
               <div
                 style={{

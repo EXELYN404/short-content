@@ -1,0 +1,13 @@
+Mau bikin website, tapi nggak bisa coding?
+
+Kenalin, EXELYN AI. Di sini kamu cukup nulis satu perintah. Nggak perlu install editor.
+
+Misalnya: buat website landing page portfolio, gaya dark liquid glass. Bingung nulis prompt? Klik Magic Prompt. Satu kalimat tadi langsung jadi brief lengkap: tujuan, struktur halaman, arah visual, sampai checklist. Kamu bisa cek dulu sebelum kirim.
+
+Tinggal kirim. Agent langsung kerja. Dia baca brief, susun file, jalankan terminal. Semua langkah kelihatan. Kalau ada error, agent baca log dan perbaiki.
+
+Di tab Files, cek kode yang dibuat. Di tab Browser, preview websitenya langsung muncul. Semua file bisa dibuka.
+
+Satu perintah. Satu sesi. Websitenya jadi. Bukan cuma mockup.
+
+EXELYN AI. AI dan coding, dibuat simpel. Coba di EXELYN AI.

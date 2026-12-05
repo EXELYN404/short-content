@@ -1,442 +1,374 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 46.2,
-  "totalDuration": 47.1,
+  "duration": 59.976,
+  "totalDuration": 60.876,
   "fps": 60,
-  "totalFrames": 2826,
-  "bgmVolume": 0.12,
+  "totalFrames": 3653,
+  "bgmVolume": 0.11,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
     {
-      "id": "versus_hook",
-      "component": "VersusHook",
-      "start": 0.15,
-      "end": 8.219,
-      "startFrame": 9,
-      "endFrame": 493,
+      "id": "site_hook",
+      "component": "VibeHook",
+      "start": 0.0,
+      "end": 3.45,
+      "startFrame": 0,
+      "endFrame": 207,
       "cues": {
-        "openclaw": {
-          "start": 0.15,
-          "end": 3.37,
-          "startFrame": 9,
-          "endFrame": 202
+        "question": {
+          "start": 0.0,
+          "end": 0.96,
+          "startFrame": 0,
+          "endFrame": 58
         },
-        "hermes": {
-          "start": 3.37,
-          "end": 6.79,
-          "startFrame": 202,
-          "endFrame": 407
-        },
-        "answer": {
-          "start": 6.79,
-          "end": 8.219,
-          "startFrame": 407,
-          "endFrame": 493
+        "sentence": {
+          "start": 0.96,
+          "end": 3.45,
+          "startFrame": 58,
+          "endFrame": 207
         }
       },
       "props": {
-        "kicker": "OPENCLAW vs HERMES AGENT",
-        "titleTop": "STARS",
-        "titleMid": "BUKAN",
-        "titleBottom": "JAWABAN",
-        "leftName": "OPENCLAW",
-        "leftStars": "390K",
-        "leftLabel": "EKOSISTEM",
-        "rightName": "HERMES",
-        "rightStars": "260K",
-        "rightLabel": "BELAJAR",
-        "badge": "OPEN-SOURCE • SELF-HOSTED • 2026"
+        "kicker": "WEBSITE TANPA CODING",
+        "lineTop": "MAU BIKIN",
+        "lineMid": "WEBSITE?",
+        "lineBottom": "TANPA CODING?",
+        "prompt": "buat website landing page portfolio style dark liquid glass",
+        "badge": "1 PERINTAH • TANPA CODING"
       }
     },
     {
-      "id": "versus_position",
-      "component": "VersusPosition",
-      "start": 8.219,
-      "end": 14.486,
-      "startFrame": 493,
-      "endFrame": 869,
+      "id": "site_app",
+      "component": "VibeApp",
+      "start": 3.45,
+      "end": 10.09,
+      "startFrame": 207,
+      "endFrame": 605,
       "cues": {
-        "split": {
-          "start": 8.219,
-          "end": 10.839,
-          "startFrame": 493,
-          "endFrame": 650
+        "intro": {
+          "start": 3.5,
+          "end": 6.36,
+          "startFrame": 210,
+          "endFrame": 382
         },
-        "ecosystem": {
-          "start": 10.839,
-          "end": 12.879,
-          "startFrame": 650,
-          "endFrame": 773
-        },
-        "learn": {
-          "start": 12.879,
-          "end": 14.486,
-          "startFrame": 773,
-          "endFrame": 869
+        "perintah": {
+          "start": 6.36,
+          "end": 10.09,
+          "startFrame": 382,
+          "endFrame": 605
         }
       },
       "props": {
-        "kicker": "BEDA PALING GEDE",
-        "title": "EKOSISTEM vs BELAJAR",
-        "subtitle": "Dua filosofi agent yang beda.",
-        "leftTitle": "OPENCLAW",
-        "leftSub": "LEBIH LUAS",
-        "leftItems": [
-          "26+ CHANNEL CHAT",
-          "SKILL REGISTRY",
-          "INTEGRASI"
+        "kicker": "KENALIN EXELYN AI",
+        "title": "SATU PERINTAH. ITU AJA.",
+        "subtitle": "Nggak perlu jago coding. Cukup jelas soal ide.",
+        "prompt": "buat website landing page portfolio style dark liquid glass",
+        "callout": "PROMPT AWAL • 1 BARIS",
+        "activeTitle": "Portfolio — Dark Liquid Glass"
+      }
+    },
+    {
+      "id": "site_magic",
+      "component": "VibeMagic",
+      "start": 10.09,
+      "end": 28.15,
+      "startFrame": 605,
+      "endFrame": 1689,
+      "cues": {
+        "prompt": {
+          "start": 10.14,
+          "end": 17.46,
+          "startFrame": 608,
+          "endFrame": 1048
+        },
+        "click": {
+          "start": 17.46,
+          "end": 19.8,
+          "startFrame": 1048,
+          "endFrame": 1188
+        },
+        "brief": {
+          "start": 19.8,
+          "end": 20.56,
+          "startFrame": 1188,
+          "endFrame": 1234
+        },
+        "items": {
+          "start": 20.56,
+          "end": 24.14,
+          "startFrame": 1234,
+          "endFrame": 1448
+        },
+        "inline": {
+          "start": 24.14,
+          "end": 28.15,
+          "startFrame": 1448,
+          "endFrame": 1689
+        }
+      },
+      "props": {
+        "kicker": "MAGIC PROMPT",
+        "title": "1 KALIMAT → BRIEF SIAP",
+        "subtitle": "Dari ide mentah jadi instruksi yang bisa dieksekusi.",
+        "items": [
+          "TUJUAN",
+          "STRUKTUR HALAMAN",
+          "ARAH VISUAL",
+          "CHECKLIST"
         ],
-        "rightTitle": "HERMES",
-        "rightSub": "LEBIH PINTAR",
-        "rightItems": [
-          "PERSISTENT MEMORY",
-          "SELF-GENERATED SKILLS",
-          "WORKFLOW BERULANG"
+        "badge": "BRIEF SIAP DIKIRIM",
+        "prompt": "buat website landing page portfolio style dark liquid glass",
+        "activeTitle": "Portfolio — Dark Liquid Glass",
+        "brief": [
+          [
+            "h",
+            "## Tujuan"
+          ],
+          [
+            "p",
+            "Landing page portfolio untuk product designer yang ingin terlihat premium, tenang, dan siap menerima klien."
+          ],
+          [
+            "h",
+            "## Audiens"
+          ],
+          [
+            "p",
+            "Founder dan tim produk yang butuh desainer untuk website, aplikasi, atau design system."
+          ],
+          [
+            "h",
+            "## Arah visual"
+          ],
+          [
+            "li",
+            "Palet: near-black #06070a, glass putih 6%, aksen cyan dingin #67e8f9."
+          ],
+          [
+            "li",
+            "Tipografi: sans tegas untuk headline, mono untuk detail."
+          ],
+          [
+            "li",
+            "Efek liquid glass halus, ruang napas lega, tanpa gradient ungu."
+          ],
+          [
+            "h",
+            "## Struktur halaman"
+          ],
+          [
+            "li",
+            "Hero: nama, positioning, dan CTA lihat karya."
+          ],
+          [
+            "li",
+            "Tiga project cards dengan hasil dan peran."
+          ],
+          [
+            "li",
+            "About singkat, layanan, dan kontak."
+          ],
+          [
+            "h",
+            "## Checklist"
+          ],
+          [
+            "li",
+            "Mobile-first, kontras 4.5:1, tanpa placeholder."
+          ],
+          [
+            "li",
+            "Setiap section punya tujuan dan bukti."
+          ]
         ]
       }
     },
     {
-      "id": "versus_features",
-      "component": "VersusFeatures",
-      "start": 14.486,
-      "end": 21.933,
-      "startFrame": 869,
-      "endFrame": 1316,
+      "id": "site_agent",
+      "component": "VibeAgent",
+      "start": 28.15,
+      "end": 41.27,
+      "startFrame": 1689,
+      "endFrame": 2476,
       "cues": {
-        "channels": {
-          "start": 15.406,
-          "end": 16.646,
-          "startFrame": 924,
-          "endFrame": 999
+        "run": {
+          "start": 28.2,
+          "end": 31.78,
+          "startFrame": 1692,
+          "endFrame": 1907
         },
-        "skills": {
-          "start": 16.646,
-          "end": 17.646,
-          "startFrame": 999,
-          "endFrame": 1059
+        "read": {
+          "start": 31.78,
+          "end": 32.56,
+          "startFrame": 1907,
+          "endFrame": 1954
         },
-        "memory": {
-          "start": 17.646,
-          "end": 19.226,
-          "startFrame": 1059,
-          "endFrame": 1154
+        "write": {
+          "start": 32.56,
+          "end": 33.42,
+          "startFrame": 1954,
+          "endFrame": 2005
         },
-        "selfskill": {
-          "start": 19.226,
-          "end": 21.933,
-          "startFrame": 1154,
-          "endFrame": 1316
+        "terminal": {
+          "start": 33.42,
+          "end": 35.32,
+          "startFrame": 2005,
+          "endFrame": 2119
+        },
+        "visible": {
+          "start": 35.32,
+          "end": 41.27,
+          "startFrame": 2119,
+          "endFrame": 2476
         }
       },
       "props": {
-        "kicker": "FITUR",
-        "title": "BANYAK CHANNEL vs BISA BELAJAR",
-        "subtitle": "Yang satu luas. Yang satu tumbuh.",
-        "openclawTitle": "OPENCLAW",
-        "openclawSub": "CHANNEL + SKILL",
-        "channels": [
-          "WhatsApp",
-          "Telegram",
-          "Slack",
-          "Discord",
-          "iMessage",
-          "Signal",
-          "Teams",
-          "Matrix",
-          "Email",
-          "SMS"
+        "kicker": "AGENT JALAN",
+        "title": "SEMUA LANGKAH KELIHATAN.",
+        "subtitle": "Baca brief. Susun file. Jalankan terminal.",
+        "steps": [
+          "BACA BRIEF",
+          "SUSUN FILE",
+          "JALANKAN TERMINAL"
         ],
-        "hermesTitle": "HERMES",
-        "hermesSub": "TASK → SKILL",
-        "terminalTitle": "hermes — skill loop",
-        "terminalLines": [
-          "$ hermes",
-          "task complete",
-          "skill saved: weekly-ai-brief",
-          "memory updated"
-        ],
-        "badge": "SKILL BARU • TANPA NULIS ULANG"
+        "badge": "TRANSPARAN • BISA DICEK",
+        "prompt": "buat website landing page portfolio style dark liquid glass",
+        "answer": "Website portfolio-nya sudah siap. Saya membuat hero liquid glass, tiga project cards, about, dan contact di index.html.",
+        "activeTitle": "Portfolio — Dark Liquid Glass"
       }
     },
     {
-      "id": "versus_security",
-      "component": "VersusSecurity",
-      "start": 21.933,
-      "end": 31.218,
-      "startFrame": 1316,
-      "endFrame": 1873,
+      "id": "site_preview",
+      "component": "VibePreview",
+      "start": 41.27,
+      "end": 49.19,
+      "startFrame": 2476,
+      "endFrame": 2951,
       "cues": {
-        "tradeoff": {
-          "start": 21.933,
-          "end": 24.493,
-          "startFrame": 1316,
-          "endFrame": 1470
+        "files": {
+          "start": 41.32,
+          "end": 43.6,
+          "startFrame": 2479,
+          "endFrame": 2616
         },
-        "host": {
-          "start": 24.493,
-          "end": 25.853,
-          "startFrame": 1470,
-          "endFrame": 1551
+        "browser": {
+          "start": 43.6,
+          "end": 45.24,
+          "startFrame": 2616,
+          "endFrame": 2714
         },
-        "sandbox": {
-          "start": 25.853,
-          "end": 27.593,
-          "startFrame": 1551,
-          "endFrame": 1656
-        },
-        "strict": {
-          "start": 27.593,
-          "end": 28.513,
-          "startFrame": 1656,
-          "endFrame": 1711
-        },
-        "approval": {
-          "start": 28.513,
-          "end": 31.218,
-          "startFrame": 1711,
-          "endFrame": 1873
+        "preview": {
+          "start": 45.24,
+          "end": 49.19,
+          "startFrame": 2714,
+          "endFrame": 2951
         }
       },
       "props": {
-        "kicker": "TRADE-OFF",
-        "title": "AKSES vs KONTROL",
-        "subtitle": "Default-nya beda. Cek sebelum kasih akses.",
-        "leftTitle": "OPENCLAW",
-        "leftSub": "DEFAULT: HOST ACCESS",
-        "leftItems": [
-          "sandbox: opt-in",
-          "skill registry: terbuka",
-          "setup: lebih berat"
-        ],
-        "rightTitle": "HERMES",
-        "rightSub": "DEFAULT: APPROVAL",
-        "rightItems": [
-          "manual approvals",
-          "allowlist",
-          "container backend"
-        ],
-        "warning": "Jangan kasih akses penuh sebelum paham risikonya."
+        "kicker": "FILES → BROWSER",
+        "title": "KODE → PREVIEW",
+        "subtitle": "Cek file, lalu lihat hasilnya langsung.",
+        "url": "portfolio-raka.vercel.app",
+        "preview": "portfolio"
       }
     },
     {
-      "id": "versus_verdict",
-      "component": "VersusVerdict",
-      "start": 31.218,
-      "end": 37.592,
-      "startFrame": 1873,
-      "endFrame": 2256,
+      "id": "site_result",
+      "component": "VibeResult",
+      "start": 49.19,
+      "end": 54.51,
+      "startFrame": 2951,
+      "endFrame": 3271,
       "cues": {
-        "chat": {
-          "start": 31.918,
-          "end": 33.158,
-          "startFrame": 1915,
-          "endFrame": 1989
+        "session": {
+          "start": 49.24,
+          "end": 51.22,
+          "startFrame": 2954,
+          "endFrame": 3073
         },
-        "openclaw": {
-          "start": 33.158,
-          "end": 34.558,
-          "startFrame": 1989,
-          "endFrame": 2073
-        },
-        "workflow": {
-          "start": 34.558,
-          "end": 36.878,
-          "startFrame": 2073,
-          "endFrame": 2213
-        },
-        "hermes": {
-          "start": 36.878,
-          "end": 37.592,
-          "startFrame": 2213,
-          "endFrame": 2256
+        "done": {
+          "start": 51.22,
+          "end": 54.51,
+          "startFrame": 3073,
+          "endFrame": 3271
         }
       },
       "props": {
-        "kicker": "VERDICT",
-        "title": "PILIH SESUAI WORKFLOW",
-        "subtitle": "Bukan sesuai jumlah stars.",
-        "leftTitle": "BUTUH BANYAK INTEGRASI?",
-        "leftPick": "OPENCLAW",
-        "leftItems": [
-          "WhatsApp / iMessage / Slack",
-          "ekosistem besar",
-          "siap tinkering"
+        "kicker": "SATU SESI",
+        "title": "WEBSITE JADI.",
+        "subtitle": "Dari satu perintah, jadi website.",
+        "badge": "1 SESI • JADI",
+        "stats": [
+          "1 PERINTAH",
+          "1 SESI",
+          "TANPA CODING"
         ],
-        "rightTitle": "PUNYA WORKFLOW BERULANG?",
-        "rightPick": "HERMES",
-        "rightItems": [
-          "ingat konteks",
-          "bikin skill sendiri",
-          "lebih ketat"
-        ],
-        "footer": "STARS BUKAN JAWABAN"
+        "url": "portfolio-raka.vercel.app",
+        "preview": "portfolio"
       }
     },
     {
-      "id": "versus_outro",
-      "component": "VersusOutro",
-      "start": 37.592,
-      "end": 47.1,
-      "startFrame": 2256,
-      "endFrame": 2826,
+      "id": "site_outro",
+      "component": "VibeOutro",
+      "start": 54.51,
+      "end": 60.876,
+      "startFrame": 3271,
+      "endFrame": 3653,
       "cues": {
-        "stars": {
-          "start": 37.592,
-          "end": 39.192,
-          "startFrame": 2256,
-          "endFrame": 2352
-        },
-        "workflow": {
-          "start": 39.192,
-          "end": 40.272,
-          "startFrame": 2352,
-          "endFrame": 2416
-        },
-        "next": {
-          "start": 40.272,
-          "end": 42.612,
-          "startFrame": 2416,
-          "endFrame": 2557
-        },
         "brand": {
-          "start": 42.612,
-          "end": 43.532,
-          "startFrame": 2557,
-          "endFrame": 2612
+          "start": 54.56,
+          "end": 55.62,
+          "startFrame": 3274,
+          "endFrame": 3337
         },
         "tagline": {
-          "start": 43.532,
-          "end": 47.1,
-          "startFrame": 2612,
-          "endFrame": 2826
+          "start": 55.62,
+          "end": 57.78,
+          "startFrame": 3337,
+          "endFrame": 3467
+        },
+        "cta": {
+          "start": 57.78,
+          "end": 60.876,
+          "startFrame": 3467,
+          "endFrame": 3653
         }
       },
       "props": {
-        "kicker": "NEXT",
-        "headlineTop": "MAU BEDAH",
-        "headlineBottom": "KEAMANAN OPENCLAW?",
-        "sub": "Komentar OPENCLAW.",
         "brand": "EXELYN",
         "tagline": "AI & CODING MADE SIMPLE",
-        "cta": "OPENCLAW"
+        "headlineTop": "DARI 1 PERINTAH,",
+        "headlineBottom": "JADI WEBSITE.",
+        "url": "exelyn-ai-cloud.vercel.app",
+        "cta": "COBA SEKARANG"
       }
     }
   ],
   "sfx": [
     {
-      "file": "bass_impact_soft.wav",
-      "time": 0.15,
-      "gain": 0.55,
-      "scene": "versus_hook"
-    },
-    {
-      "file": "card_snap_1.wav",
-      "time": 0.15,
-      "gain": 0.42,
-      "scene": "versus_hook"
-    },
-    {
-      "file": "card_snap_2.wav",
-      "time": 3.37,
-      "gain": 0.42,
-      "scene": "versus_hook"
-    },
-    {
       "file": "ui_pop.wav",
-      "time": 6.79,
-      "gain": 0.38,
-      "scene": "versus_hook"
-    },
-    {
-      "file": "brand_whoosh.wav",
-      "time": 8.219,
-      "gain": 0.45,
-      "scene": "versus_position"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 12.119,
-      "gain": 0.4,
-      "scene": "versus_position"
-    },
-    {
-      "file": "card_snap_1.wav",
-      "time": 13.419,
-      "gain": 0.45,
-      "scene": "versus_position"
+      "time": 17.46,
+      "gain": 0.34,
+      "scene": "site_magic"
     },
     {
       "file": "typing_fast.wav",
-      "time": 15.406,
-      "gain": 0.4,
-      "scene": "versus_features"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 16.646,
-      "gain": 0.35,
-      "scene": "versus_features"
+      "time": 33.42,
+      "gain": 0.28,
+      "scene": "site_agent"
     },
     {
       "file": "success_chime.wav",
-      "time": 19.226,
-      "gain": 0.42,
-      "scene": "versus_features"
-    },
-    {
-      "file": "glitch_error_soft.wav",
-      "time": 21.933,
-      "gain": 0.35,
-      "scene": "versus_security"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 25.853,
-      "gain": 0.38,
-      "scene": "versus_security"
-    },
-    {
-      "file": "card_snap_2.wav",
-      "time": 27.593,
-      "gain": 0.45,
-      "scene": "versus_security"
-    },
-    {
-      "file": "card_snap_1.wav",
-      "time": 31.918,
-      "gain": 0.45,
-      "scene": "versus_verdict"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 33.158,
-      "gain": 0.38,
-      "scene": "versus_verdict"
+      "time": 45.24,
+      "gain": 0.3,
+      "scene": "site_preview"
     },
     {
       "file": "success_chime.wav",
-      "time": 34.558,
-      "gain": 0.42,
-      "scene": "versus_verdict"
-    },
-    {
-      "file": "brand_whoosh.wav",
-      "time": 39.192,
-      "gain": 0.45,
-      "scene": "versus_outro"
-    },
-    {
-      "file": "card_snap_3.wav",
-      "time": 41.772,
-      "gain": 0.4,
-      "scene": "versus_outro"
-    },
-    {
-      "file": "success_chime.wav",
-      "time": 42.612,
-      "gain": 0.42,
-      "scene": "versus_outro"
+      "time": 54.56,
+      "gain": 0.28,
+      "scene": "site_outro"
     }
   ]
 }

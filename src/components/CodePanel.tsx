@@ -24,7 +24,27 @@ const CODE = [
   ['<span style="color:#93c5fd">&lt;/html&gt;</span>', ''],
 ];
 
-export const CodePanel: React.FC<{style?: React.CSSProperties; highlight?: number}> = ({style, highlight = 13}) => {
+type CodePanelProps = {
+  style?: React.CSSProperties;
+  highlight?: number;
+  title?: string;
+  files?: string[];
+  activeFile?: string;
+  code?: string[][];
+  lineCount?: number;
+  changeLabel?: string;
+};
+
+export const CodePanel: React.FC<CodePanelProps> = ({
+  style,
+  highlight = 13,
+  title = 'index.html',
+  files = ['src', 'index.html', 'styles.css', 'README.md'],
+  activeFile = 'index.html',
+  code = CODE,
+  lineCount = 128,
+  changeLabel = 'index.html dibuat',
+}) => {
   const frame = useCurrentFrame();
   const pulse = 0.45 + 0.55 * Math.sin(frame / 14);
 
@@ -51,7 +71,7 @@ export const CodePanel: React.FC<{style?: React.CSSProperties; highlight?: numbe
         <div style={{fontFamily: FONT, fontSize: 12, fontWeight: 800, letterSpacing: 2, color: COLORS.dim, marginBottom: 14}}>
           FILES
         </div>
-        {['src', '  index.html', '  styles.css', 'README.md'].map((name, i) => (
+        {files.map((name, i) => (
           <div
             key={name}
             style={{
@@ -60,32 +80,32 @@ export const CodePanel: React.FC<{style?: React.CSSProperties; highlight?: numbe
               gap: 7,
               padding: '9px 8px',
               borderRadius: 8,
-              background: i === 1 ? 'rgba(224,161,90,0.12)' : 'transparent',
-              border: i === 1 ? '1px solid rgba(224,161,90,0.22)' : '1px solid transparent',
+              background: name.trim() === activeFile ? 'rgba(224,161,90,0.12)' : 'transparent',
+              border: name.trim() === activeFile ? '1px solid rgba(224,161,90,0.22)' : '1px solid transparent',
               fontFamily: FONT_MONO,
               fontSize: 13,
-              color: i === 1 ? COLORS.ink : COLORS.muted,
+              color: name.trim() === activeFile ? COLORS.ink : COLORS.muted,
             }}
           >
-            <span style={{color: i === 0 ? COLORS.dim : COLORS.amber, fontSize: 11}}>{i === 0 ? '▾' : '·'}</span>
+            <span style={{color: name.includes('.') ? COLORS.amber : COLORS.dim, fontSize: 11}}>{name.includes('.') ? '·' : '▾'}</span>
             {name.trim()}
-            {i === 1 ? <span style={{marginLeft: 'auto', color: COLORS.success, fontSize: 10}}>M</span> : null}
+            {name.trim() === activeFile ? <span style={{marginLeft: 'auto', color: COLORS.success, fontSize: 10}}>M</span> : null}
           </div>
         ))}
         <div style={{marginTop: 22, padding: 10, borderRadius: 10, border: '1px solid rgba(52,211,153,0.22)', background: 'rgba(52,211,153,0.07)'}}>
-          <div style={{fontFamily: FONT, fontSize: 10, fontWeight: 800, letterSpacing: 1.4, color: COLORS.success}}>+ 128 BARIS</div>
-          <div style={{fontFamily: FONT, fontSize: 10, color: COLORS.dim, marginTop: 4}}>index.html dibuat</div>
+          <div style={{fontFamily: FONT, fontSize: 10, fontWeight: 800, letterSpacing: 1.4, color: COLORS.success}}>+ {lineCount} BARIS</div>
+          <div style={{fontFamily: FONT, fontSize: 10, color: COLORS.dim, marginTop: 4}}>{changeLabel}</div>
         </div>
       </div>
 
       <div style={{flex: 1, padding: '18px 22px', overflow: 'hidden'}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14}}>
           <span style={{width: 8, height: 8, borderRadius: 99, background: COLORS.success, boxShadow: `0 0 12px ${COLORS.success}`}} />
-          <span style={{fontFamily: FONT_MONO, fontSize: 12, color: COLORS.muted}}>index.html</span>
+          <span style={{fontFamily: FONT_MONO, fontSize: 12, color: COLORS.muted}}>{title}</span>
           <span style={{marginLeft: 'auto', fontFamily: FONT, fontSize: 10, color: COLORS.dim}}>UTF-8</span>
         </div>
         <div style={{fontFamily: FONT_MONO, fontSize: 13.5, lineHeight: 1.62, whiteSpace: 'pre'}}>
-          {CODE.map(([line], i) => {
+          {code.map(([line], i) => {
             const active = i === highlight;
             return (
               <div

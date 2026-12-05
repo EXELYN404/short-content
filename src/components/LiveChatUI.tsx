@@ -12,6 +12,11 @@ type LiveChatUIProps = {
   scale?: number;
   frame?: number;
   showSidebar?: boolean;
+  title?: string;
+  prompt?: string;
+  answer?: string;
+  activeTitle?: string;
+  steps?: string[];
 };
 
 const Ico: React.FC<{children: React.ReactNode; size?: number; color?: string}> = ({children, size = 16, color = '#a1a1aa'}) => (
@@ -32,13 +37,18 @@ export const LiveChatUI: React.FC<LiveChatUIProps> = ({
   scale = 0.64,
   frame = 0,
   showSidebar = true,
+  title = 'Ruang Teduh — Landing Page',
+  prompt = 'Buat landing page premium untuk jasa desain interior “Ruang Teduh”. Satu file index.html dengan CSS inline: hero besar, tiga layanan, testimonial singkat, dan CTA. Palet hitam hangat, aksen amber, tipografi serif elegan. Simpan ke index.html.',
+  answer = 'Landing page Ruang Teduh sudah siap. Saya membuat hero editorial, tiga layanan, testimonial, dan CTA di index.html.',
+  activeTitle,
+  steps = ['Wrote to index.html'],
 }) => (
   <div style={{width, height, overflow: 'hidden', position: 'relative', background: '#09090b'}}>
     <div style={{width: showSidebar ? 1440 : 1150, height: 1000, transform: `scale(${scale})`, transformOrigin: 'top left', display: 'flex', background: '#09090b'}}>
-      {showSidebar ? <Sidebar /> : null}
+      {showSidebar ? <Sidebar activeTitle={activeTitle} /> : null}
       <div style={{flex: 1, position: 'relative'}}>
         <div style={{height: 58, display: 'flex', alignItems: 'center', gap: 10, padding: '0 22px', borderBottom: '1px solid #1f1f23'}}>
-          <span style={{fontFamily: FONT_BODY, fontSize: 15, fontWeight: 600, color: '#fafafa'}}>Ruang Teduh — Landing Page</span>
+          <span style={{fontFamily: FONT_BODY, fontSize: 15, fontWeight: 600, color: '#fafafa'}}>{title}</span>
           <span style={{fontFamily: FONT_BODY, fontSize: 16, color: '#71717a'}}>⋮</span>
           <div style={{marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 14, color: '#a1a1aa'}}>
             <div style={{display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px', borderRadius: 7, border: '1px solid #27272a', fontFamily: FONT_BODY, fontSize: 11.5}}>
@@ -52,16 +62,18 @@ export const LiveChatUI: React.FC<LiveChatUIProps> = ({
         <div style={{padding: '26px 120px 0'}}>
           <Message show={interpolate(appear, [0, 1], [0, 1])} style={{marginBottom: 18}}>
             <div style={{maxWidth: 900, padding: '14px 18px', borderRadius: 15, background: '#18181b', border: '1px solid #27272a', fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: '#e4e4e7'}}>
-              Buat landing page premium untuk jasa desain interior “Ruang Teduh”. Satu file index.html dengan CSS inline: hero besar, tiga layanan, testimonial singkat, dan CTA. Palet hitam hangat, aksen amber, tipografi serif elegan. Simpan ke index.html.
+              {prompt}
             </div>
           </Message>
 
-          <Message show={interpolate(appear, [0.25, 0.65], [0, 1])} style={{marginBottom: 18}}>
-            <div style={{display: 'flex', alignItems: 'center', gap: 8, fontFamily: FONT_MONO, fontSize: 12.5, color: '#a1a1aa'}}>
-              <span style={{width: 13, height: 13, borderRadius: 4, border: '1px solid #3f3f46', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#22c55e', fontSize: 9}}>✓</span>
-              Wrote to index.html <span style={{color: '#71717a'}}>›</span>
-            </div>
-          </Message>
+          {steps.map((step, index) => (
+            <Message key={step} show={interpolate(appear, [0.25 + index * 0.08, 0.65], [0, 1])} style={{marginBottom: 14}}>
+              <div style={{display: 'flex', alignItems: 'center', gap: 8, fontFamily: FONT_MONO, fontSize: 12.5, color: '#a1a1aa'}}>
+                <span style={{width: 13, height: 13, borderRadius: 4, border: '1px solid #3f3f46', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#22c55e', fontSize: 9}}>✓</span>
+                {step} <span style={{color: '#71717a'}}>›</span>
+              </div>
+            </Message>
+          ))}
 
           <Message show={showAnswer ? interpolate(appear, [0.55, 1], [0, 1]) : 0}>
             <div style={{display: 'flex', gap: 9, alignItems: 'flex-start'}}>
@@ -69,7 +81,7 @@ export const LiveChatUI: React.FC<LiveChatUIProps> = ({
                 <Ico size={12} color="#e0a15a"><path d="M12 2c1 5 4 8 9 9-5 1-8 4-9 9-1-5-4-8-9-9 5-1 8-4 9-9Z" /></Ico>
               </div>
               <div style={{fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.6, color: '#d4d4d8'}}>
-                Landing page Ruang Teduh sudah siap. Saya membuat hero editorial, tiga layanan, testimonial, dan CTA di <span style={{fontFamily: FONT_MONO, fontSize: 13, color: '#fafafa'}}>index.html</span>.
+                {answer}
               </div>
             </div>
           </Message>

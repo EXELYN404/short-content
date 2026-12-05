@@ -36,7 +36,7 @@ export const VibeOutro: React.FC<{scene: SceneData; hasLogo: boolean}> = ({scene
       ]}
     >
       <AbsoluteFill>
-        <div style={{position: 'absolute', top: 142, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
+        <div style={{position: 'absolute', top: 176, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
           <Kicker color={COLORS.accent} style={{fontSize: 21, letterSpacing: 7}}>
             DARI PROMPT KE PRODUK
           </Kicker>

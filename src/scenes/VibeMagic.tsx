@@ -3,7 +3,7 @@ import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from
 import {CameraRig} from '../components/CameraRig';
 import {GlassCard} from '../components/GlassCard';
 import {BrowserWindow} from '../components/BrowserWindow';
-import {LiveExelynUI} from '../components/LiveExelynUI';
+import {BriefEntry, LiveExelynUI} from '../components/LiveExelynUI';
 import {CheckIcon, Kicker, SparkleIcon} from '../components/ui';
 import {localCue, usePop} from '../lib';
 import {COLORS, FONT} from '../theme';
@@ -15,6 +15,9 @@ type MagicProps = {
   subtitle: string;
   items: string[];
   badge: string;
+  prompt: string;
+  activeTitle?: string;
+  brief: BriefEntry[];
 };
 
 export const VibeMagic: React.FC<{scene: SceneData}> = ({scene}) => {
@@ -133,6 +136,9 @@ export const VibeMagic: React.FC<{scene: SceneData}> = ({scene}) => {
                 offsetX={briefOffsetX}
                 offsetY={briefOffsetY}
                 typedChars={999}
+                promptText={props.prompt}
+                brief={props.brief}
+                activeTitle={props.activeTitle}
                 briefProgress={briefProgress}
                 briefScroll={briefScroll}
                 cursor={{

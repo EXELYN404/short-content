@@ -15,6 +15,7 @@ type AppProps = {
   subtitle: string;
   prompt: string;
   callout: string;
+  activeTitle?: string;
 };
 
 export const VibeApp: React.FC<{scene: SceneData}> = ({scene}) => {
@@ -102,6 +103,8 @@ export const VibeApp: React.FC<{scene: SceneData}> = ({scene}) => {
               scale={zoom}
               typedChars={typedChars}
               briefProgress={0}
+              promptText={props.prompt}
+              activeTitle={props.activeTitle}
               sparklePulse={interpolate(frame, [typeCue, typeCue + 40], [0.35, 0.8], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}
             />
           </BrowserWindow>

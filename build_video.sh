@@ -30,6 +30,8 @@ AUDIO_ARGS=""
 if [ "${F5_REUSE:-0}" = "1" ]; then AUDIO_ARGS="--reuse"; fi
 "$TTS_PYTHON" scripts/generate_audio.py --script "$SCRIPT" --storyboard "$STORYBOARD" $AUDIO_ARGS
 
+python3 scripts/check_audio.py
+
 echo "==> [2/4] Synthesizing SFX + ambient bed"
 python3 scripts/generate_sfx.py
 

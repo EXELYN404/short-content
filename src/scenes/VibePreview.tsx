@@ -2,17 +2,59 @@ import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {CameraRig} from '../components/CameraRig';
 import {CodePanel} from '../components/CodePanel';
+import {PortfolioLiquidPreview} from '../components/PortfolioLiquidPreview';
 import {RuangTeduhPreview} from '../components/RuangTeduhPreview';
 import {CheckIcon, Kicker} from '../components/ui';
 import {localCue, usePop} from '../lib';
 import {COLORS, FONT, FONT_MONO} from '../theme';
 import {SceneData} from '../types';
 
+const PORTFOLIO_CODE = [
+  ['<span style="color:#c4b5fd">&lt;!doctype html&gt;</span>', ''],
+  ['<span style="color:#93c5fd">&lt;html</span> <span style="color:#fbbf24">lang</span>=<span style="color:#86efac">"id"</span><span style="color:#93c5fd">&gt;</span>', ''],
+  ['<span style="color:#93c5fd">&lt;head&gt;</span>', ''],
+  ['  <span style="color:#93c5fd">&lt;meta</span> <span style="color:#fbbf24">charset</span>=<span style="color:#86efac">"utf-8"</span> <span style="color:#93c5fd">/&gt;</span>', ''],
+  ['  <span style="color:#93c5fd">&lt;title&gt;</span>Raka Aditya — Product Designer<span style="color:#93c5fd">&lt;/title&gt;</span>', ''],
+  ['  <span style="color:#93c5fd">&lt;style&gt;</span>', ''],
+  ['    <span style="color:#fbbf24">:root</span> { <span style="color:#93c5fd">--glass</span>: <span style="color:#86efac">rgba(255,255,255,.06)</span>; }', ''],
+  ['    <span style="color:#fbbf24">.hero</span> { <span style="color:#93c5fd">display</span>: grid; <span style="color:#93c5fd">gap</span>: <span style="color:#fbbf24">64px</span>; }', ''],
+  ['  <span style="color:#93c5fd">&lt;/style&gt;</span>', ''],
+  ['<span style="color:#93c5fd">&lt;/head&gt;</span>', ''],
+  ['<span style="color:#93c5fd">&lt;body&gt;</span>', ''],
+  ['  <span style="color:#93c5fd">&lt;header&gt;</span>Raka Aditya<span style="color:#93c5fd">&lt;/header&gt;</span>', ''],
+  ['  <span style="color:#93c5fd">&lt;section</span> <span style="color:#fbbf24">class</span>=<span style="color:#86efac">"hero"</span><span style="color:#93c5fd">&gt;</span>', ''],
+  ['    <span style="color:#93c5fd">&lt;h1&gt;</span>Ruang digital yang terasa hidup.<span style="color:#93c5fd">&lt;/h1&gt;</span>', ''],
+  ['    <span style="color:#93c5fd">&lt;p&gt;</span>Product designer untuk founder yang butuh website premium.<span style="color:#93c5fd">&lt;/p&gt;</span>', ''],
+  ['    <span style="color:#93c5fd">&lt;nav&gt;</span>Work About Contact<span style="color:#93c5fd">&lt;/nav&gt;</span>', ''],
+  ['  <span style="color:#93c5fd">&lt;/section&gt;</span>', ''],
+  ['  <span style="color:#93c5fd">&lt;section</span> <span style="color:#fbbf24">class</span>=<span style="color:#86efac">"work"</span><span style="color:#93c5fd">&gt;</span>', ''],
+  ['    <span style="color:#93c5fd">&lt;article</span> <span style="color:#fbbf24">class</span>=<span style="color:#86efac">"card glass"</span><span style="color:#93c5fd">&gt;</span>', ''],
+  ['      <span style="color:#93c5fd">&lt;h2&gt;</span>Nimbus<span style="color:#93c5fd">&lt;/h2&gt;</span>', ''],
+  ['      <span style="color:#93c5fd">&lt;p&gt;</span>AI workspace for operations teams.<span style="color:#93c5fd">&lt;/p&gt;</span>', ''],
+  ['      <span style="color:#93c5fd">&lt;span</span> <span style="color:#fbbf24">class</span>=<span style="color:#86efac">"tag"</span><span style="color:#93c5fd">&gt;</span>Product Design<span style="color:#93c5fd">&lt;/span&gt;</span>', ''],
+  ['    <span style="color:#93c5fd">&lt;/article&gt;</span>', ''],
+  ['    <span style="color:#93c5fd">&lt;article</span> <span style="color:#fbbf24">class</span>=<span style="color:#86efac">"card glass"</span><span style="color:#93c5fd">&gt;</span>', ''],
+  ['      <span style="color:#93c5fd">&lt;h2&gt;</span>Sagara<span style="color:#93c5fd">&lt;/h2&gt;</span>', ''],
+  ['      <span style="color:#93c5fd">&lt;p&gt;</span>Travel planning, without the tabs.<span style="color:#93c5fd">&lt;/p&gt;</span>', ''],
+  ['      <span style="color:#93c5fd">&lt;span</span> <span style="color:#fbbf24">class</span>=<span style="color:#86efac">"tag"</span><span style="color:#93c5fd">&gt;</span>Mobile<span style="color:#93c5fd">&lt;/span&gt;</span>', ''],
+  ['    <span style="color:#93c5fd">&lt;/article&gt;</span>', ''],
+  ['    <span style="color:#93c5fd">&lt;article</span> <span style="color:#fbbf24">class</span>=<span style="color:#86efac">"card glass"</span><span style="color:#93c5fd">&gt;</span>', ''],
+  ['      <span style="color:#93c5fd">&lt;h2&gt;</span>Kios<span style="color:#93c5fd">&lt;/h2&gt;</span>', ''],
+  ['      <span style="color:#93c5fd">&lt;p&gt;</span>Commerce tools for small studios.<span style="color:#93c5fd">&lt;/p&gt;</span>', ''],
+  ['      <span style="color:#93c5fd">&lt;span</span> <span style="color:#fbbf24">class</span>=<span style="color:#86efac">"tag"</span><span style="color:#93c5fd">&gt;</span>Brand + Web<span style="color:#93c5fd">&lt;/span&gt;</span>', ''],
+  ['    <span style="color:#93c5fd">&lt;/article&gt;</span>', ''],
+  ['  <span style="color:#93c5fd">&lt;/section&gt;</span>', ''],
+  ['  <span style="color:#93c5fd">&lt;footer&gt;</span>© 2026 Raka Aditya<span style="color:#93c5fd">&lt;/footer&gt;</span>', ''],
+  ['<span style="color:#93c5fd">&lt;/body&gt;</span>', ''],
+  ['<span style="color:#93c5fd">&lt;/html&gt;</span>', ''],
+];
+
 type PreviewProps = {
   kicker: string;
   title: string;
   subtitle: string;
   url: string;
+  preview?: 'interior' | 'portfolio';
 };
 
 const Tab: React.FC<{label: string; active: boolean; color?: string}> = ({label, active, color = COLORS.amber}) => (
@@ -131,7 +173,19 @@ export const VibePreview: React.FC<{scene: SceneData}> = ({scene}) => {
 
             <div style={{position: 'relative', width: 958, height: 1050, overflow: 'hidden'}}>
               <div style={{position: 'absolute', inset: 0, padding: 18, opacity: 1 - browser}}>
-                <CodePanel style={{height: '100%'}} highlight={13} />
+                {props.preview === 'portfolio' ? (
+                  <CodePanel
+                    style={{height: '100%'}}
+                    highlight={13}
+                    files={['index.html', 'styles.css', 'script.js', 'README.md']}
+                    activeFile="index.html"
+                    code={PORTFOLIO_CODE}
+                    lineCount={164}
+                    changeLabel="index.html dibuat"
+                  />
+                ) : (
+                  <CodePanel style={{height: '100%'}} highlight={13} />
+                )}
               </div>
 
               <div style={{position: 'absolute', inset: 0, opacity: browser, transform: `translateX(${(1 - browser) * 40}px)`}}>
@@ -172,7 +226,11 @@ export const VibePreview: React.FC<{scene: SceneData}> = ({scene}) => {
                 </div>
                 <div style={{position: 'relative', height: 1000, overflow: 'hidden', background: '#0b0908'}}>
                   <div style={{position: 'absolute', left: 39, top: 0}}>
-                    <RuangTeduhPreview scale={0.88} scrollY={scrollY} />
+                    {props.preview === 'portfolio' ? (
+                      <PortfolioLiquidPreview scale={0.88} scrollY={scrollY} />
+                    ) : (
+                      <RuangTeduhPreview scale={0.88} scrollY={scrollY} />
+                    )}
                   </div>
                 </div>
               </div>

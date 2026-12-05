@@ -19,11 +19,17 @@ fi
 if [ ! -f "$REF_DIR/ref_windah.mp3" ]; then
   curl -L --fail -o "$REF_DIR/ref_windah.mp3" "$BASE/ref_windah.mp3"
 fi
+if [ ! -f "$REF_DIR/ref_prabowo.mp3" ]; then
+  curl -L --fail -o "$REF_DIR/ref_prabowo.mp3" "$BASE/ref_prabowo.mp3"
+fi
 
-# 6 s male casual reference from the model card; denoise and normalize to 24 kHz.
-ffmpeg -y -v error -i "$REF_DIR/ref_windah.mp3" \
-  -af "highpass=f=80,afftdn=nf=-25,acompressor=threshold=0.12:ratio=2:attack=10:release=200,alimiter=limit=0.95,loudnorm=I=-18:TP=-2:LRA=7" \
-  -ar 24000 -ac 1 "$REF_DIR/ref_voice.wav"
+# Clean formal male reference from the model card; denoise and normalize to 24 kHz.
+for name in windah prabowo; do
+  ffmpeg -y -v error -i "$REF_DIR/ref_${name}.mp3" \
+    -af "highpass=f=80,afftdn=nf=-25,acompressor=threshold=0.12:ratio=2:attack=10:release=200,alimiter=limit=0.95,loudnorm=I=-18:TP=-2:LRA=7" \
+    -ar 24000 -ac 1 "$REF_DIR/ref_${name}_voice.wav"
+done
+cp "$REF_DIR/ref_windah_voice.wav" "$REF_DIR/ref_voice.wav"
 
 echo "Ready: $MODEL_DIR/f5_tts_indo_v2.pt"
-echo "Reference: $REF_DIR/ref_voice.wav"
+echo "References: $REF_DIR/ref_prabowo_voice.wav (default), $REF_DIR/ref_windah_voice.wav"

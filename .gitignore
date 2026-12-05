@@ -16,6 +16,7 @@ output/*.png
 !output/exelyn_ai_agent_v3.mp4
 !output/exelyn_role_prompting_motion.mp4
 !output/exelyn_hermes_vs_openclaw.mp4
+!output/exelyn_website_builder.mp4
 !output/thumbnail_hermes_vs_openclaw.png
 
 # Python
@@ -29,3 +30,6 @@ input/ref/
 # F5-TTS model weights and local Python env
 models/
 .venv-tts/
+
+# Audio previews
+output/*.mp3

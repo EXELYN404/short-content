@@ -23,11 +23,8 @@ ROOT = Path(__file__).resolve().parent.parent
 F5_MODEL_ID = "Eempostor/F5-TTS-INDO-FINETUNE-V2"
 DEFAULT_CKPT = ROOT / "models" / "F5-TTS-INDO-FINETUNE-V2" / "f5_tts_indo_v2.pt"
 DEFAULT_VOCAB = ROOT / "models" / "F5-TTS-INDO-FINETUNE-V2" / "vocab.txt"
-DEFAULT_REF_AUDIO = ROOT / "input" / "ref" / "ref_voice.wav"
-REF_TEXT = (
-    "Eh, guys, gua udah sampai nih di hotel di hari kedua lagi ngerjain "
-    "beberapa hal, lagi upload-upload video YouTube."
-)
+DEFAULT_REF_AUDIO = ROOT / "input" / "ref" / "ref_prabowo_voice.wav"
+REF_TEXT = "Selamat pagi, salam sejahtera bagi kita sekalian."
 
 VOICE_FILTER = (
     "highpass=f=70,"
@@ -226,6 +223,79 @@ def concat_with_gap(parts: list[Any], gap_seconds: float, sr: int) -> Any:
     return np.concatenate(out)
 
 
+def split_tts_chunks(text: str, max_chars: int) -> list[str]:
+    """Split spoken text into F5-sized chunks at sentence/clause boundaries."""
+    import re
+
+    pieces: list[str] = []
+    for sentence in split_sentences(text):
+        if len(sentence) <= max_chars:
+            pieces.append(sentence)
+            continue
+        clauses = re.split(r"(?<=[,:;])\s+", sentence)
+        for clause in clauses:
+            if len(clause) <= max_chars:
+                pieces.append(clause)
+                continue
+            current = ""
+            for word in clause.split():
+                if not current:
+                    current = word
+                elif len(current) + 1 + len(word) <= max_chars:
+                    current += " " + word
+                else:
+                    pieces.append(current)
+                    current = word
+            if current:
+                pieces.append(current)
+
+    chunks: list[str] = []
+    current = ""
+    for piece in pieces:
+        if not current:
+            current = piece
+        elif len(current) + 1 + len(piece) <= max_chars:
+            current += " " + piece
+        else:
+            chunks.append(current)
+            current = piece
+    if current:
+        chunks.append(current)
+    return chunks
+
+
+def generate_master_chunks(
+    f5: Any,
+    text: str,
+    audio_dir: Path,
+    args: argparse.Namespace,
+    max_chars: int,
+    gap_seconds: float,
+) -> Any:
+    """Generate each chunk below F5's internal batch limit, then join with pauses."""
+    import numpy as np
+    import soundfile as sf
+
+    chunks = split_tts_chunks(text, max_chars)
+    log(f"master chunks: {len(chunks)} (max {max_chars} chars, {gap_seconds:.2f}s gaps)")
+    parts: list[Any] = []
+    for index, chunk in enumerate(chunks):
+        path = audio_dir / f"f5_master_{index:02d}.wav"
+        if args.reuse and path.exists() and path.stat().st_size > 1000:
+            samples, sample_rate = sf.read(path, dtype="float32", always_2d=False)
+        else:
+            samples, sample_rate = generate_sentence(f5, chunk, path, args)
+        if sample_rate != 24000:
+            raise RuntimeError(f"{path} is {sample_rate} Hz, expected 24000 Hz")
+        if samples.ndim > 1:
+            samples = samples.mean(axis=1)
+        rms = float(np.sqrt(np.mean(samples**2)) + 1e-9)
+        samples = np.clip(samples * (10 ** (-20 / 20) / rms), -1.0, 1.0)
+        parts.append(samples)
+        log(f"  chunk {index:02d}: {len(samples)/sample_rate:.2f}s | {chunk[:60]}")
+    return concat_with_gap(parts, gap_seconds, 24000)
+
+
 def align_scene_words(script_text: str, asr_words: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Align ASR word times to the exact script tokens.
 
@@ -416,7 +486,7 @@ def build_timeline(
                     start = starts[-1] + 0.6
                 start = min(start, duration - 0.4)
             starts.append(round(start, 3))
-            search_from = max(0, match)
+            search_from = max(0, match or 0)
 
     for start in starts:
         index = next(
@@ -553,6 +623,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--script", default=str(ROOT / "input" / "script.txt"))
     parser.add_argument("--storyboard", default=str(ROOT / "input" / "storyboard.json"))
+    parser.add_argument("--tts-script", default=None, help="optional spoken-text file for one-shot master narration")
     parser.add_argument("--out", default=str(ROOT / "public" / "voiceover.mp3"))
     parser.add_argument("--ckpt", default=str(DEFAULT_CKPT))
     parser.add_argument("--vocab", default=str(DEFAULT_VOCAB))
@@ -564,6 +635,7 @@ def main() -> None:
     parser.add_argument("--whisper-model", default=os.getenv("WHISPER_MODEL", "small"))
     parser.add_argument("--device", default=os.getenv("F5_DEVICE", "cpu"))
     parser.add_argument("--reuse", action="store_true", help="reuse already generated clip WAVs")
+    parser.add_argument("--master-single", action="store_true", help="force one-shot master generation instead of sentence chunks")
     parser.add_argument(
         "--sentence-level",
         action="store_true",
@@ -593,86 +665,140 @@ def main() -> None:
     sentence_gap = float(os.getenv("F5_SENTENCE_GAP", "0.14"))
     scene_gap = float(os.getenv("F5_SCENE_GAP", "0.24"))
     lead_in = float(os.getenv("F5_LEAD_IN", "0.15"))
-    tail_pad = float(os.getenv("F5_TAIL_PAD", "0.45"))
-    scene_level = not args.sentence_level
+    tail_pad = float(os.getenv("F5_TAIL_PAD", "0.8"))
+    audio_mode = str(meta.get("audioMode", "scenes"))
+    scene_starts: list[float] | None
 
-    scene_audios: list[Any] = []
-    scene_words: list[list[dict[str, Any]]] = []
-
-    for scene in storyboard["scenes"]:
-        if scene_level:
-            path = audio_dir / f"f5_{scene['id']}_full.wav"
-            if args.reuse and path.exists() and path.stat().st_size > 1000:
-                samples, sample_rate = sf.read(path, dtype="float32", always_2d=False)
+    if audio_mode == "master":
+        tts_script_value = args.tts_script or meta.get("ttsScript")
+        if not tts_script_value:
+            raise RuntimeError("audioMode=master requires --tts-script or meta.ttsScript")
+        tts_path = Path(tts_script_value)
+        if not tts_path.is_absolute():
+            tts_path = ROOT / tts_path
+        tts_text = re.sub(r"\s+", " ", tts_path.read_text(encoding="utf-8")).strip()
+        master_path = audio_dir / "f5_master.wav"
+        if args.master_single:
+            if args.reuse and master_path.exists() and master_path.stat().st_size > 1000:
+                samples, sample_rate = sf.read(master_path, dtype="float32", always_2d=False)
                 if sample_rate != sr:
-                    raise RuntimeError(f"{path} is {sample_rate} Hz, expected {sr} Hz")
-                log(f"  reuse {path.name} ({len(samples)/sr:.2f}s)")
+                    raise RuntimeError(f"{master_path} is {sample_rate} Hz, expected {sr} Hz")
+                log(f"  reuse {master_path.name} ({len(samples)/sr:.2f}s)")
             else:
-                tts_text = scene.get("tts") or scene["narration"]
-                scene_args = argparse.Namespace(**vars(args))
-                scene_args.speed = float(scene.get("ttsSpeed", args.speed))
-                samples, sample_rate = generate_sentence(f5, tts_text, path, scene_args)
+                samples, sample_rate = generate_sentence(f5, tts_text, master_path, args)
                 if sample_rate != sr:
-                    raise RuntimeError(f"{path} is {sample_rate} Hz, expected {sr} Hz")
-            parts = [samples]
-            log(f"scene '{scene['id']}': continuous clip")
+                    raise RuntimeError(f"{master_path} is {sample_rate} Hz, expected {sr} Hz")
+            samples = compress_silences(samples, sr, min_gap=0.4, target_gap=0.3)
         else:
-            sentences = split_sentences(scene["narration"])
-            parts = []
-            log(f"scene '{scene['id']}': {len(sentences)} sentence(s)")
-            for index, sentence in enumerate(sentences):
-                path = audio_dir / f"f5_{scene['id']}_{index:02d}.wav"
+            ref_duration = probe_duration(Path(args.ref_audio))
+            batch_chars = len(args.ref_text.encode("utf-8")) / max(0.1, ref_duration) * max(1.0, 30 - ref_duration) * args.speed
+            max_chars = int(os.getenv("F5_MASTER_CHUNK_CHARS", "0")) or int(batch_chars * 0.8)
+            max_chars = max(120, min(260, max_chars))
+            samples = generate_master_chunks(
+                f5,
+                tts_text,
+                audio_dir,
+                args,
+                max_chars=max_chars,
+                gap_seconds=float(os.getenv("F5_MASTER_GAP", "0.22")),
+            )
+        master_audio = np.concatenate(
+            [
+                np.zeros(int(lead_in * sr), dtype="float32"),
+                samples,
+                np.zeros(int(tail_pad * sr), dtype="float32"),
+            ]
+        )
+        raw_path = audio_dir / "voiceover_raw.wav"
+        sf.write(raw_path, master_audio, sr, subtype="PCM_16")
+        log(f"master narration: {len(master_audio)/sr:.2f}s in one continuous clip")
+        polish_voice(raw_path, out_path)
+        duration = probe_duration(out_path)
+        log(f"voiceover: {out_path.relative_to(ROOT)} ({duration:.2f}s)")
+
+        asr_words = transcribe_scene(whisper, out_path, script)
+        words = align_scene_words(script, asr_words)
+        log(f"  whisper words: {len(asr_words)} -> aligned {len(words)} display tokens")
+        scene_starts = None
+    else:
+        scene_level = not args.sentence_level
+        scene_audios: list[Any] = []
+        scene_words: list[list[dict[str, Any]]] = []
+
+        for scene in storyboard["scenes"]:
+            if scene_level:
+                path = audio_dir / f"f5_{scene['id']}_full.wav"
                 if args.reuse and path.exists() and path.stat().st_size > 1000:
                     samples, sample_rate = sf.read(path, dtype="float32", always_2d=False)
                     if sample_rate != sr:
                         raise RuntimeError(f"{path} is {sample_rate} Hz, expected {sr} Hz")
                     log(f"  reuse {path.name} ({len(samples)/sr:.2f}s)")
                 else:
-                    samples, sample_rate = generate_sentence(f5, sentence, path, args)
+                    tts_text = scene.get("tts") or scene["narration"]
+                    scene_args = argparse.Namespace(**vars(args))
+                    scene_args.speed = float(scene.get("ttsSpeed", args.speed))
+                    samples, sample_rate = generate_sentence(f5, tts_text, path, scene_args)
                     if sample_rate != sr:
                         raise RuntimeError(f"{path} is {sample_rate} Hz, expected {sr} Hz")
-                parts.append(samples)
+                parts = [samples]
+                log(f"scene '{scene['id']}': continuous clip")
+            else:
+                sentences = split_sentences(scene["narration"])
+                parts = []
+                log(f"scene '{scene['id']}': {len(sentences)} sentence(s)")
+                for index, sentence in enumerate(sentences):
+                    path = audio_dir / f"f5_{scene['id']}_{index:02d}.wav"
+                    if args.reuse and path.exists() and path.stat().st_size > 1000:
+                        samples, sample_rate = sf.read(path, dtype="float32", always_2d=False)
+                        if sample_rate != sr:
+                            raise RuntimeError(f"{path} is {sample_rate} Hz, expected {sr} Hz")
+                        log(f"  reuse {path.name} ({len(samples)/sr:.2f}s)")
+                    else:
+                        samples, sample_rate = generate_sentence(f5, sentence, path, args)
+                        if sample_rate != sr:
+                            raise RuntimeError(f"{path} is {sample_rate} Hz, expected {sr} Hz")
+                    parts.append(samples)
 
-        scene_audio = concat_with_gap(parts, sentence_gap, sr)
-        scene_audio = compress_silences(scene_audio, sr)
-        scene_path = audio_dir / f"f5_{scene['id']}.wav"
-        sf.write(scene_path, scene_audio, sr, subtype="PCM_16")
-        scene_audios.append(scene_audio)
+            scene_audio = concat_with_gap(parts, sentence_gap, sr)
+            scene_audio = compress_silences(scene_audio, sr)
+            scene_path = audio_dir / f"f5_{scene['id']}.wav"
+            sf.write(scene_path, scene_audio, sr, subtype="PCM_16")
+            scene_audios.append(scene_audio)
 
-        asr_words = transcribe_scene(whisper, scene_path, scene["narration"])
-        aligned = align_scene_words(scene["narration"], asr_words)
-        log(f"  whisper words: {len(asr_words)} -> aligned {len(aligned)}")
-        scene_words.append(aligned)
+            asr_words = transcribe_scene(whisper, scene_path, scene["narration"])
+            aligned = align_scene_words(scene["narration"], asr_words)
+            log(f"  whisper words: {len(asr_words)} -> aligned {len(aligned)}")
+            scene_words.append(aligned)
 
-    parts: list[Any] = [np.zeros(int(lead_in * sr), dtype="float32")]
-    scene_starts: list[float] = []
-    cursor = lead_in
-    for scene_audio in scene_audios:
-        scene_starts.append(round(cursor, 3))
-        parts.append(scene_audio)
-        cursor += len(scene_audio) / sr
-        parts.append(np.zeros(int(scene_gap * sr), dtype="float32"))
-        cursor += scene_gap
-    parts.append(np.zeros(int(tail_pad * sr), dtype="float32"))
-    cursor += tail_pad
+        parts: list[Any] = [np.zeros(int(lead_in * sr), dtype="float32")]
+        scene_starts = []
+        cursor = lead_in
+        for scene_audio in scene_audios:
+            scene_starts.append(round(cursor, 3))
+            parts.append(scene_audio)
+            cursor += len(scene_audio) / sr
+            parts.append(np.zeros(int(scene_gap * sr), dtype="float32"))
+            cursor += scene_gap
+        parts.append(np.zeros(int(tail_pad * sr), dtype="float32"))
+        cursor += tail_pad
 
-    raw_path = audio_dir / "voiceover_raw.wav"
-    sf.write(raw_path, np.concatenate(parts), sr, subtype="PCM_16")
-    log(f"raw voiceover: {cursor:.2f}s -> {raw_path.relative_to(ROOT)}")
-    polish_voice(raw_path, out_path)
-    duration = probe_duration(out_path)
-    log(f"voiceover: {out_path.relative_to(ROOT)} ({duration:.2f}s)")
+        raw_path = audio_dir / "voiceover_raw.wav"
+        sf.write(raw_path, np.concatenate(parts), sr, subtype="PCM_16")
+        log(f"raw voiceover: {cursor:.2f}s -> {raw_path.relative_to(ROOT)}")
+        polish_voice(raw_path, out_path)
+        duration = probe_duration(out_path)
+        log(f"voiceover: {out_path.relative_to(ROOT)} ({duration:.2f}s)")
 
-    words: list[dict[str, Any]] = []
-    for scene_start, aligned in zip(scene_starts, scene_words):
-        for word in aligned:
-            words.append(
-                {
-                    "text": word["text"],
-                    "start": round(scene_start + word["start"], 3),
-                    "end": round(scene_start + word["end"], 3),
-                }
-            )
+        words: list[dict[str, Any]] = []
+        for scene_start, aligned in zip(scene_starts, scene_words):
+            for word in aligned:
+                words.append(
+                    {
+                        "text": word["text"],
+                        "start": round(scene_start + word["start"], 3),
+                        "end": round(scene_start + word["end"], 3),
+                    }
+                )
 
     captions = {
         "engine": "f5-tts",
