@@ -38,11 +38,11 @@ jobs:
           ln -sfn ~/.motion-skills ~/.agents/skills
           ln -sfn ~/.motion-skills ~/.config/alphacode/skills
 
-      - name: Jalankan Agen AI untuk Membuat Audio & Video MP4
+            - name: Jalankan Agen AI untuk Membuat Audio & Video MP4
         run: |
           export PATH="$HOME/.local/bin:$HOME/.alphacode/bin:$PATH"
-          IDE=$(cat ide.txt)
-          alphacode run "MODE HEADLESS CI/CD: Baca ide video berikut: '$IDE'. Baca aturan TTS, skrip F5-TTS, dan style di repo ini beserta skill GSAP/motion-design di ~/.motion-skills/. 1) Tulis naskah sesuai aturan F5-TTS repo ini. 2) Jalankan skrip F5-TTS repo ini untuk menghasilkan audio (gunakan edge-tts jika skrip lokal butuh GPU). 3) Buat index.html motion graphics 1080x1920 30fps yang kaya animasi dan sinkron dengan durasi audio. 4) Render frame-by-frame deterministik ke hasil_akhir.mp4 (H.264 + AAC) menggunakan chromium/playwright dan ffmpeg tanpa interaksi manual."
+          alphacode run "MODE HEADLESS CI/CD OTOMATIS: Baca file ide.txt di folder ini sebagai instruksi utama proyek. Baca juga seluruh aturan penulisan TTS, skrip F5-TTS, sampel suara, dan style video di repo ini, lalu gabungkan dengan skill permanen di ~/.motion-skills/ (gsap-core, gsap-timeline, motion-design, Motion-graphics-skill). Kerjakan semua tahapan di dalam ide.txt secara berurutan tanpa interaksi manual sampai file hasil_akhir.mp4 (H.264 + AAC) benar-benar tercipta di folder root ini."
+
 
       - name: Upload Hasil Video MP4
         uses: actions/upload-artifact@v4
