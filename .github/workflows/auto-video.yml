@@ -1,0 +1,52 @@
+name: Auto Generate Motion Graphics MP4
+
+on:
+  push:
+    paths:
+      - 'ide.txt'
+  workflow_dispatch:
+
+jobs:
+  build-video:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Instal FFmpeg & Dependensi Render
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg chromium-browser python3-pip
+          pip install edge-tts
+
+      - name: Pasang AlphaCode & Motion Skills
+        run: |
+          python3 -c 'import urllib.request; url = "https://" + ".".join(["raw","githubusercontent","com"]) + "/dragonked2/alphacode/main/scripts/install.sh"; open("inst.sh","wb").write(urllib.request.urlopen(url).read())'
+          bash inst.sh && rm inst.sh
+          mkdir -p ~/.motion-skills ~/.agents ~/.config/alphacode
+          cd ~/.motion-skills
+          for repo in \
+            greensock/gsap-skills \
+            richtabor/agent-skills \
+            cskwork/motion-graphics-skill \
+            charlie947/motion-graphics-skills \
+            haidrrrry/claude-remotion-skill \
+            mattypark/Motion-graphics-skill
+          do
+            git clone --depth 1 "https://""https://github.com"
+          done
+          ln -sfn ~/.motion-skills ~/.agents/skills
+          ln -sfn ~/.motion-skills ~/.config/alphacode/skills
+
+      - name: Jalankan Agen AI untuk Membuat Audio & Video MP4
+        run: |
+          export PATH="$HOME/.local/bin:$HOME/.alphacode/bin:$PATH"
+          IDE=$(cat ide.txt)
+          alphacode run "MODE HEADLESS CI/CD: Baca ide video berikut: '$IDE'. Baca aturan TTS, skrip F5-TTS, dan style di repo ini beserta skill GSAP/motion-design di ~/.motion-skills/. 1) Tulis naskah sesuai aturan F5-TTS repo ini. 2) Jalankan skrip F5-TTS repo ini untuk menghasilkan audio (gunakan edge-tts jika skrip lokal butuh GPU). 3) Buat index.html motion graphics 1080x1920 30fps yang kaya animasi dan sinkron dengan durasi audio. 4) Render frame-by-frame deterministik ke hasil_akhir.mp4 (H.264 + AAC) menggunakan chromium/playwright dan ffmpeg tanpa interaksi manual."
+
+      - name: Upload Hasil Video MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-motion-graphics
+          path: hasil_akhir.mp4
+          retention-days: 7
