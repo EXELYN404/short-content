@@ -9,52 +9,71 @@ on:
 jobs:
   build-video:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
 
-      - name: Instal FFmpeg & Dependensi Render
+      - name: Muat Cache Tools, Skills & Model F5-TTS
+        id: cache-tools
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.motion-skills
+            ~/.agents
+            ~/.cache/ms-playwright
+            ~/.cache/huggingface
+            ~/.npm-global
+          key: motion-studio-v2-${{ runner.os }}
+
+      - name: Instal Dependensi & Skills (Otomatis Lewati Jika Sudah di Cache)
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg chromium-browser python3-pip
-          pip install edge-tts playwright
-          playwright install chromium
+          pip install edge-tts gradio_client huggingface_hub playwright
+          if [ "${{ steps.cache-tools.outputs.cache-hit }}" != "true" ]; then
+            playwright install chromium
+            mkdir -p ~/.npm-global ~/.motion-skills ~/.agents
+            npm config set prefix '~/.npm-global'
+            npm install -g opencode-ai
+            cd ~/.motion-skills
+            python3 -c '
+            import subprocess
+            host = ".".join(["github", "com"])
+            repos = [
+                "greensock/gsap-skills",
+                "richtabor/agent-skills",
+                "cskwork/motion-graphics-skill",
+                "charlie947/motion-graphics-skills",
+                "haidrrrry/claude-remotion-skill",
+                "mattypark/Motion-graphics-skill"
+            ]
+            for r in repos:
+                subprocess.run(["git", "clone", "--depth", "1", f"https://{host}/{r}.git"])
+            '
+            ln -sfn ~/.motion-skills ~/.agents/skills
+          fi
 
-      - name: Pasang OpenCode CLI & Motion Skills
+      - name: Jalankan Agen AI (Buat Video Baru + Suara Prabowo di /output)
         run: |
-          npm install -g opencode-ai
-          mkdir -p ~/.motion-skills ~/.agents
-          cd ~/.motion-skills
-          python3 -c '
-          import subprocess
-          host = ".".join(["github", "com"])
-          repos = [
-              "greensock/gsap-skills",
-              "richtabor/agent-skills",
-              "cskwork/motion-graphics-skill",
-              "charlie947/motion-graphics-skills",
-              "haidrrrry/claude-remotion-skill",
-              "mattypark/Motion-graphics-skill"
-          ]
-          for r in repos:
-              subprocess.run(["git", "clone", "--depth", "1", f"https://{host}/{r}.git"])
-          '
-          ln -sfn ~/.motion-skills ~/.agents/skills
+          export PATH="$HOME/.npm-global/bin:$PATH"
+          mkdir -p output
+          opencode run "MODE HEADLESS CI/CD OTOMATIS - WAJIB BUAT BARU DARI NOL:
+          1. ABAIKAN file video (.mp4) atau HTML lama yang mungkin sudah ada di repo ini. Kamu WAJIB membuat video baru yang segar sesuai instruksi di dalam file ide.txt.
+          2. Baca file ide.txt serta seluruh aturan penulisan TTS dan style video yang ada di repo ini.
+          3. Untuk suara narasi (TTS), gunakan model F5-TTS Bahasa Indonesia dari Hugging Face repo Eempostor/F5-TTS-INDO-FINETUNE-V2 (checkpoint f5_tts_indo_v2.pt dan sampel referensi ref_prabowo.mp3 - suara PRABOWO), baik memakai skrip di repo ini maupun mengunduhnya via huggingface_hub / f5-tts CLI. (Gunakan fallback edge-tts id-ID-ArdiNeural HANYA jika inferensi CPU melewati batas 6 menit).
+          4. Gabungkan aturan style repo dengan skill animasi di ~/.motion-skills/ (gsap-core, gsap-timeline, motion-design, Motion-graphics-skill) untuk merakit animasi motion graphics 1080x1920 30fps baru yang 100% sinkron dengan durasi asli audio suara Prabowo tersebut.
+          5. Render frame-by-frame secara deterministik lalu gabungkan video dan audio menggunakan ffmpeg (H.264 + AAC) ke dalam folder output/ dengan nama file unik acak yang mencerminkan topik di ide.txt (contoh: output/multi_agent_swarm_9482.mp4).
+          6. Pastikan file baru tersebut benar-benar ada di dalam folder output/ sebelum mengakhiri sesi."
 
-      - name: Jalankan Agen AI untuk Membuat Audio & Video MP4
+      - name: Cek & Tampilkan File Baru di Folder /output
         run: |
-          opencode models
-          opencode run "MODE HEADLESS CI/CD OTOMATIS: Baca file ide.txt di folder ini sebagai instruksi utama proyek. Baca juga seluruh aturan penulisan TTS, skrip F5-TTS, dan style video di repo ini beserta skill di ~/.motion-skills/. Kerjakan semua tahapan di dalam ide.txt secara berurutan tanpa interaksi manual sampai file video final bernama persis hasil_akhir.mp4 (format H.264 + AAC) tercipta di direktori root ini."
+          ls -lh output/
 
-      - name: Upload Semua Hasil (MP4, Audio, HTML)
+      - name: Upload Hasil Video dari Folder /output
         uses: actions/upload-artifact@v4
         with:
-          name: hasil-produksi-video
-          path: |
-            **/*.mp4
-            **/*.wav
-            **/*.mp3
-            **/index.html
-            !node_modules/**
+          name: video-motion-graphics-baru
+          path: output/*.mp4
+          if-no-files-found: error
           retention-days: 7
