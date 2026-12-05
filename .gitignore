@@ -6,6 +6,8 @@ node_modules/
 # Heavy generated audio (re-created by scripts/generate_*.py)
 public/voiceover.mp3
 public/audio/*.wav
+public/cva/voice/
+public/cva/sfx/
 public/sfx/*.wav
 
 # Remotion render output
@@ -17,6 +19,7 @@ output/*.png
 !output/exelyn_role_prompting_motion.mp4
 !output/exelyn_hermes_vs_openclaw.mp4
 !output/exelyn_website_builder.mp4
+!output/chatbot_vs_agent.mp4
 !output/thumbnail_hermes_vs_openclaw.png
 
 # Python

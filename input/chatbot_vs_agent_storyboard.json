@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "title": "Chatbot vs Agent: Teman Ngobrol vs Karyawan Baru",
+    "slug": "chatbot_vs_agent",
+    "fps": 60,
+    "width": 1080,
+    "height": 1920,
+    "durationSeconds": 45,
+    "audio": "audio/cva-mix.wav",
+    "bgmBpm": 92,
+    "bgmVolume": 0.2,
+    "roomToneDb": -40,
+    "masterLufs": -14
+  },
+  "lines": [
+    {"start": 0.0, "speaker": "narrator", "text": "Chatbot itu teman ngobrol.", "tts": "Chatbot itu teman ngobrol."},
+    {"start": 2.0, "speaker": "narrator", "text": "Agent itu karyawan baru.", "tts": "Eijen itu karyawan baru."},
+    {"start": 4.0, "speaker": "narrator", "text": "Kasih tugas yang sama.", "tts": "Kasih tugas yang sama."},
+    {"start": 6.0, "speaker": "narrator", "text": "Chatbot langsung kasih contoh jawaban.", "tts": "Chatbot langsung kasih contoh jawaban."},
+    {"start": 9.0, "speaker": "chatbot", "text": "Berikut contoh laporan.", "tts": "Berikut contoh laporan."},
+    {"start": 11.0, "speaker": "narrator", "text": "Agent buka file, baca, lalu bikin laporannya.", "tts": "Eijen buka fail, baca, lalu bikin laporannya."},
+    {"start": 14.0, "speaker": "agent", "text": "Membaca tiga file. Menulis laporan. Selesai.", "tts": "Membaca tiga fail. Menulis laporan. Selesai."},
+    {"start": 17.0, "speaker": "narrator", "text": "Bedanya bukan pintar.", "tts": "Bedanya bukan pintar."},
+    {"start": 19.0, "speaker": "narrator", "text": "Bedanya dia punya tangan.", "tts": "Bedanya dia punya tangan."},
+    {"start": 21.0, "speaker": "narrator", "text": "File, terminal, browser.", "tts": "Fail, terminal, brauser."},
+    {"start": 23.0, "speaker": "narrator", "text": "Agent kerja dalam loop.", "tts": "Eijen kerja dalam lup."},
+    {"start": 25.0, "speaker": "narrator", "text": "Rencana, aksi, cek, perbaiki.", "tts": "Rencana, aksi, cek, perbaiki."},
+    {"start": 28.0, "speaker": "narrator", "text": "Dia nggak berhenti setelah jawab.", "tts": "Dia nggak berhenti setelah jawab."},
+    {"start": 31.0, "speaker": "narrator", "text": "Tugas tetap? Chatbot cukup.", "tts": "Tugas tetap? Chatbot cukup."},
+    {"start": 33.0, "speaker": "narrator", "text": "Tugas berubah? Baru butuh agent.", "tts": "Tugas berubah? Baru butuh eijen."},
+    {"start": 35.0, "speaker": "narrator", "text": "Agent bukan AI yang lebih pintar.", "tts": "Eijen bukan AI yang lebih pintar."},
+    {"start": 38.0, "speaker": "narrator", "text": "Dia AI yang dikasih kerjaan.", "tts": "Dia AI yang dikasih kerjaan."},
+    {"start": 40.0, "speaker": "narrator", "text": "Mau coba? Mulai dari satu tugas kecil.", "tts": "Mau coba? Mulai dari satu tugas kecil."}
+  ],
+  "scenes": [
+    {
+      "id": "cva_hook",
+      "component": "CvaHook",
+      "start": 0.0,
+      "end": 4.0,
+      "props": {
+        "kicker": "CHATBOT VS AGENT",
+        "left": "CHATBOT",
+        "right": "AGENT",
+        "leftSub": "TEMAN NGOBROL",
+        "rightSub": "KARYAWAN BARU",
+        "badge": "BEDA MEREKA BUKAN DI KEPINTARAN"
+      }
+    },
+    {
+      "id": "cva_task",
+      "component": "CvaTask",
+      "start": 4.0,
+      "end": 6.0,
+      "props": {
+        "title": "Bikin laporan dari 3 file ini",
+        "files": ["brief.md", "data.csv", "notes.txt"]
+      }
+    },
+    {
+      "id": "cva_chatbot",
+      "component": "CvaChatbot",
+      "start": 6.0,
+      "end": 11.0,
+      "props": {
+        "title": "CHATBOT",
+        "reply": "Berikut contoh laporan.",
+        "badge": "NO TOOLS"
+      }
+    },
+    {
+      "id": "cva_agent",
+      "component": "CvaAgent",
+      "start": 11.0,
+      "end": 17.0,
+      "props": {
+        "title": "AGENT",
+        "logs": ["Membaca brief.md", "Membaca data.csv", "Membaca notes.txt", "Menulis laporan.md"],
+        "result": "LAPORAN SELESAI",
+        "badge": "3 FILE • 1 HASIL"
+      }
+    },
+    {
+      "id": "cva_hands",
+      "component": "CvaHands",
+      "start": 17.0,
+      "end": 23.0,
+      "props": {
+        "title": "BEDANYA: TANGAN",
+        "left": "CHATBOT",
+        "right": "AGENT",
+        "tools": ["FILE", "TERMINAL", "BROWSER"],
+        "badge": "TANPA TANGAN VS PUNYA TANGAN"
+      }
+    },
+    {
+      "id": "cva_loop",
+      "component": "CvaLoop",
+      "start": 23.0,
+      "end": 30.0,
+      "props": {
+        "title": "AGENT KERJA DALAM LOOP",
+        "nodes": ["RENCANA", "AKSI", "CEK", "PERBAIKI"],
+        "badge": "NGGAK BERHENTI SETELAH JAWAB"
+      }
+    },
+    {
+      "id": "cva_decision",
+      "component": "CvaDecision",
+      "start": 30.0,
+      "end": 35.0,
+      "props": {
+        "title": "KAPAN PAKAI YANG MANA?",
+        "left": "TUGAS TETAP",
+        "leftValue": "CHATBOT",
+        "right": "TUGAS BERUBAH",
+        "rightValue": "AGENT",
+        "badge": "PILIH SESUAI KEBUTUHAN"
+      }
+    },
+    {
+      "id": "cva_reveal",
+      "component": "CvaReveal",
+      "start": 35.0,
+      "end": 40.0,
+      "props": {
+        "title": "BUKAN LEBIH PINTAR",
+        "line2": "TAPI DIKASIH KERJAAN",
+        "left": "CHATBOT",
+        "leftScore": "1",
+        "right": "AGENT",
+        "rightScore": "3",
+        "leftItems": ["JAWAB"],
+        "rightItems": ["BACA", "KERJAKAN", "CEK"]
+      }
+    },
+    {
+      "id": "cva_outro",
+      "component": "CvaOutro",
+      "start": 40.0,
+      "end": 45.0,
+      "props": {
+        "brand": "EXELYN",
+        "tagline": "AI & CODING MADE SIMPLE",
+        "url": "exelyn-ai-cloud.vercel.app",
+        "cta": "MULAI DARI 1 TUGAS KECIL"
+      }
+    }
+  ]
+}

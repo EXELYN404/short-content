@@ -20,6 +20,7 @@ import {VibePreview} from './scenes/VibePreview';
 import {VibeResult} from './scenes/VibeResult';
 import {VibeWarning} from './scenes/VibeWarning';
 import {VibeOutro} from './scenes/VibeOutro';
+import {CvaHook, CvaTask, CvaChatbot, CvaAgent, CvaHands, CvaLoop, CvaDecision, CvaReveal, CvaOutro} from './scenes/CvaScenes';
 import {VersusHook} from './scenes/VersusHook';
 import {VersusPosition} from './scenes/VersusPosition';
 import {VersusFeatures} from './scenes/VersusFeatures';
@@ -69,6 +70,24 @@ export const SceneRenderer: React.FC<{scene: SceneData; hasLogo?: boolean}> = ({
       return <VibeWarning scene={scene} />;
     case 'VibeOutro':
       return <VibeOutro scene={scene} hasLogo={hasLogo} />;
+    case 'CvaHook':
+      return <CvaHook scene={scene} />;
+    case 'CvaTask':
+      return <CvaTask scene={scene} />;
+    case 'CvaChatbot':
+      return <CvaChatbot scene={scene} />;
+    case 'CvaAgent':
+      return <CvaAgent scene={scene} />;
+    case 'CvaHands':
+      return <CvaHands scene={scene} />;
+    case 'CvaLoop':
+      return <CvaLoop scene={scene} />;
+    case 'CvaDecision':
+      return <CvaDecision scene={scene} />;
+    case 'CvaReveal':
+      return <CvaReveal scene={scene} />;
+    case 'CvaOutro':
+      return <CvaOutro scene={scene} />;
     case 'VersusHook':
       return <VersusHook scene={scene} />;
     case 'VersusPosition':

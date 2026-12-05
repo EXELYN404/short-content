@@ -1,12 +1,14 @@
 import React from 'react';
 import {CalculateMetadataFunction, Composition} from 'remotion';
 import videoData from '../public/video-data.json';
+import cvaData from '../public/cva-data.json';
 import {ExelynVideo} from './Video';
 import {ExelynThumbnail} from './Thumbnail';
 import {VideoProps} from './types';
 import './fonts';
 
 const defaultProps = videoData as unknown as VideoProps;
+const cvaProps = cvaData as unknown as VideoProps;
 
 const calculateMetadata: CalculateMetadataFunction<VideoProps> = ({props}) => ({
   durationInFrames: props.durationInFrames,
@@ -25,6 +27,16 @@ export const RemotionRoot: React.FC = () => (
       width={defaultProps.width}
       height={defaultProps.height}
       defaultProps={defaultProps}
+      calculateMetadata={calculateMetadata}
+    />
+    <Composition
+      id="ChatbotVsAgent"
+      component={ExelynVideo}
+      durationInFrames={cvaProps.durationInFrames}
+      fps={cvaProps.fps}
+      width={cvaProps.width}
+      height={cvaProps.height}
+      defaultProps={cvaProps}
       calculateMetadata={calculateMetadata}
     />
     <Composition

@@ -1,0 +1,683 @@
+{
+  "fps": 60,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 2700,
+  "audio": "audio/cva-mix.wav",
+  "hasLogo": true,
+  "captions": {
+    "chunks": [
+      {
+        "startFrame": 0,
+        "endFrame": 100,
+        "words": [
+          {
+            "text": "Chatbot",
+            "startFrame": 0,
+            "endFrame": 25
+          },
+          {
+            "text": "itu",
+            "startFrame": 25,
+            "endFrame": 50
+          },
+          {
+            "text": "teman",
+            "startFrame": 50,
+            "endFrame": 75
+          },
+          {
+            "text": "ngobrol.",
+            "startFrame": 75,
+            "endFrame": 100
+          }
+        ]
+      },
+      {
+        "startFrame": 120,
+        "endFrame": 220,
+        "words": [
+          {
+            "text": "Agent",
+            "startFrame": 120,
+            "endFrame": 145
+          },
+          {
+            "text": "itu",
+            "startFrame": 145,
+            "endFrame": 170
+          },
+          {
+            "text": "karyawan",
+            "startFrame": 170,
+            "endFrame": 195
+          },
+          {
+            "text": "baru.",
+            "startFrame": 195,
+            "endFrame": 220
+          }
+        ]
+      },
+      {
+        "startFrame": 240,
+        "endFrame": 320,
+        "words": [
+          {
+            "text": "Kasih",
+            "startFrame": 240,
+            "endFrame": 260
+          },
+          {
+            "text": "tugas",
+            "startFrame": 260,
+            "endFrame": 280
+          },
+          {
+            "text": "yang",
+            "startFrame": 280,
+            "endFrame": 300
+          },
+          {
+            "text": "sama.",
+            "startFrame": 300,
+            "endFrame": 320
+          }
+        ]
+      },
+      {
+        "startFrame": 360,
+        "endFrame": 484,
+        "words": [
+          {
+            "text": "Chatbot",
+            "startFrame": 360,
+            "endFrame": 385
+          },
+          {
+            "text": "langsung",
+            "startFrame": 385,
+            "endFrame": 410
+          },
+          {
+            "text": "kasih",
+            "startFrame": 410,
+            "endFrame": 434
+          },
+          {
+            "text": "contoh",
+            "startFrame": 434,
+            "endFrame": 459
+          },
+          {
+            "text": "jawaban.",
+            "startFrame": 459,
+            "endFrame": 484
+          }
+        ]
+      },
+      {
+        "startFrame": 540,
+        "endFrame": 609,
+        "words": [
+          {
+            "text": "Berikut",
+            "startFrame": 540,
+            "endFrame": 563
+          },
+          {
+            "text": "contoh",
+            "startFrame": 563,
+            "endFrame": 586
+          },
+          {
+            "text": "laporan.",
+            "startFrame": 586,
+            "endFrame": 609
+          }
+        ]
+      },
+      {
+        "startFrame": 660,
+        "endFrame": 836,
+        "words": [
+          {
+            "text": "Agent",
+            "startFrame": 660,
+            "endFrame": 685
+          },
+          {
+            "text": "buka",
+            "startFrame": 685,
+            "endFrame": 710
+          },
+          {
+            "text": "file,",
+            "startFrame": 710,
+            "endFrame": 735
+          },
+          {
+            "text": "baca,",
+            "startFrame": 735,
+            "endFrame": 761
+          },
+          {
+            "text": "lalu",
+            "startFrame": 761,
+            "endFrame": 786
+          },
+          {
+            "text": "bikin",
+            "startFrame": 786,
+            "endFrame": 811
+          },
+          {
+            "text": "laporannya.",
+            "startFrame": 811,
+            "endFrame": 836
+          }
+        ]
+      },
+      {
+        "startFrame": 840,
+        "endFrame": 1016,
+        "words": [
+          {
+            "text": "Membaca",
+            "startFrame": 840,
+            "endFrame": 869
+          },
+          {
+            "text": "tiga",
+            "startFrame": 869,
+            "endFrame": 899
+          },
+          {
+            "text": "file.",
+            "startFrame": 899,
+            "endFrame": 928
+          },
+          {
+            "text": "Menulis",
+            "startFrame": 928,
+            "endFrame": 957
+          },
+          {
+            "text": "laporan.",
+            "startFrame": 957,
+            "endFrame": 987
+          },
+          {
+            "text": "Selesai.",
+            "startFrame": 987,
+            "endFrame": 1016
+          }
+        ]
+      },
+      {
+        "startFrame": 1020,
+        "endFrame": 1094,
+        "words": [
+          {
+            "text": "Bedanya",
+            "startFrame": 1020,
+            "endFrame": 1045
+          },
+          {
+            "text": "bukan",
+            "startFrame": 1045,
+            "endFrame": 1069
+          },
+          {
+            "text": "pintar.",
+            "startFrame": 1069,
+            "endFrame": 1094
+          }
+        ]
+      },
+      {
+        "startFrame": 1140,
+        "endFrame": 1213,
+        "words": [
+          {
+            "text": "Bedanya",
+            "startFrame": 1140,
+            "endFrame": 1158
+          },
+          {
+            "text": "dia",
+            "startFrame": 1158,
+            "endFrame": 1177
+          },
+          {
+            "text": "punya",
+            "startFrame": 1177,
+            "endFrame": 1195
+          },
+          {
+            "text": "tangan.",
+            "startFrame": 1195,
+            "endFrame": 1213
+          }
+        ]
+      },
+      {
+        "startFrame": 1260,
+        "endFrame": 1357,
+        "words": [
+          {
+            "text": "File,",
+            "startFrame": 1260,
+            "endFrame": 1292
+          },
+          {
+            "text": "terminal,",
+            "startFrame": 1292,
+            "endFrame": 1324
+          },
+          {
+            "text": "browser.",
+            "startFrame": 1324,
+            "endFrame": 1357
+          }
+        ]
+      },
+      {
+        "startFrame": 1380,
+        "endFrame": 1474,
+        "words": [
+          {
+            "text": "Agent",
+            "startFrame": 1380,
+            "endFrame": 1403
+          },
+          {
+            "text": "kerja",
+            "startFrame": 1403,
+            "endFrame": 1427
+          },
+          {
+            "text": "dalam",
+            "startFrame": 1427,
+            "endFrame": 1450
+          },
+          {
+            "text": "loop.",
+            "startFrame": 1450,
+            "endFrame": 1474
+          }
+        ]
+      },
+      {
+        "startFrame": 1500,
+        "endFrame": 1627,
+        "words": [
+          {
+            "text": "Rencana,",
+            "startFrame": 1500,
+            "endFrame": 1532
+          },
+          {
+            "text": "aksi,",
+            "startFrame": 1532,
+            "endFrame": 1563
+          },
+          {
+            "text": "cek,",
+            "startFrame": 1563,
+            "endFrame": 1595
+          },
+          {
+            "text": "perbaiki.",
+            "startFrame": 1595,
+            "endFrame": 1627
+          }
+        ]
+      },
+      {
+        "startFrame": 1680,
+        "endFrame": 1785,
+        "words": [
+          {
+            "text": "Dia",
+            "startFrame": 1680,
+            "endFrame": 1701
+          },
+          {
+            "text": "nggak",
+            "startFrame": 1701,
+            "endFrame": 1722
+          },
+          {
+            "text": "berhenti",
+            "startFrame": 1722,
+            "endFrame": 1743
+          },
+          {
+            "text": "setelah",
+            "startFrame": 1743,
+            "endFrame": 1764
+          },
+          {
+            "text": "jawab.",
+            "startFrame": 1764,
+            "endFrame": 1785
+          }
+        ]
+      },
+      {
+        "startFrame": 1860,
+        "endFrame": 1975,
+        "words": [
+          {
+            "text": "Tugas",
+            "startFrame": 1860,
+            "endFrame": 1889
+          },
+          {
+            "text": "tetap?",
+            "startFrame": 1889,
+            "endFrame": 1917
+          },
+          {
+            "text": "Chatbot",
+            "startFrame": 1917,
+            "endFrame": 1946
+          },
+          {
+            "text": "cukup.",
+            "startFrame": 1946,
+            "endFrame": 1975
+          }
+        ]
+      },
+      {
+        "startFrame": 1980,
+        "endFrame": 2098,
+        "words": [
+          {
+            "text": "Tugas",
+            "startFrame": 1980,
+            "endFrame": 2004
+          },
+          {
+            "text": "berubah?",
+            "startFrame": 2004,
+            "endFrame": 2027
+          },
+          {
+            "text": "Baru",
+            "startFrame": 2027,
+            "endFrame": 2051
+          },
+          {
+            "text": "butuh",
+            "startFrame": 2051,
+            "endFrame": 2075
+          },
+          {
+            "text": "agent.",
+            "startFrame": 2075,
+            "endFrame": 2098
+          }
+        ]
+      },
+      {
+        "startFrame": 2100,
+        "endFrame": 2256,
+        "words": [
+          {
+            "text": "Agent",
+            "startFrame": 2100,
+            "endFrame": 2126
+          },
+          {
+            "text": "bukan",
+            "startFrame": 2126,
+            "endFrame": 2152
+          },
+          {
+            "text": "AI",
+            "startFrame": 2152,
+            "endFrame": 2178
+          },
+          {
+            "text": "yang",
+            "startFrame": 2178,
+            "endFrame": 2204
+          },
+          {
+            "text": "lebih",
+            "startFrame": 2204,
+            "endFrame": 2230
+          },
+          {
+            "text": "pintar.",
+            "startFrame": 2230,
+            "endFrame": 2256
+          }
+        ]
+      },
+      {
+        "startFrame": 2280,
+        "endFrame": 2396,
+        "words": [
+          {
+            "text": "Dia",
+            "startFrame": 2280,
+            "endFrame": 2303
+          },
+          {
+            "text": "AI",
+            "startFrame": 2303,
+            "endFrame": 2326
+          },
+          {
+            "text": "yang",
+            "startFrame": 2326,
+            "endFrame": 2350
+          },
+          {
+            "text": "dikasih",
+            "startFrame": 2350,
+            "endFrame": 2373
+          },
+          {
+            "text": "kerjaan.",
+            "startFrame": 2373,
+            "endFrame": 2396
+          }
+        ]
+      },
+      {
+        "startFrame": 2400,
+        "endFrame": 2558,
+        "words": [
+          {
+            "text": "Mau",
+            "startFrame": 2400,
+            "endFrame": 2423
+          },
+          {
+            "text": "coba?",
+            "startFrame": 2423,
+            "endFrame": 2445
+          },
+          {
+            "text": "Mulai",
+            "startFrame": 2445,
+            "endFrame": 2468
+          },
+          {
+            "text": "dari",
+            "startFrame": 2468,
+            "endFrame": 2490
+          },
+          {
+            "text": "satu",
+            "startFrame": 2490,
+            "endFrame": 2513
+          },
+          {
+            "text": "tugas",
+            "startFrame": 2513,
+            "endFrame": 2535
+          },
+          {
+            "text": "kecil.",
+            "startFrame": 2535,
+            "endFrame": 2558
+          }
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "cva_hook",
+      "component": "CvaHook",
+      "startFrame": 0,
+      "endFrame": 240,
+      "cues": {},
+      "props": {
+        "kicker": "CHATBOT VS AGENT",
+        "left": "CHATBOT",
+        "right": "AGENT",
+        "leftSub": "TEMAN NGOBROL",
+        "rightSub": "KARYAWAN BARU",
+        "badge": "BEDA MEREKA BUKAN DI KEPINTARAN"
+      }
+    },
+    {
+      "id": "cva_task",
+      "component": "CvaTask",
+      "startFrame": 240,
+      "endFrame": 360,
+      "cues": {},
+      "props": {
+        "title": "Bikin laporan dari 3 file ini",
+        "files": [
+          "brief.md",
+          "data.csv",
+          "notes.txt"
+        ]
+      }
+    },
+    {
+      "id": "cva_chatbot",
+      "component": "CvaChatbot",
+      "startFrame": 360,
+      "endFrame": 660,
+      "cues": {},
+      "props": {
+        "title": "CHATBOT",
+        "reply": "Berikut contoh laporan.",
+        "badge": "NO TOOLS"
+      }
+    },
+    {
+      "id": "cva_agent",
+      "component": "CvaAgent",
+      "startFrame": 660,
+      "endFrame": 1020,
+      "cues": {},
+      "props": {
+        "title": "AGENT",
+        "logs": [
+          "Membaca brief.md",
+          "Membaca data.csv",
+          "Membaca notes.txt",
+          "Menulis laporan.md"
+        ],
+        "result": "LAPORAN SELESAI",
+        "badge": "3 FILE • 1 HASIL"
+      }
+    },
+    {
+      "id": "cva_hands",
+      "component": "CvaHands",
+      "startFrame": 1020,
+      "endFrame": 1380,
+      "cues": {},
+      "props": {
+        "title": "BEDANYA: TANGAN",
+        "left": "CHATBOT",
+        "right": "AGENT",
+        "tools": [
+          "FILE",
+          "TERMINAL",
+          "BROWSER"
+        ],
+        "badge": "TANPA TANGAN VS PUNYA TANGAN"
+      }
+    },
+    {
+      "id": "cva_loop",
+      "component": "CvaLoop",
+      "startFrame": 1380,
+      "endFrame": 1800,
+      "cues": {},
+      "props": {
+        "title": "AGENT KERJA DALAM LOOP",
+        "nodes": [
+          "RENCANA",
+          "AKSI",
+          "CEK",
+          "PERBAIKI"
+        ],
+        "badge": "NGGAK BERHENTI SETELAH JAWAB"
+      }
+    },
+    {
+      "id": "cva_decision",
+      "component": "CvaDecision",
+      "startFrame": 1800,
+      "endFrame": 2100,
+      "cues": {},
+      "props": {
+        "title": "KAPAN PAKAI YANG MANA?",
+        "left": "TUGAS TETAP",
+        "leftValue": "CHATBOT",
+        "right": "TUGAS BERUBAH",
+        "rightValue": "AGENT",
+        "badge": "PILIH SESUAI KEBUTUHAN"
+      }
+    },
+    {
+      "id": "cva_reveal",
+      "component": "CvaReveal",
+      "startFrame": 2100,
+      "endFrame": 2400,
+      "cues": {},
+      "props": {
+        "title": "BUKAN LEBIH PINTAR",
+        "line2": "TAPI DIKASIH KERJAAN",
+        "left": "CHATBOT",
+        "leftScore": "1",
+        "right": "AGENT",
+        "rightScore": "3",
+        "leftItems": [
+          "JAWAB"
+        ],
+        "rightItems": [
+          "BACA",
+          "KERJAKAN",
+          "CEK"
+        ]
+      }
+    },
+    {
+      "id": "cva_outro",
+      "component": "CvaOutro",
+      "startFrame": 2400,
+      "endFrame": 2700,
+      "cues": {},
+      "props": {
+        "brand": "EXELYN",
+        "tagline": "AI & CODING MADE SIMPLE",
+        "url": "exelyn-ai-cloud.vercel.app",
+        "cta": "MULAI DARI 1 TUGAS KECIL"
+      }
+    }
+  ]
+}
