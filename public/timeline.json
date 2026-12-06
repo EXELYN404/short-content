@@ -1,374 +1,314 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 59.976,
-  "totalDuration": 60.876,
+  "duration": 30.288,
+  "totalDuration": 31.288,
   "fps": 60,
-  "totalFrames": 3653,
-  "bgmVolume": 0.11,
+  "totalFrames": 1877,
+  "bgmVolume": 0.18,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
     {
-      "id": "site_hook",
-      "component": "VibeHook",
+      "id": "gva_hook",
+      "component": "GvaHook",
       "start": 0.0,
-      "end": 3.45,
+      "end": 5.07,
       "startFrame": 0,
-      "endFrame": 207,
+      "endFrame": 304,
       "cues": {
-        "question": {
+        "pintar": {
           "start": 0.0,
-          "end": 0.96,
+          "end": 2.5,
           "startFrame": 0,
-          "endFrame": 58
+          "endFrame": 150
         },
-        "sentence": {
-          "start": 0.96,
-          "end": 3.45,
-          "startFrame": 58,
-          "endFrame": 207
+        "tiga": {
+          "start": 2.5,
+          "end": 3.44,
+          "startFrame": 150,
+          "endFrame": 206
+        },
+        "jago": {
+          "start": 3.44,
+          "end": 5.07,
+          "startFrame": 206,
+          "endFrame": 304
         }
       },
       "props": {
-        "kicker": "WEBSITE TANPA CODING",
-        "lineTop": "MAU BIKIN",
-        "lineMid": "WEBSITE?",
-        "lineBottom": "TANPA CODING?",
-        "prompt": "buat website landing page portfolio style dark liquid glass",
-        "badge": "1 PERINTAH • TANPA CODING"
+        "kicker": "GOOGLE VS AI",
+        "titleTop": "3 HAL YANG",
+        "titleMid": "GOOGLE",
+        "titleBottom": "MASIH MENANG",
+        "panelLeft": "GOOGLE",
+        "panelRight": "AI",
+        "badge": "SPLIT SCREEN"
       }
     },
     {
-      "id": "site_app",
-      "component": "VibeApp",
-      "start": 3.45,
-      "end": 10.09,
-      "startFrame": 207,
-      "endFrame": 605,
+      "id": "gva_news",
+      "component": "GvaNews",
+      "start": 5.07,
+      "end": 10.11,
+      "startFrame": 304,
+      "endFrame": 607,
       "cues": {
-        "intro": {
-          "start": 3.5,
-          "end": 6.36,
-          "startFrame": 210,
-          "endFrame": 382
+        "berita": {
+          "start": 5.12,
+          "end": 7.02,
+          "startFrame": 307,
+          "endFrame": 421
         },
-        "perintah": {
-          "start": 6.36,
-          "end": 10.09,
-          "startFrame": 382,
-          "endFrame": 605
+        "seminggu": {
+          "start": 7.02,
+          "end": 8.6,
+          "startFrame": 421,
+          "endFrame": 516
+        },
+        "detik": {
+          "start": 8.6,
+          "end": 10.11,
+          "startFrame": 516,
+          "endFrame": 607
         }
       },
       "props": {
-        "kicker": "KENALIN EXELYN AI",
-        "title": "SATU PERINTAH. ITU AJA.",
-        "subtitle": "Nggak perlu jago coding. Cukup jelas soal ide.",
-        "prompt": "buat website landing page portfolio style dark liquid glass",
-        "callout": "PROMPT AWAL • 1 BARIS",
-        "activeTitle": "Portfolio — Dark Liquid Glass"
+        "kicker": "HAL 01",
+        "title": "BERITA TERKINI",
+        "staleLabel": "AI",
+        "staleValue": "7 HARI LALU",
+        "liveLabel": "GOOGLE",
+        "liveValue": "DETIK INI",
+        "verdict": "AI KETINGGALAN"
       }
     },
     {
-      "id": "site_magic",
-      "component": "VibeMagic",
-      "start": 10.09,
-      "end": 28.15,
-      "startFrame": 605,
-      "endFrame": 1689,
+      "id": "gva_price",
+      "component": "GvaPrice",
+      "start": 10.11,
+      "end": 15.89,
+      "startFrame": 607,
+      "endFrame": 953,
       "cues": {
-        "prompt": {
-          "start": 10.14,
-          "end": 17.46,
-          "startFrame": 608,
-          "endFrame": 1048
+        "harga": {
+          "start": 10.16,
+          "end": 12.46,
+          "startFrame": 610,
+          "endFrame": 748
         },
-        "click": {
-          "start": 17.46,
-          "end": 19.8,
-          "startFrame": 1048,
-          "endFrame": 1188
+        "tiket": {
+          "start": 12.46,
+          "end": 14.7,
+          "startFrame": 748,
+          "endFrame": 882
         },
-        "brief": {
-          "start": 19.8,
-          "end": 20.56,
-          "startFrame": 1188,
-          "endFrame": 1234
-        },
-        "items": {
-          "start": 20.56,
-          "end": 24.14,
-          "startFrame": 1234,
-          "endFrame": 1448
-        },
-        "inline": {
-          "start": 24.14,
-          "end": 28.15,
-          "startFrame": 1448,
-          "endFrame": 1689
+        "berubah": {
+          "start": 14.7,
+          "end": 15.89,
+          "startFrame": 882,
+          "endFrame": 953
         }
       },
       "props": {
-        "kicker": "MAGIC PROMPT",
-        "title": "1 KALIMAT → BRIEF SIAP",
-        "subtitle": "Dari ide mentah jadi instruksi yang bisa dieksekusi.",
-        "items": [
-          "TUJUAN",
-          "STRUKTUR HALAMAN",
-          "ARAH VISUAL",
-          "CHECKLIST"
+        "kicker": "HAL 02",
+        "title": "HARGA & STOK",
+        "cards": [
+          "TIKET",
+          "STOK",
+          "HOTEL"
         ],
-        "badge": "BRIEF SIAP DIKIRIM",
-        "prompt": "buat website landing page portfolio style dark liquid glass",
-        "activeTitle": "Portfolio — Dark Liquid Glass",
-        "brief": [
-          [
-            "h",
-            "## Tujuan"
-          ],
-          [
-            "p",
-            "Landing page portfolio untuk product designer yang ingin terlihat premium, tenang, dan siap menerima klien."
-          ],
-          [
-            "h",
-            "## Audiens"
-          ],
-          [
-            "p",
-            "Founder dan tim produk yang butuh desainer untuk website, aplikasi, atau design system."
-          ],
-          [
-            "h",
-            "## Arah visual"
-          ],
-          [
-            "li",
-            "Palet: near-black #06070a, glass putih 6%, aksen cyan dingin #67e8f9."
-          ],
-          [
-            "li",
-            "Tipografi: sans tegas untuk headline, mono untuk detail."
-          ],
-          [
-            "li",
-            "Efek liquid glass halus, ruang napas lega, tanpa gradient ungu."
-          ],
-          [
-            "h",
-            "## Struktur halaman"
-          ],
-          [
-            "li",
-            "Hero: nama, positioning, dan CTA lihat karya."
-          ],
-          [
-            "li",
-            "Tiga project cards dengan hasil dan peran."
-          ],
-          [
-            "li",
-            "About singkat, layanan, dan kontak."
-          ],
-          [
-            "h",
-            "## Checklist"
-          ],
-          [
-            "li",
-            "Mobile-first, kontras 4.5:1, tanpa placeholder."
-          ],
-          [
-            "li",
-            "Setiap section punya tujuan dan bukti."
-          ]
-        ]
+        "counterLabel": "BERUBAH TIAP MENIT",
+        "verdict": "DATA HARUS LIVE"
       }
     },
     {
-      "id": "site_agent",
-      "component": "VibeAgent",
-      "start": 28.15,
-      "end": 41.27,
-      "startFrame": 1689,
-      "endFrame": 2476,
+      "id": "gva_tools",
+      "component": "GvaTools",
+      "start": 15.89,
+      "end": 18.99,
+      "startFrame": 953,
+      "endFrame": 1139,
       "cues": {
-        "run": {
-          "start": 28.2,
-          "end": 31.78,
-          "startFrame": 1692,
-          "endFrame": 1907
+        "tahu": {
+          "start": 16.117,
+          "end": 17.72,
+          "startFrame": 967,
+          "endFrame": 1063
         },
-        "read": {
-          "start": 31.78,
-          "end": 32.56,
-          "startFrame": 1907,
-          "endFrame": 1954
-        },
-        "write": {
-          "start": 32.56,
-          "end": 33.42,
-          "startFrame": 1954,
-          "endFrame": 2005
-        },
-        "terminal": {
-          "start": 33.42,
-          "end": 35.32,
-          "startFrame": 2005,
-          "endFrame": 2119
-        },
-        "visible": {
-          "start": 35.32,
-          "end": 41.27,
-          "startFrame": 2119,
-          "endFrame": 2476
+        "alat": {
+          "start": 17.72,
+          "end": 18.99,
+          "startFrame": 1063,
+          "endFrame": 1139
         }
       },
       "props": {
-        "kicker": "AGENT JALAN",
-        "title": "SEMUA LANGKAH KELIHATAN.",
-        "subtitle": "Baca brief. Susun file. Jalankan terminal.",
-        "steps": [
-          "BACA BRIEF",
-          "SUSUN FILE",
-          "JALANKAN TERMINAL"
-        ],
-        "badge": "TRANSPARAN • BISA DICEK",
-        "prompt": "buat website landing page portfolio style dark liquid glass",
-        "answer": "Website portfolio-nya sudah siap. Saya membuat hero liquid glass, tiga project cards, about, dan contact di index.html.",
-        "activeTitle": "Portfolio — Dark Liquid Glass"
+        "kicker": "TANPA ALAT",
+        "title": "AI BUTA HARGA",
+        "offLabel": "TANPA TOOL",
+        "offValue": "HARGA KEMARIN",
+        "onLabel": "DENGAN TOOL",
+        "onValue": "HARGA HARI INI",
+        "verdict": "KASIH ALAT, BARU AKURAT"
       }
     },
     {
-      "id": "site_preview",
-      "component": "VibePreview",
-      "start": 41.27,
-      "end": 49.19,
-      "startFrame": 2476,
-      "endFrame": 2951,
+      "id": "gva_source",
+      "component": "GvaSource",
+      "start": 18.99,
+      "end": 23.65,
+      "startFrame": 1139,
+      "endFrame": 1419,
       "cues": {
-        "files": {
-          "start": 41.32,
-          "end": 43.6,
-          "startFrame": 2479,
-          "endFrame": 2616
+        "sumber": {
+          "start": 19.04,
+          "end": 20.66,
+          "startFrame": 1142,
+          "endFrame": 1240
         },
-        "browser": {
-          "start": 43.6,
-          "end": 45.24,
-          "startFrame": 2616,
-          "endFrame": 2714
+        "ngarang": {
+          "start": 20.66,
+          "end": 22.0,
+          "startFrame": 1240,
+          "endFrame": 1320
         },
-        "preview": {
-          "start": 45.24,
-          "end": 49.19,
-          "startFrame": 2714,
-          "endFrame": 2951
+        "halaman": {
+          "start": 22.0,
+          "end": 23.65,
+          "startFrame": 1320,
+          "endFrame": 1419
         }
       },
       "props": {
-        "kicker": "FILES → BROWSER",
-        "title": "KODE → PREVIEW",
-        "subtitle": "Cek file, lalu lihat hasilnya langsung.",
-        "url": "portfolio-raka.vercel.app",
-        "preview": "portfolio"
+        "kicker": "HAL 03",
+        "title": "SUMBER BISA DIKLIK",
+        "fakeLabel": "AI",
+        "fakeValue": "LINK PALSU",
+        "realLabel": "GOOGLE",
+        "realValue": "HALAMAN ASLI",
+        "verdict": "CEK SUMBERNYA"
       }
     },
     {
-      "id": "site_result",
-      "component": "VibeResult",
-      "start": 49.19,
-      "end": 54.51,
-      "startFrame": 2951,
-      "endFrame": 3271,
+      "id": "gva_outro",
+      "component": "GvaOutro",
+      "start": 23.65,
+      "end": 31.288,
+      "startFrame": 1419,
+      "endFrame": 1877,
       "cues": {
-        "session": {
-          "start": 49.24,
-          "end": 51.22,
-          "startFrame": 2954,
-          "endFrame": 3073
+        "mikir": {
+          "start": 23.8,
+          "end": 25.54,
+          "startFrame": 1428,
+          "endFrame": 1532
         },
-        "done": {
-          "start": 51.22,
-          "end": 54.51,
-          "startFrame": 3073,
-          "endFrame": 3271
+        "fakta": {
+          "start": 25.54,
+          "end": 27.1,
+          "startFrame": 1532,
+          "endFrame": 1626
+        },
+        "simpan": {
+          "start": 27.1,
+          "end": 31.288,
+          "startFrame": 1626,
+          "endFrame": 1877
         }
       },
       "props": {
-        "kicker": "SATU SESI",
-        "title": "WEBSITE JADI.",
-        "subtitle": "Dari satu perintah, jadi website.",
-        "badge": "1 SESI • JADI",
-        "stats": [
-          "1 PERINTAH",
-          "1 SESI",
-          "TANPA CODING"
-        ],
-        "url": "portfolio-raka.vercel.app",
-        "preview": "portfolio"
-      }
-    },
-    {
-      "id": "site_outro",
-      "component": "VibeOutro",
-      "start": 54.51,
-      "end": 60.876,
-      "startFrame": 3271,
-      "endFrame": 3653,
-      "cues": {
-        "brand": {
-          "start": 54.56,
-          "end": 55.62,
-          "startFrame": 3274,
-          "endFrame": 3337
-        },
-        "tagline": {
-          "start": 55.62,
-          "end": 57.78,
-          "startFrame": 3337,
-          "endFrame": 3467
-        },
-        "cta": {
-          "start": 57.78,
-          "end": 60.876,
-          "startFrame": 3467,
-          "endFrame": 3653
-        }
-      },
-      "props": {
-        "brand": "EXELYN",
-        "tagline": "AI & CODING MADE SIMPLE",
-        "headlineTop": "DARI 1 PERINTAH,",
-        "headlineBottom": "JADI WEBSITE.",
-        "url": "exelyn-ai-cloud.vercel.app",
-        "cta": "COBA SEKARANG"
+        "kicker": "PANDUAN CEPAT",
+        "titleTop": "AI UNTUK MIKIR",
+        "titleBottom": "GOOGLE UNTUK CEK FAKTA",
+        "cta": "SIMPAN SEBELUM PAKAI AI LAGI",
+        "brand": "EXELYN AI"
       }
     }
   ],
   "sfx": [
     {
+      "file": "bass_impact_soft.wav",
+      "time": 0.0,
+      "gain": 0.55,
+      "scene": "gva_hook"
+    },
+    {
+      "file": "brand_whoosh.wav",
+      "time": 2.5,
+      "gain": 0.4,
+      "scene": "gva_hook"
+    },
+    {
       "file": "ui_pop.wav",
-      "time": 17.46,
-      "gain": 0.34,
-      "scene": "site_magic"
+      "time": 5.07,
+      "gain": 0.35,
+      "scene": "gva_news"
     },
     {
       "file": "typing_fast.wav",
-      "time": 33.42,
-      "gain": 0.28,
-      "scene": "site_agent"
-    },
-    {
-      "file": "success_chime.wav",
-      "time": 45.24,
+      "time": 7.02,
       "gain": 0.3,
-      "scene": "site_preview"
+      "scene": "gva_news"
+    },
+    {
+      "file": "card_snap_1.wav",
+      "time": 10.11,
+      "gain": 0.35,
+      "scene": "gva_price"
+    },
+    {
+      "file": "card_snap_2.wav",
+      "time": 12.46,
+      "gain": 0.35,
+      "scene": "gva_price"
+    },
+    {
+      "file": "ui_pop.wav",
+      "time": 14.7,
+      "gain": 0.3,
+      "scene": "gva_price"
+    },
+    {
+      "file": "glitch_error_soft.wav",
+      "time": 15.89,
+      "gain": 0.4,
+      "scene": "gva_tools"
     },
     {
       "file": "success_chime.wav",
-      "time": 54.56,
-      "gain": 0.28,
-      "scene": "site_outro"
+      "time": 17.72,
+      "gain": 0.35,
+      "scene": "gva_tools"
+    },
+    {
+      "file": "card_snap_3.wav",
+      "time": 18.99,
+      "gain": 0.35,
+      "scene": "gva_source"
+    },
+    {
+      "file": "glitch_error_soft.wav",
+      "time": 20.66,
+      "gain": 0.4,
+      "scene": "gva_source"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 22.0,
+      "gain": 0.4,
+      "scene": "gva_source"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 23.8,
+      "gain": 0.4,
+      "scene": "gva_outro"
+    },
+    {
+      "file": "ui_pop.wav",
+      "time": 27.1,
+      "gain": 0.45,
+      "scene": "gva_outro"
     }
   ]
 }
