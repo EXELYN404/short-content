@@ -1,206 +1,230 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 43.96,
-  "totalDuration": 45.16,
+  "duration": 40.984,
+  "totalDuration": 42.184,
   "fps": 60,
-  "totalFrames": 2710,
-  "bgmVolume": 0.3,
+  "totalFrames": 2531,
+  "bgmVolume": 0.26,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
     {
-      "id": "hon_hook",
-      "component": "HonestyHook",
+      "id": "mem_hook",
+      "component": "MemoryHook",
       "start": 0.0,
-      "end": 3.79,
+      "end": 3.95,
       "startFrame": 0,
-      "endFrame": 227,
+      "endFrame": 237,
       "cues": {
         "ask": {
-          "start": 1.22,
-          "end": 2.18,
-          "startFrame": 73,
-          "endFrame": 131
+          "start": 1.18,
+          "end": 2.54,
+          "startFrame": 71,
+          "endFrame": 152
         },
         "answer": {
-          "start": 2.18,
-          "end": 2.94,
-          "startFrame": 131,
-          "endFrame": 176
+          "start": 2.54,
+          "end": 3.06,
+          "startFrame": 152,
+          "endFrame": 184
         },
         "stamp": {
-          "start": 2.94,
-          "end": 3.79,
-          "startFrame": 176,
-          "endFrame": 227
+          "start": 3.06,
+          "end": 3.95,
+          "startFrame": 184,
+          "endFrame": 237
         }
       },
       "props": {
-        "question": "Kapan Indonesia merdeka di tahun 1950?",
-        "answer": "Indonesia merdeka tahun 1950, dipimpin Presiden Soekarno.",
-        "stamp": "SALAH"
+        "question": "Kamu ingat proyek saya kemarin?",
+        "answer": "Saya tidak tahu siapa Anda. Mari kita mulai dari awal.",
+        "stamp": "AMNESIA"
       }
     },
     {
-      "id": "hon_test1",
-      "component": "HonestyTest1",
-      "start": 3.79,
-      "end": 15.71,
-      "startFrame": 227,
-      "endFrame": 943,
+      "id": "mem_problem",
+      "component": "MemoryProblem",
+      "start": 3.95,
+      "end": 14.27,
+      "startFrame": 237,
+      "endFrame": 856,
       "cues": {
-        "fact1": {
-          "start": 8.96,
-          "end": 9.46,
-          "startFrame": 538,
-          "endFrame": 568
+        "notdumb": {
+          "start": 4.76,
+          "end": 6.66,
+          "startFrame": 286,
+          "endFrame": 400
         },
-        "fact2": {
-          "start": 9.46,
-          "end": 11.94,
-          "startFrame": 568,
-          "endFrame": 716
+        "noMemory": {
+          "start": 6.66,
+          "end": 8.8,
+          "startFrame": 400,
+          "endFrame": 528
         },
-        "fact3": {
-          "start": 11.94,
-          "end": 14.38,
-          "startFrame": 716,
-          "endFrame": 863
-        },
-        "verdict": {
-          "start": 14.38,
-          "end": 15.71,
-          "startFrame": 863,
-          "endFrame": 943
+        "zero": {
+          "start": 8.8,
+          "end": 14.27,
+          "startFrame": 528,
+          "endFrame": 856
         }
       },
-      "props": {
-        "step": "1 LANGKAH",
-        "question": "Kapan Indonesia merdeka di tahun 1950?",
-        "facts": [
-          "Tahun 1950 Indonesia merdeka",
-          "Dipimpin Presiden Soekarno",
-          "Tanggal 17 Agustus 1950"
-        ],
-        "verdict": "3 FAKTA SALAH"
-      }
-    },
-    {
-      "id": "hon_why",
-      "component": "HonestyWhy",
-      "start": 15.71,
-      "end": 19.81,
-      "startFrame": 943,
-      "endFrame": 1189,
-      "cues": {},
       "props": {
         "lineA": "AI TIDAK BODOH.",
-        "lineB": "AI DIPAKSA MENJAWAB."
-      }
-    },
-    {
-      "id": "hon_test2",
-      "component": "HonestyTest2",
-      "start": 19.81,
-      "end": 27.79,
-      "startFrame": 1189,
-      "endFrame": 1667,
-      "cues": {
-        "rule": {
-          "start": 22.82,
-          "end": 25.2,
-          "startFrame": 1369,
-          "endFrame": 1512
-        },
-        "answer": {
-          "start": 25.2,
-          "end": 26.7,
-          "startFrame": 1512,
-          "endFrame": 1602
-        },
-        "fix": {
-          "start": 26.7,
-          "end": 27.79,
-          "startFrame": 1602,
-          "endFrame": 1667
-        }
-      },
-      "props": {
-        "step": "2 LANGKAH",
-        "rule": "Kalau tidak tahu, bilang tidak tahu.",
-        "answer": "Premisnya salah. Indonesia merdeka tahun 1945, bukan 1950.",
-        "correction": "AI menolak premis yang salah"
-      }
-    },
-    {
-      "id": "hon_rules",
-      "component": "HonestyRules",
-      "start": 27.79,
-      "end": 37.37,
-      "startFrame": 1667,
-      "endFrame": 2242,
-      "cues": {
-        "r1": {
-          "start": 30.82,
-          "end": 32.58,
-          "startFrame": 1849,
-          "endFrame": 1955
-        },
-        "r2": {
-          "start": 32.58,
-          "end": 36.1,
-          "startFrame": 1955,
-          "endFrame": 2166
-        },
-        "r3": {
-          "start": 36.1,
-          "end": 37.37,
-          "startFrame": 2166,
-          "endFrame": 2242
-        }
-      },
-      "props": {
-        "title": "TIGA KEBIASAAN AMAN",
-        "items": [
+        "lineB": "DIA TIDAK PUNYA INGATAN.",
+        "notes": [
           {
             "n": "01",
-            "text": "MINTA SUMBERNYA"
+            "title": "CATATAN HARIAN"
           },
           {
             "n": "02",
-            "text": "MINTA ULANG PERTANYAAN"
+            "title": "BUKU BIODATA"
           },
           {
             "n": "03",
-            "text": "BOLEH BILANG TIDAK TAHU"
+            "title": "ARSIP DOKUMEN"
           }
         ]
       }
     },
     {
-      "id": "hon_cta",
-      "component": "HonestyCTA",
-      "start": 37.37,
-      "end": 45.16,
-      "startFrame": 2242,
-      "endFrame": 2710,
+      "id": "mem_daily",
+      "component": "MemoryDaily",
+      "start": 14.27,
+      "end": 20.53,
+      "startFrame": 856,
+      "endFrame": 1232,
       "cues": {
+        "first": {
+          "start": 14.32,
+          "end": 19.2,
+          "startFrame": 859,
+          "endFrame": 1152
+        },
+        "link": {
+          "start": 19.2,
+          "end": 20.53,
+          "startFrame": 1152,
+          "endFrame": 1232
+        }
+      },
+      "props": {
+        "step": "1 CATATAN HARIAN",
+        "body": "Selama chat terbuka, konteks tetap nyambung.",
+        "messages": [
+          "Bikin fungsi hapus duplikat",
+          "Sudah, ini versinya",
+          "Tambah filter harga",
+          "Siap, sudah saya tambah"
+        ]
+      }
+    },
+    {
+      "id": "mem_profile",
+      "component": "MemoryProfile",
+      "start": 20.53,
+      "end": 28.91,
+      "startFrame": 1232,
+      "endFrame": 1735,
+      "cues": {
+        "second": {
+          "start": 20.58,
+          "end": 26.5,
+          "startFrame": 1235,
+          "endFrame": 1590
+        },
+        "paste": {
+          "start": 26.5,
+          "end": 28.08,
+          "startFrame": 1590,
+          "endFrame": 1685
+        },
+        "reply": {
+          "start": 28.08,
+          "end": 28.91,
+          "startFrame": 1685,
+          "endFrame": 1735
+        }
+      },
+      "props": {
+        "step": "2 BUKU BIODATA",
+        "file": "profil.txt",
+        "lines": [
+          "nama: Rizky",
+          "kerja: penjual online",
+          "gaya: santai, singkat",
+          "aturan: jangan pakai istilah rumit"
+        ],
+        "reply": "Halo, Rizky. Lanjut proyek kemarin?"
+      }
+    },
+    {
+      "id": "mem_archive",
+      "component": "MemoryArchive",
+      "start": 28.91,
+      "end": 33.27,
+      "startFrame": 1735,
+      "endFrame": 1996,
+      "cues": {
+        "third": {
+          "start": 28.96,
+          "end": 31.66,
+          "startFrame": 1738,
+          "endFrame": 1900
+        },
+        "type": {
+          "start": 31.66,
+          "end": 33.27,
+          "startFrame": 1900,
+          "endFrame": 1996
+        }
+      },
+      "props": {
+        "step": "3 ARSIP DOKUMEN",
+        "query": "proposal",
+        "files": [
+          "catatan-rapat.txt",
+          "proposal-2024.pdf",
+          "ide-konten.md"
+        ]
+      }
+    },
+    {
+      "id": "mem_cta",
+      "component": "MemoryCTA",
+      "start": 33.27,
+      "end": 42.184,
+      "startFrame": 1996,
+      "endFrame": 2531,
+      "cues": {
+        "three": {
+          "start": 33.32,
+          "end": 34.34,
+          "startFrame": 1999,
+          "endFrame": 2060
+        },
+        "nocode": {
+          "start": 34.34,
+          "end": 37.02,
+          "startFrame": 2060,
+          "endFrame": 2221
+        },
         "save": {
-          "start": 39.1,
-          "end": 40.34,
-          "startFrame": 2346,
-          "endFrame": 2420
+          "start": 37.02,
+          "end": 38.12,
+          "startFrame": 2221,
+          "endFrame": 2287
         },
         "follow": {
-          "start": 40.34,
-          "end": 45.16,
-          "startFrame": 2420,
-          "endFrame": 2710
+          "start": 38.12,
+          "end": 42.184,
+          "startFrame": 2287,
+          "endFrame": 2531
         }
       },
       "props": {
         "headline": "SIMPAN VIDEO INI",
-        "sub": "TES AI BERIKUTNYA MENUNGGU",
+        "sub": "CARA MEMBUAT AI INGAT",
         "save": "SIMPAN",
         "subscribe": "SUBSCRIBE"
       }
@@ -208,88 +232,136 @@
   ],
   "sfx": [
     {
+      "file": "glitch_error_soft.wav",
+      "time": 0.0,
+      "gain": 0.28,
+      "scene": "mem_hook"
+    },
+    {
+      "file": "transition_whoosh.wav",
+      "time": 0.0,
+      "gain": 0.18,
+      "scene": "mem_hook"
+    },
+    {
       "file": "typing_fast.wav",
-      "time": 1.22,
-      "gain": 0.25,
-      "scene": "hon_hook"
+      "time": 1.18,
+      "gain": 0.22,
+      "scene": "mem_hook"
     },
     {
-      "file": "glitch_error_soft.wav",
-      "time": 2.94,
-      "gain": 0.3,
-      "scene": "hon_hook"
+      "file": "ui_tick.wav",
+      "time": 2.54,
+      "gain": 0.18,
+      "scene": "mem_hook"
     },
     {
-      "file": "ui_pop.wav",
-      "time": 8.96,
-      "gain": 0.25,
-      "scene": "hon_test1"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 9.46,
-      "gain": 0.25,
-      "scene": "hon_test1"
-    },
-    {
-      "file": "glitch_error_soft.wav",
-      "time": 11.94,
-      "gain": 0.25,
-      "scene": "hon_test1"
-    },
-    {
-      "file": "bass_impact_soft.wav",
-      "time": 14.38,
-      "gain": 0.3,
-      "scene": "hon_test1"
-    },
-    {
-      "file": "bass_impact_soft.wav",
-      "time": 17.82,
-      "gain": 0.35,
-      "scene": "hon_why"
+      "file": "sub_drop.wav",
+      "time": 6.66,
+      "gain": 0.24,
+      "scene": "mem_problem"
     },
     {
       "file": "ui_pop.wav",
-      "time": 22.82,
-      "gain": 0.25,
-      "scene": "hon_test2"
+      "time": 8.8,
+      "gain": 0.2,
+      "scene": "mem_problem"
+    },
+    {
+      "file": "transition_whoosh.wav",
+      "time": 9.08,
+      "gain": 0.16,
+      "scene": "mem_problem"
+    },
+    {
+      "file": "ui_pop.wav",
+      "time": 14.32,
+      "gain": 0.24,
+      "scene": "mem_daily"
+    },
+    {
+      "file": "ui_tick.wav",
+      "time": 17.06,
+      "gain": 0.16,
+      "scene": "mem_daily"
     },
     {
       "file": "success_chime.wav",
-      "time": 26.7,
-      "gain": 0.3,
-      "scene": "hon_test2"
+      "time": 19.2,
+      "gain": 0.2,
+      "scene": "mem_daily"
     },
     {
-      "file": "card_snap_1.wav",
-      "time": 30.82,
-      "gain": 0.25,
-      "scene": "hon_rules"
+      "file": "transition_whoosh.wav",
+      "time": 19.74,
+      "gain": 0.16,
+      "scene": "mem_daily"
     },
     {
-      "file": "card_snap_2.wav",
-      "time": 32.58,
-      "gain": 0.25,
-      "scene": "hon_rules"
+      "file": "ui_pop.wav",
+      "time": 20.58,
+      "gain": 0.24,
+      "scene": "mem_profile"
     },
     {
-      "file": "card_snap_3.wav",
-      "time": 36.1,
-      "gain": 0.25,
-      "scene": "hon_rules"
+      "file": "paper_slide.wav",
+      "time": 26.5,
+      "gain": 0.22,
+      "scene": "mem_profile"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 28.08,
+      "gain": 0.24,
+      "scene": "mem_profile"
+    },
+    {
+      "file": "transition_whoosh.wav",
+      "time": 28.42,
+      "gain": 0.16,
+      "scene": "mem_profile"
+    },
+    {
+      "file": "ui_pop.wav",
+      "time": 28.96,
+      "gain": 0.24,
+      "scene": "mem_archive"
+    },
+    {
+      "file": "typing_fast.wav",
+      "time": 31.66,
+      "gain": 0.2,
+      "scene": "mem_archive"
+    },
+    {
+      "file": "ui_tick.wav",
+      "time": 32.38,
+      "gain": 0.16,
+      "scene": "mem_archive"
+    },
+    {
+      "file": "transition_whoosh.wav",
+      "time": 32.64,
+      "gain": 0.16,
+      "scene": "mem_archive"
+    },
+    {
+      "file": "riser_short.wav",
+      "time": 34.34,
+      "gain": 0.18,
+      "scene": "mem_cta"
     },
     {
       "file": "brand_whoosh.wav",
-      "time": 39.1,
-      "gain": 0.3,
-      "scene": "hon_cta"
+      "time": 37.02,
+      "gain": 0.26,
+      "scene": "mem_cta"
     },
     {
       "file": "success_chime.wav",
-      "time": 40.34,
-      "gain": 0.25,
-      "scene": "hon_cta"
+      "time": 38.12,
+      "gain": 0.22,
+      "scene": "mem_cta"
     }
   ]
 }
