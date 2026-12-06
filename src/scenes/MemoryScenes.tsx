@@ -185,7 +185,7 @@ export const MemoryProfile: React.FC<{scene: SceneData}> = ({scene}) => {
       <SceneFrame duration={scene.endFrame - scene.startFrame}>
         <div style={{height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 320, gap: 18}}>
           <Badge>{p.step}</Badge>
-          <div style={{width: 860, borderRadius: 22, border: `1px solid ${COLORS.lineStrong}`, background: '#0b0b0d', overflow: 'hidden', opacity: Math.min(1, slide + 0.2), transform: `translateY(${(1 - slide) * -30}px)`}}>
+          <div style={{width: 860, borderRadius: 22, border: `1px solid ${COLORS.lineStrong}`, background: '#0b0b0d', overflow: 'hidden', opacity: fade(frame, 6, 22), transform: `translateY(${(1 - slide) * -30}px)`}}>
             <div style={{height: 54, display: 'flex', alignItems: 'center', gap: 10, padding: '0 18px', borderBottom: `1px solid ${COLORS.line}`}}>
               <div style={{width: 10, height: 10, borderRadius: 99, background: '#fb7185'}} />
               <div style={{width: 10, height: 10, borderRadius: 99, background: '#fbbf24'}} />
