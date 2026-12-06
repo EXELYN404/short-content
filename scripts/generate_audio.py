@@ -643,6 +643,12 @@ def main() -> None:
     )
     args = parser.parse_args()
 
+    for attr in ("script", "storyboard", "tts_script", "out", "ref_audio"):
+        value = getattr(args, attr, None)
+        if value:
+            path = Path(value)
+            setattr(args, attr, str(path if path.is_absolute() else (ROOT / path).resolve()))
+
     import numpy as np
     import soundfile as sf
 

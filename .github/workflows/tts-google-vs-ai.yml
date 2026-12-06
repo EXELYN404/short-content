@@ -5,7 +5,7 @@ on:
     inputs:
       nfe_step:
         description: F5 inference steps (higher = slower, cleaner)
-        default: '24'
+        default: '16'
       speed:
         description: Narration speed
         default: '1.0'
@@ -69,7 +69,7 @@ jobs:
       - name: Generate narration
         env:
           OMP_NUM_THREADS: '4'
-          F5_NFE_STEP: ${{ inputs.nfe_step || '24' }}
+          F5_NFE_STEP: ${{ inputs.nfe_step || '16' }}
           F5_SPEED: ${{ inputs.speed || '1.0' }}
           F5_MASTER_CHUNK_CHARS: '190'
           F5_MASTER_GAP: '0.22'
