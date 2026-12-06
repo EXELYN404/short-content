@@ -1,28 +1,53 @@
 import React from 'react';
 import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
-import {COLORS, FONT} from '../theme';
+import {FONT_BODY} from '../theme';
 import {CaptionChunk} from '../types';
 
-const sizeFor = (chars: number) => {
-  if (chars <= 11) return 76;
-  if (chars <= 18) return 68;
-  if (chars <= 26) return 60;
-  return 52;
+type Word = {text: string; startFrame: number; endFrame: number};
+
+const MAX_WORDS_PER_LINE = 4;
+const LINE_GAP_FRAMES = 14;
+
+const DISPLAY_MAP: Record<string, string> = {ekselin: 'EXELYN', exelyn: 'EXELYN'};
+
+const display = (text: string) => DISPLAY_MAP[text.toLowerCase()] ?? text.toUpperCase();
+
+const buildLines = (chunks: CaptionChunk[]): Word[][] => {
+  const words: Word[] = chunks
+    .flatMap((chunk) => chunk.words)
+    .sort((a, b) => a.startFrame - b.startFrame);
+
+  const lines: Word[][] = [];
+  let line: Word[] = [];
+  for (const word of words) {
+    const prev = line[line.length - 1];
+    const gap = prev ? word.startFrame - prev.endFrame : 0;
+    const endsSentence = prev ? /[.!?]$/.test(prev.text) : false;
+    if (line.length >= MAX_WORDS_PER_LINE || gap > LINE_GAP_FRAMES || endsSentence) {
+      if (line.length) lines.push(line);
+      line = [];
+    }
+    line.push(word);
+  }
+  if (line.length) lines.push(line);
+  return lines;
 };
 
-const Chunk: React.FC<{chunk: CaptionChunk; frame: number}> = ({chunk, frame}) => {
-  const {fps} = useVideoConfig();
-  const local = frame - chunk.startFrame;
-  if (local < 0 || frame >= chunk.endFrame) return null;
+const sizeFor = (chars: number) => {
+  if (chars <= 10) return 82;
+  if (chars <= 18) return 72;
+  if (chars <= 28) return 62;
+  return 54;
+};
 
-  const pop = spring({frame: local, fps, config: {damping: 16, stiffness: 190, mass: 0.55}});
-  const chars = chunk.words.reduce((acc, w) => acc + w.text.length + 1, 0);
+const CaptionLine: React.FC<{line: Word[]; frame: number; fps: number}> = ({line, frame, fps}) => {
+  const start = line[0].startFrame;
+  const end = line[line.length - 1].endFrame + 8;
+  if (frame < start - 2 || frame > end) return null;
+
+  const chars = line.reduce((acc, w) => acc + w.text.length + 1, 0);
   const fontSize = sizeFor(chars);
-
-  let activeIndex = -1;
-  chunk.words.forEach((w, i) => {
-    if (frame >= w.startFrame) activeIndex = i;
-  });
+  const enter = spring({frame: frame - start, fps, config: {damping: 18, stiffness: 210, mass: 0.5}});
 
   return (
     <div
@@ -33,9 +58,9 @@ const Chunk: React.FC<{chunk: CaptionChunk; frame: number}> = ({chunk, frame}) =
         bottom: 236,
         display: 'flex',
         justifyContent: 'center',
-        padding: '0 58px',
-        opacity: Math.min(1, local / 4),
-        transform: `scale(${0.94 + pop * 0.06}) translateY(${(1 - pop) * 14}px)`,
+        padding: '0 54px',
+        opacity: Math.min(1, Math.max(0, (frame - start + 3) / 4)),
+        transform: `translateY(${(1 - enter) * 16}px)`,
       }}
     >
       <div
@@ -44,38 +69,44 @@ const Chunk: React.FC<{chunk: CaptionChunk; frame: number}> = ({chunk, frame}) =
           flexWrap: 'wrap',
           justifyContent: 'center',
           alignItems: 'center',
-          columnGap: fontSize * 0.22,
-          rowGap: 8,
-          maxWidth: 950,
+          columnGap: fontSize * 0.24,
+          rowGap: 10,
+          maxWidth: 960,
         }}
       >
-        {chunk.words.map((word, i) => {
-          const active = i === activeIndex;
+        {line.map((word, i) => {
           const spoken = frame >= word.startFrame;
-          const wordPop = spring({frame: frame - word.startFrame, fps, config: {damping: 12, stiffness: 240, mass: 0.45}});
+          const active = spoken && frame < word.endFrame;
+          const pop = spring({frame: frame - word.startFrame, fps, config: {damping: 13, stiffness: 260, mass: 0.4}});
           return (
             <span
               key={`${word.startFrame}-${i}`}
               style={{
                 display: 'inline-block',
-                fontFamily: FONT,
+                fontFamily: FONT_BODY,
                 fontSize,
-                fontWeight: 800,
-                lineHeight: 1.16,
-                letterSpacing: -0.6,
+                fontWeight: 700,
+                lineHeight: 1.14,
+                letterSpacing: 1.2,
                 textTransform: 'uppercase',
-                color: active ? '#f8fcff' : spoken ? 'rgba(235,240,255,0.78)' : 'rgba(235,240,255,0.34)',
-                padding: active ? `2px ${fontSize * 0.16}px 6px` : '2px 2px 6px',
-                borderRadius: 16,
-                background: active ? 'linear-gradient(180deg, rgba(125,211,252,0.32), rgba(56,189,248,0.14))' : 'transparent',
-                border: active ? '1px solid rgba(147,197,253,0.55)' : '1px solid transparent',
-                boxShadow: active ? '0 0 34px rgba(56,189,248,0.42), inset 0 1px 0 rgba(255,255,255,0.35)' : 'none',
-                textShadow: active ? '0 2px 22px rgba(0,0,0,0.55)' : '0 2px 14px rgba(0,0,0,0.55)',
-                transform: active ? 'scale(1.055) translateY(-2px)' : `scale(${0.9 + Math.min(1, wordPop) * 0.1})`,
-                transition: 'none',
+                color: active || spoken ? '#ffffff' : 'rgba(255,255,255,0.45)',
+                opacity: active || spoken ? 1 : 0.45,
+                padding: active ? `${fontSize * 0.02}px ${fontSize * 0.18}px ${fontSize * 0.06}px` : '0 2px',
+                borderRadius: fontSize * 0.28,
+                background: active ? 'rgba(255,255,255,0.12)' : 'transparent',
+                backdropFilter: active ? 'blur(16px)' : undefined,
+                WebkitBackdropFilter: active ? 'blur(16px)' : undefined,
+                border: active ? '1px solid rgba(255,255,255,0.25)' : '1px solid transparent',
+                boxShadow: active
+                  ? 'inset 0 1px 1px rgba(255,255,255,0.3), 0 8px 24px rgba(0,0,0,0.4)'
+                  : 'none',
+                textShadow: '0 2px 16px rgba(0,0,0,0.6)',
+                transform: active
+                  ? 'scale(1.05) translateY(-1px)'
+                  : `scale(${0.94 + Math.min(1, Math.max(0, pop)) * 0.06})`,
               }}
             >
-              {word.text}
+              {display(word.text)}
             </span>
           );
         })}
@@ -86,7 +117,9 @@ const Chunk: React.FC<{chunk: CaptionChunk; frame: number}> = ({chunk, frame}) =
 
 export const KaraokeCaptions: React.FC<{chunks: CaptionChunk[]}> = ({chunks}) => {
   const frame = useCurrentFrame();
-  const active = chunks.filter((c) => frame >= c.startFrame && frame < c.endFrame);
+  const {fps} = useVideoConfig();
+  const lines = React.useMemo(() => buildLines(chunks), [chunks]);
+  const visible = lines.filter((line) => frame >= line[0].startFrame - 2 && frame <= line[line.length - 1].endFrame + 8);
 
   return (
     <>
@@ -96,28 +129,27 @@ export const KaraokeCaptions: React.FC<{chunks: CaptionChunk[]}> = ({chunks}) =>
           left: 0,
           right: 0,
           bottom: 0,
-          height: 560,
-          background: 'linear-gradient(180deg, transparent, rgba(9,9,11,0.55) 46%, rgba(9,9,11,0.92))',
+          height: 520,
+          background: 'linear-gradient(180deg, transparent, rgba(6,6,8,0.55) 48%, rgba(6,6,8,0.92))',
           pointerEvents: 'none',
           zIndex: 20,
         }}
       />
       <div style={{position: 'absolute', inset: 0, zIndex: 21, pointerEvents: 'none'}}>
-        {active.map((chunk) => (
-          <Chunk key={chunk.startFrame} chunk={chunk} frame={frame} />
+        {visible.map((line) => (
+          <CaptionLine key={line[0].startFrame} line={line} frame={frame} fps={fps} />
         ))}
       </div>
       <div
         style={{
           position: 'absolute',
-          bottom: 206,
+          bottom: 204,
           left: '50%',
           transform: 'translateX(-50%)',
-          width: 120,
-          height: 4,
-          borderRadius: 4,
-          background: `linear-gradient(90deg, transparent, ${COLORS.accent}, transparent)`,
-          opacity: 0.7,
+          width: 96,
+          height: 2,
+          borderRadius: 2,
+          background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent)',
           zIndex: 21,
         }}
       />

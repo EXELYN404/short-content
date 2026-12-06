@@ -1,6 +1,6 @@
 import React from 'react';
-import {COLORS, FONT} from '../theme';
-import {SparkleIcon} from './ui';
+import {Img, staticFile} from 'remotion';
+import {FONT} from '../theme';
 
 export const Watermark: React.FC = () => (
   <div
@@ -17,7 +17,7 @@ export const Watermark: React.FC = () => (
       zIndex: 5,
     }}
   >
-    <SparkleIcon size={22} color={COLORS.accent} />
+    <Img src={staticFile('logo-exelyn.png')} style={{height: 30, width: 30, objectFit: 'contain', opacity: 0.9}} />
     <span
       style={{
         fontFamily: FONT,
