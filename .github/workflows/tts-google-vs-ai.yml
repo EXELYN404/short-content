@@ -13,6 +13,9 @@ on:
         description: Re-render only, reuse the committed voiceover
         type: boolean
         default: false
+      composition:
+        description: Remotion composition to render
+        default: ExelynAIAgent
   push:
     paths:
       - '.github/tts-trigger.txt'
@@ -173,19 +176,37 @@ jobs:
 
       - name: Synthesize SFX and mix audio
         run: |
-          python3 scripts/generate_sfx.py
-          python3 scripts/mix_audio.py
-          ffprobe -v error -show_entries format=duration -of default=nw=1 public/audio/mix.wav
+          if [ "${{ inputs.composition }}" = "KineticExplainer" ]; then
+            python3 scripts/kinetic_audio.py
+            python3 - <<'PYK'
+          import json
+          d = json.load(open('public/video-data.json'))
+          d['audio'] = 'kinetic_mix.wav'
+          json.dump(d, open('public/video-data.json','w'))
+          PYK
+          else
+            python3 scripts/generate_sfx.py
+            python3 scripts/mix_audio.py
+          fi
 
       - name: Render 1080x1920 @ 60fps
         env:
           REMOTION_CONCURRENCY: '4'
         run: |
-          npx remotion render src/index.ts ExelynAIAgent "output/$SLUG.mp4" \
+          COMP="${{ inputs.composition }}"
+          COMP=${COMP:-ExelynAIAgent}
+          npx remotion render src/index.ts "$COMP" "output/$SLUG.mp4" \
             --codec=h264 \
             --crf=18 \
             --concurrency=4 \
             --overwrite
+
+      - name: Verify kinetic output
+        if: ${{ inputs.composition == 'KineticExplainer' }}
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 scripts/verify_kinetic.py "output/$SLUG.mp4" | tee output/verify.txt
+          ffmpeg -hide_banner -i "output/$SLUG.mp4" -af loudnorm=print_format=json -f null - 2>&1 | tail -12
 
       - name: Report video
         run: |
