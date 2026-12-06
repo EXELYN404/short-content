@@ -71,8 +71,8 @@ jobs:
           OMP_NUM_THREADS: '4'
           F5_NFE_STEP: ${{ inputs.nfe_step || '16' }}
           F5_SPEED: ${{ inputs.speed || '1.0' }}
-          F5_MASTER_CHUNK_CHARS: '190'
-          F5_MASTER_GAP: '0.22'
+          F5_MASTER_CHUNK_CHARS: '270'
+          F5_MASTER_GAP: '0.32'
           WHISPER_MODEL: small
         run: |
           python scripts/generate_audio.py \
