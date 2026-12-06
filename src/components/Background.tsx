@@ -44,6 +44,38 @@ export const Background: React.FC = () => {
           background: 'radial-gradient(900px 620px at 50% 108%, rgba(255,255,255,0.06), transparent 70%)',
         }}
       />
+
+      <AbsoluteFill
+        style={{
+          background: 'conic-gradient(from 0deg at 50% 40%, rgba(103,232,249,0.10), transparent 22%, transparent 78%, rgba(103,232,249,0.07))',
+          transform: `rotate(${frame * 0.12}deg) scale(1.4)`,
+          opacity: 0.55 * breathe,
+        }}
+      />
+      {Array.from({length: 18}).map((_, i) => {
+        const seed = i * 37.7;
+        const x = (seed * 13.3) % 100;
+        const speed = 0.12 + ((i % 5) * 0.05);
+        const y = 110 - ((frame * speed + seed * 7) % 130);
+        const size = 3 + (i % 3) * 2;
+        return (
+          <div
+            key={i}
+            style={{
+              position: 'absolute',
+              left: `${x}%`,
+              top: `${y}%`,
+              width: size,
+              height: size,
+              borderRadius: 99,
+              background: 'rgba(255,255,255,0.35)',
+              boxShadow: '0 0 10px rgba(103,232,249,0.35)',
+              opacity: 0.35 + (i % 4) * 0.1,
+            }}
+          />
+        );
+      })}
+
       <AbsoluteFill
         style={{
           background: `radial-gradient(ellipse at center, transparent 52%, ${bg.vignette} 100%)`,

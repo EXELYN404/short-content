@@ -43,6 +43,16 @@
           "file": "glitch_error_soft.wav",
           "anchor": "percaya diri",
           "gain": 0.3
+        },
+        {
+          "file": "ui_tick.wav",
+          "anchor": "sangat",
+          "gain": 0.18
+        },
+        {
+          "file": "transition_whoosh.wav",
+          "anchor": "percaya diri",
+          "gain": 0.18
         }
       ],
       "props": {
@@ -93,6 +103,21 @@
           "file": "bass_impact_soft.wav",
           "anchor": "tahun empat lima",
           "gain": 0.3
+        },
+        {
+          "file": "ui_tick.wav",
+          "anchor": "Saya tanya",
+          "gain": 0.16
+        },
+        {
+          "file": "riser_short.wav",
+          "anchor": "Masalahnya",
+          "gain": 0.16
+        },
+        {
+          "file": "transition_whoosh.wav",
+          "anchor": "tahun empat lima",
+          "gain": 0.18
         }
       ],
       "props": {
@@ -116,6 +141,11 @@
           "file": "bass_impact_soft.wav",
           "anchor": "AI salah",
           "gain": 0.35
+        },
+        {
+          "file": "sub_drop.wav",
+          "anchor": "dipaksa menjawab",
+          "gain": 0.22
         }
       ],
       "props": {
@@ -151,6 +181,21 @@
           "file": "success_chime.wav",
           "anchor": "menolak premis yang salah",
           "gain": 0.3
+        },
+        {
+          "file": "ui_tick.wav",
+          "anchor": "Pertanyaan sama",
+          "gain": 0.16
+        },
+        {
+          "file": "paper_slide.wav",
+          "anchor": "kalimat",
+          "gain": 0.18
+        },
+        {
+          "file": "transition_whoosh.wav",
+          "anchor": "premis yang salah",
+          "gain": 0.16
         }
       ],
       "props": {
@@ -193,6 +238,16 @@
           "file": "card_snap_3.wav",
           "anchor": "boleh jawab tidak tahu",
           "gain": 0.25
+        },
+        {
+          "file": "ui_tick.wav",
+          "anchor": "tiga kebiasaan",
+          "gain": 0.16
+        },
+        {
+          "file": "transition_whoosh.wav",
+          "anchor": "kata-katanya sendiri",
+          "gain": 0.16
         }
       ],
       "props": {
@@ -237,6 +292,11 @@
           "file": "success_chime.wav",
           "anchor": "ikuti EXELYN",
           "gain": 0.25
+        },
+        {
+          "file": "riser_short.wav",
+          "anchor": "bukan guru",
+          "gain": 0.18
         }
       ],
       "props": {

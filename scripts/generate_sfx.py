@@ -169,40 +169,118 @@ def card_snap(index: int) -> np.ndarray:
 
 
 def ambient_bed(duration: float) -> np.ndarray:
+    """Slow lo-fi tech bed: chord pad + soft arpeggio + light pulse."""
     length = int(SR * duration)
     t = np.arange(length) / SR
     rng = np.random.default_rng(31)
 
-    voices = [(55.0, 0.55), (82.41, 0.26), (110.0, 0.2), (130.81, 0.11), (164.81, 0.07)]
+    chords = [
+        (110.00, 164.81, 220.00, 261.63),  # Am
+        (87.31, 130.81, 174.61, 220.00),   # F
+        (130.81, 164.81, 196.00, 261.63),  # C
+        (98.00, 146.83, 196.00, 246.94),   # G
+    ]
+    bar = 4.0
     left = np.zeros(length)
     right = np.zeros(length)
-    for i, (freq, amp) in enumerate(voices):
-        lfo = 0.55 + 0.45 * np.sin(2 * np.pi * (0.017 + i * 0.006) * t + i * 1.7)
-        detune = 1 + 0.0015 * np.sin(2 * np.pi * 0.03 * t + i)
-        left += amp * lfo * np.sin(2 * np.pi * freq * t)
-        right += amp * lfo * np.sin(2 * np.pi * freq * detune * t + 0.8)
 
-    noise = lowpass_fft(rng.standard_normal(length), 320, 2)
-    noise *= 0.055 * (0.6 + 0.4 * np.sin(2 * np.pi * 0.021 * t))
-    left += noise
-    right += np.concatenate([np.zeros(240), noise[:-240]]) * 0.9
-
-    pulse_period = 2.6
-    for start in np.arange(0.8, duration, pulse_period):
+    for start in np.arange(0, duration + bar, bar):
+        chord = chords[int(start / bar) % len(chords)]
         idx = int(start * SR)
-        count = min(int(0.9 * SR), length - idx)
+        count = min(int((bar + 0.9) * SR), length - idx)
+        if count <= 0:
+            continue
         local = np.arange(count) / SR
-        pulse = np.sin(2 * np.pi * 55 * local) * np.exp(-4.5 * local) * 0.16
-        left[idx : idx + count] += pulse
-        right[idx : idx + count] += pulse * 0.92
+        env = np.minimum(local / 0.7, 1.0) * np.minimum((bar + 0.9 - local) / 0.9, 1.0)
+        env = np.clip(env, 0, 1) ** 1.2
+        for v, freq in enumerate(chord):
+            amp = 0.16 / (1 + v * 0.35)
+            detune = 1 + 0.002 * np.sin(2 * np.pi * 0.07 * local + v)
+            left[idx:idx + count] += amp * env * np.sin(2 * np.pi * freq * local)
+            right[idx:idx + count] += amp * env * np.sin(2 * np.pi * freq * detune * local + 0.6)
 
-    fade_in = np.clip(t / 2.2, 0, 1) ** 1.5
+        for step in range(int(bar / 0.5)):
+            off = int((start + step * 0.5) * SR)
+            if off >= length:
+                break
+            pluck_f = chord[(step + 1) % len(chord)] * 2
+            n = min(int(0.42 * SR), length - off)
+            lt = np.arange(n) / SR
+            pluck = np.sin(2 * np.pi * pluck_f * lt) * np.exp(-9 * lt) * 0.055
+            left[off:off + n] += pluck
+            right[off:off + n] += pluck * 0.86
+
+    for start in np.arange(0.9, duration, 2.0):
+        idx = int(start * SR)
+        n = min(int(0.5 * SR), length - idx)
+        lt = np.arange(n) / SR
+        kick = np.sin(2 * np.pi * (52 - 18 * lt) * lt) * np.exp(-6 * lt) * 0.13
+        left[idx:idx + n] += kick
+        right[idx:idx + n] += kick
+
+    for start in np.arange(0.65, duration, 1.0):
+        idx = int(start * SR)
+        n = min(int(0.09 * SR), length - idx)
+        hat = rng.standard_normal(n) * np.exp(-28 * np.arange(n) / SR) * 0.05
+        hat = lowpass_fft(hat, 9000, 1)
+        left[idx:idx + n] += hat
+        right[idx:idx + n] += hat * 0.8
+
+    noise = lowpass_fft(rng.standard_normal(length), 300, 2) * 0.03
+    left += noise
+    right += np.concatenate([np.zeros(300), noise[:-300]])
+
+    fade_in = np.clip(t / 2.0, 0, 1) ** 1.4
     fade_out = np.clip((duration - t) / 2.4, 0, 1) ** 1.3
-    envelope = fade_in * fade_out
-    stereo_signal = np.stack([left, right], axis=1) * envelope[:, None]
-    peak = float(np.max(np.abs(stereo_signal))) or 1.0
-    return stereo_signal / peak * 0.55
+    signal = np.stack([left, right], axis=1) * (fade_in * fade_out)[:, None]
+    peak = float(np.max(np.abs(signal))) or 1.0
+    return signal / peak * 0.62
 
+
+
+def transition_whoosh() -> np.ndarray:
+    length = int(SR * 0.55)
+    t = np.arange(length) / SR
+    rng = np.random.default_rng(77)
+    noise = rng.standard_normal(length)
+    sweep = np.sin(2 * np.pi * (400 + 1400 * t / 0.55) * t)
+    out = (noise * 0.5 + sweep * 0.25) * np.exp(-3.4 * t) * (1 - np.exp(-26 * t))
+    out = lowpass_fft(out, 7000, 1)
+    return normalize(stereo(out, width=0.6), 0.75)
+
+
+def ui_tick() -> np.ndarray:
+    length = int(SR * 0.06)
+    t = np.arange(length) / SR
+    out = np.sin(2 * np.pi * 1900 * t) * np.exp(-60 * t) * 0.6
+    return normalize(stereo(out, width=0.2), 0.6)
+
+
+def riser_short() -> np.ndarray:
+    length = int(SR * 0.9)
+    t = np.arange(length) / SR
+    rng = np.random.default_rng(91)
+    tone = np.sin(2 * np.pi * (280 + 900 * (t / 0.9) ** 1.6) * t)
+    noise = lowpass_fft(rng.standard_normal(length), 4200, 1) * 0.35
+    env = (t / 0.9) ** 1.8
+    out = (tone * 0.3 + noise) * env
+    return normalize(stereo(out, width=0.5), 0.7)
+
+
+def sub_drop() -> np.ndarray:
+    length = int(SR * 0.8)
+    t = np.arange(length) / SR
+    out = np.sin(2 * np.pi * (85 - 45 * t / 0.8) * t) * np.exp(-3.2 * t)
+    return normalize(stereo(out, width=0.1), 0.8)
+
+
+def paper_slide() -> np.ndarray:
+    length = int(SR * 0.35)
+    t = np.arange(length) / SR
+    rng = np.random.default_rng(55)
+    out = lowpass_fft(rng.standard_normal(length), 5200, 1) * np.exp(-7 * t)
+    out *= (1 - np.exp(-30 * t))
+    return normalize(stereo(out, width=0.7), 0.5)
 
 def main() -> None:
     SFX_DIR.mkdir(parents=True, exist_ok=True)
@@ -216,6 +294,11 @@ def main() -> None:
         "card_snap_1.wav": lambda: card_snap(1),
         "card_snap_2.wav": lambda: card_snap(2),
         "card_snap_3.wav": lambda: card_snap(3),
+        "transition_whoosh.wav": transition_whoosh,
+        "ui_tick.wav": ui_tick,
+        "riser_short.wav": riser_short,
+        "sub_drop.wav": sub_drop,
+        "paper_slide.wav": paper_slide,
     }
     for name, generator in generators.items():
         write_wav(SFX_DIR / name, generator())

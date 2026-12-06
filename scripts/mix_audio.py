@@ -33,7 +33,7 @@ def main() -> None:
     voice_duration = probe(VOICE)
     # never cut the narration: the bed may be shorter, the voice may be longer
     total = max(float(timeline["totalDuration"]), voice_duration + 0.4)
-    bgm_volume = float(timeline.get("bgmVolume", 0.13))
+    bgm_volume = float(timeline.get("bgmVolume", 0.22))
     fade = float(timeline.get("bgmFadeOutSeconds", 2.0))
     sfx = timeline.get("sfx", [])
 
