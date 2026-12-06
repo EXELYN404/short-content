@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Easing, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {KaraokeCaptions} from '../components/KaraokeCaptions';
 import {VideoProps} from '../types';
 
@@ -34,14 +34,17 @@ const Blob: React.FC<{x: number; y: number; r: number; o: number; speed: number;
   return <div style={{position: 'absolute', left: x + Math.sin(f / speed + phase) * 60 - r / 2, top: y + Math.cos(f / (speed * 1.3) + phase) * 80 - r / 2, width: r, height: r, borderRadius: '50%', background: `radial-gradient(circle, rgba(255,255,255,${o}) 0%, rgba(255,255,255,0) 68%)`, filter: 'blur(90px)'}} />;
 };
 
-export const KineticBackground: React.FC = () => (
+export const KineticBackground: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
   <AbsoluteFill style={{background: K.bg, overflow: 'hidden'}}>
     <Blob x={220} y={520} r={900} o={0.10} speed={210} phase={0} />
     <Blob x={860} y={1200} r={820} o={0.08} speed={260} phase={2.1} />
     <Blob x={540} y={1750} r={700} o={0.06} speed={320} phase={4.2} />
-    <div style={{position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px)', backgroundSize: '90px 90px'}} />
+    <div style={{position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px)', backgroundSize: '90px 90px', backgroundPosition: `${(f * 0.5) % 90}px ${(f * 0.3) % 90}px`}} />
   </AbsoluteFill>
-);
+  );
+};
 
 const useCamera = (dur: number, keywordAt: number, focus: {x: number; y: number}) => {
   const f = useCurrentFrame();
@@ -182,7 +185,7 @@ const TextWallDiagram: React.FC = () => {
 const PipelineDiagram: React.FC = () => {
   const f = useCurrentFrame();
   const steps = ['AI MENULIS', 'JADI KOMPONEN', 'TAMPIL DI LAYAR'];
-  const ys = [560, 830, 1100];
+  const ys = [720, 980, 1240];
   return (
     <div style={{position: 'absolute', inset: 0, paddingBottom: 420}}>
       <svg width={1080} height={1400} style={{position: 'absolute', top: 120}}>
@@ -191,7 +194,7 @@ const PipelineDiagram: React.FC = () => {
         ))}
       </svg>
       {steps.map((s, i) => <Node key={s} x={540} y={ys[i]} label={s} delay={8 + i * 22} size={i === 1 ? 168 : 150} />)}
-      <div style={{position: 'absolute', top: 1210, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 12}}>
+      <div style={{position: 'absolute', top: 1330, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 12}}>
         {['REACT', 'VUE', 'SVELTE', 'ANGULAR'].map((fw, i) => {
           const p = interpolate(f, [80 + i * 8, 100 + i * 8], [0, 1], clamp);
           return <div key={fw} style={{padding: '10px 18px', borderRadius: 999, border: `1px solid ${K.line}`, fontFamily: K.font, fontSize: 16, letterSpacing: 2, color: K.soft, opacity: p}}>{fw}</div>;
@@ -206,7 +209,7 @@ const SplitDiagram: React.FC = () => {
   const enter = interpolate(f, [4, 24], [0, 1], {...clamp, easing: easeOut});
   return (
     <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', paddingBottom: 420}}>
-      <div style={{width: 940, opacity: enter, transform: `scale(${0.96 + enter * 0.04})`, borderRadius: 22, overflow: 'hidden', border: `1px solid ${K.glassBorder}`, boxShadow: '0 26px 70px rgba(0,0,0,0.6)'}}>
+      <div style={{width: 940, marginTop: 80, opacity: enter, transform: `scale(${0.96 + enter * 0.04})`, borderRadius: 22, overflow: 'hidden', border: `1px solid ${K.glassBorder}`, boxShadow: '0 26px 70px rgba(0,0,0,0.6)'}}>
         <OffthreadVideo src={staticFile('openui/demo.mp4')} startFrom={60} muted style={{width: '100%', display: 'block'}} />
       </div>
     </div>
@@ -234,12 +237,20 @@ const BarsDiagram: React.FC<{dur: number}> = ({dur}) => {
 
 const LogoDiagram: React.FC = () => {
   const f = useCurrentFrame();
-  const ring = (f % 90) / 90;
   return (
-    <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', paddingBottom: 420}}>
-      <div style={{position: 'absolute', width: 260 + ring * 520, height: 260 + ring * 520, borderRadius: '50%', border: '1px solid rgba(255,255,255,0.16)', opacity: 1 - ring}} />
-      <div style={{position: 'absolute', width: 300, height: 300, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,255,255,0.14), transparent 70%)', filter: 'blur(20px)'}} />
-      <div style={{fontFamily: K.font, fontSize: 84, fontWeight: 800, letterSpacing: 14, color: K.ink, textShadow: '0 0 50px rgba(255,255,255,0.35)'}}>EXELYN</div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 950, height: 420, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+      <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+        {[0, 1, 2].map((i) => {
+          const ring = ((f + i * 30) % 90) / 90;
+          return <div key={i} style={{position: 'absolute', width: 260 + ring * 560, height: 260 + ring * 560, borderRadius: '50%', border: '1px solid rgba(255,255,255,0.20)', opacity: (1 - ring) * 0.9}} />;
+        })}
+        {Array.from({length: 3}).map((_, i) => {
+          const a = f / 55 + (i * Math.PI * 2) / 3;
+          return <div key={i} style={{position: 'absolute', width: 9, height: 9, borderRadius: 5, background: '#fff', opacity: 0.6, transform: `translate(${Math.cos(a) * 200}px, ${Math.sin(a) * 200}px)`}} />;
+        })}
+      </div>
+      <div style={{position: 'absolute', width: 520, height: 300, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,255,255,0.13), transparent 68%)', filter: 'blur(30px)', transform: `scale(${1 + Math.sin(f / 30) * 0.06})`}} />
+      <Img src={staticFile('logo-exelyn.png')} style={{width: 480, position: 'relative', transform: `scale(${1 + Math.sin(f / 34) * 0.012})`, filter: 'drop-shadow(0 0 40px rgba(255,255,255,0.28))'}} />
     </div>
   );
 };
@@ -251,7 +262,7 @@ const KineticScene: React.FC<{scene: KineticScene; dur: number}> = ({scene, dur}
   return (
     <AbsoluteFill>
       <AbsoluteFill style={camera}>
-        <div style={{opacity: diagramIn, transform: `translateY(${(1 - diagramIn) * 26}px)`}}>
+        <div style={{position: 'absolute', inset: 0, opacity: diagramIn, transform: `translateY(${(1 - diagramIn) * 26}px)`}}>
           {scene.diagram === 'stars' ? <StarsDiagram dur={dur} /> : null}
           {scene.diagram === 'textWall' ? <TextWallDiagram /> : null}
           {scene.diagram === 'pipeline' ? <PipelineDiagram /> : null}
