@@ -1,0 +1,246 @@
+{
+  "events": [
+    {
+      "name": "whoosh_01",
+      "t": 0.02,
+      "pan": -0.35,
+      "scene": "repo_hook"
+    },
+    {
+      "name": "pop_01",
+      "t": 0.28,
+      "pan": 0.2,
+      "scene": "repo_hook"
+    },
+    {
+      "name": "tink_01",
+      "t": 0.62,
+      "pan": 0.35,
+      "scene": "repo_hook"
+    },
+    {
+      "name": "sweep_01",
+      "t": 0.46,
+      "pan": 0.0,
+      "scene": "repo_hook"
+    },
+    {
+      "name": "blip_01",
+      "t": 0.9,
+      "pan": -0.2,
+      "scene": "repo_hook"
+    },
+    {
+      "name": "whoosh_02",
+      "t": 3.87,
+      "pan": -0.35,
+      "scene": "repo_problem"
+    },
+    {
+      "name": "pop_02",
+      "t": 4.13,
+      "pan": 0.2,
+      "scene": "repo_problem"
+    },
+    {
+      "name": "tink_02",
+      "t": 4.47,
+      "pan": 0.35,
+      "scene": "repo_problem"
+    },
+    {
+      "name": "sweep_01",
+      "t": 4.31,
+      "pan": 0.0,
+      "scene": "repo_problem"
+    },
+    {
+      "name": "blip_01",
+      "t": 4.75,
+      "pan": -0.2,
+      "scene": "repo_problem"
+    },
+    {
+      "name": "riser_02",
+      "t": 3.3,
+      "pan": 0.0,
+      "scene": "repo_problem"
+    },
+    {
+      "name": "thud_02",
+      "t": 3.85,
+      "pan": 0.0,
+      "scene": "repo_problem"
+    },
+    {
+      "name": "whoosh_03",
+      "t": 10.653,
+      "pan": -0.35,
+      "scene": "repo_pipeline"
+    },
+    {
+      "name": "pop_03",
+      "t": 10.913,
+      "pan": 0.2,
+      "scene": "repo_pipeline"
+    },
+    {
+      "name": "tink_01",
+      "t": 11.253,
+      "pan": 0.35,
+      "scene": "repo_pipeline"
+    },
+    {
+      "name": "sweep_01",
+      "t": 11.093,
+      "pan": 0.0,
+      "scene": "repo_pipeline"
+    },
+    {
+      "name": "blip_01",
+      "t": 11.533,
+      "pan": -0.2,
+      "scene": "repo_pipeline"
+    },
+    {
+      "name": "riser_01",
+      "t": 10.083,
+      "pan": 0.0,
+      "scene": "repo_pipeline"
+    },
+    {
+      "name": "thud_01",
+      "t": 10.633,
+      "pan": 0.0,
+      "scene": "repo_pipeline"
+    },
+    {
+      "name": "whoosh_01",
+      "t": 21.753,
+      "pan": -0.35,
+      "scene": "repo_demo"
+    },
+    {
+      "name": "pop_01",
+      "t": 22.013,
+      "pan": 0.2,
+      "scene": "repo_demo"
+    },
+    {
+      "name": "tink_02",
+      "t": 22.353,
+      "pan": 0.35,
+      "scene": "repo_demo"
+    },
+    {
+      "name": "sweep_01",
+      "t": 22.193,
+      "pan": 0.0,
+      "scene": "repo_demo"
+    },
+    {
+      "name": "blip_01",
+      "t": 22.633,
+      "pan": -0.2,
+      "scene": "repo_demo"
+    },
+    {
+      "name": "riser_02",
+      "t": 21.183,
+      "pan": 0.0,
+      "scene": "repo_demo"
+    },
+    {
+      "name": "thud_02",
+      "t": 21.733,
+      "pan": 0.0,
+      "scene": "repo_demo"
+    },
+    {
+      "name": "whoosh_02",
+      "t": 28.103,
+      "pan": -0.35,
+      "scene": "repo_facts"
+    },
+    {
+      "name": "pop_02",
+      "t": 28.363,
+      "pan": 0.2,
+      "scene": "repo_facts"
+    },
+    {
+      "name": "tink_01",
+      "t": 28.703,
+      "pan": 0.35,
+      "scene": "repo_facts"
+    },
+    {
+      "name": "sweep_01",
+      "t": 28.543,
+      "pan": 0.0,
+      "scene": "repo_facts"
+    },
+    {
+      "name": "blip_01",
+      "t": 28.983,
+      "pan": -0.2,
+      "scene": "repo_facts"
+    },
+    {
+      "name": "riser_01",
+      "t": 27.533,
+      "pan": 0.0,
+      "scene": "repo_facts"
+    },
+    {
+      "name": "thud_01",
+      "t": 28.083,
+      "pan": 0.0,
+      "scene": "repo_facts"
+    },
+    {
+      "name": "whoosh_03",
+      "t": 31.387,
+      "pan": -0.35,
+      "scene": "repo_cta"
+    },
+    {
+      "name": "pop_03",
+      "t": 31.647,
+      "pan": 0.2,
+      "scene": "repo_cta"
+    },
+    {
+      "name": "tink_02",
+      "t": 31.987,
+      "pan": 0.35,
+      "scene": "repo_cta"
+    },
+    {
+      "name": "sweep_01",
+      "t": 31.827,
+      "pan": 0.0,
+      "scene": "repo_cta"
+    },
+    {
+      "name": "blip_01",
+      "t": 32.267,
+      "pan": -0.2,
+      "scene": "repo_cta"
+    },
+    {
+      "name": "riser_02",
+      "t": 30.817,
+      "pan": 0.0,
+      "scene": "repo_cta"
+    },
+    {
+      "name": "thud_02",
+      "t": 31.367,
+      "pan": 0.0,
+      "scene": "repo_cta"
+    }
+  ],
+  "gain_db": 1.56,
+  "lufs_before": -15.56
+}
