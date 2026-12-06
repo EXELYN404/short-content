@@ -1,2 +1,2 @@
 # Touch to render Google vs AI from the latest narration artifact.
-run: 2026-12-06T07:56Z
+run: 2026-12-06T07:57Z
