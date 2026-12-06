@@ -39,9 +39,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          RUN_ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=google-vs-ai-voice&per_page=100" --jq '.artifacts | sort_by(.created_at) | last | .workflow_run.id')
+          RUN_ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=sketch-to-app-voice&per_page=100" --jq '.artifacts | sort_by(.created_at) | last | .workflow_run.id')
           echo "artifact run: $RUN_ID"
-          gh run download "$RUN_ID" -n google-vs-ai-voice -D /tmp/voice && cp -f /tmp/voice/* public/
+          gh run download "$RUN_ID" -n sketch-to-app-voice -D /tmp/voice && cp -f /tmp/voice/* public/
           ls -la public
           ffprobe -v error -show_entries format=duration -of default=nw=1 public/voiceover.mp3
 
@@ -58,14 +58,14 @@ jobs:
         env:
           REMOTION_CONCURRENCY: '4'
         run: |
-          npx remotion render src/index.ts ExelynAIAgent output/exelyn_google_vs_ai.mp4 \
+          npx remotion render src/index.ts ExelynAIAgent output/exelyn_sketch_to_app.mp4 \
             --codec=h264 --crf=20 --x264-preset=ultrafast --concurrency=4 --overwrite
 
       - name: Report video
         run: |
           ffprobe -v error -show_entries format=duration,size \
             -show_entries stream=codec_type,codec_name,width,height,r_frame_rate \
-            -of default=nw=1 output/exelyn_google_vs_ai.mp4
+            -of default=nw=1 output/exelyn_sketch_to_app.mp4
 
       - name: Upload video artifact
         if: always()
@@ -73,13 +73,13 @@ jobs:
         with:
           name: google-vs-ai-video
           if-no-files-found: warn
-          path: output/exelyn_google_vs_ai.mp4
+          path: output/exelyn_sketch_to_app.mp4
 
       - name: Commit video to branch
         run: |
           git config user.name "EXELYN AI"
           git config user.email "exelynbooks@gmail.com"
-          git add -f output/exelyn_google_vs_ai.mp4 public/voiceover.mp3 public/captions.json public/timeline.json public/video-data.json
+          git add -f output/exelyn_sketch_to_app.mp4 public/voiceover.mp3 public/captions.json public/timeline.json public/video-data.json
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "chore(video): add Google vs AI render"
           git pull --rebase origin "${GITHUB_REF_NAME}"

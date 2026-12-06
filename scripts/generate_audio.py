@@ -673,7 +673,7 @@ def main() -> None:
     sentence_gap = float(os.getenv("F5_SENTENCE_GAP", "0.14"))
     scene_gap = float(os.getenv("F5_SCENE_GAP", "0.24"))
     lead_in = float(os.getenv("F5_LEAD_IN", "0.15"))
-    tail_pad = float(os.getenv("F5_TAIL_PAD", "0.8"))
+    tail_pad = float(os.getenv("F5_TAIL_PAD", "1.0"))
     audio_mode = str(meta.get("audioMode", "scenes"))
     scene_starts: list[float] | None
 
@@ -708,7 +708,7 @@ def main() -> None:
                 audio_dir,
                 args,
                 max_chars=max_chars,
-                gap_seconds=float(os.getenv("F5_MASTER_GAP", "0.22")),
+                gap_seconds=float(os.getenv("F5_MASTER_GAP", "0.32")),
             )
         master_audio = np.concatenate(
             [

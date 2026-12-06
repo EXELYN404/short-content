@@ -20,16 +20,29 @@ def log(message: str) -> None:
 
 def main() -> None:
     timeline = json.loads(TIMELINE.read_text(encoding="utf-8"))
-    total = float(timeline["totalDuration"])
+
+    def probe(path: Path) -> float:
+        out = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(path)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        return float(out.stdout.strip())
+
+    voice_duration = probe(VOICE)
+    # never cut the narration: the bed may be shorter, the voice may be longer
+    total = max(float(timeline["totalDuration"]), voice_duration + 0.4)
     bgm_volume = float(timeline.get("bgmVolume", 0.13))
     fade = float(timeline.get("bgmFadeOutSeconds", 2.0))
     sfx = timeline.get("sfx", [])
 
     inputs = ["-i", str(VOICE), "-i", str(BGM)]
     filters = [
-        "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=1.0[voice]",
+        "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=1.0,asplit=2[voice][sc]",
         f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={bgm_volume:.3f},"
-        f"afade=t=out:st={max(0.0, total - fade):.3f}:d={fade:.3f}[bgm]",
+        f"afade=t=out:st={max(0.0, total - fade):.3f}:d={fade:.3f}[bgmraw]",
+        "[bgmraw][sc]sidechaincompress=threshold=0.05:ratio=6:attack=12:release=320[bgm]",
     ]
     mix_labels = ["[voice]", "[bgm]"]
 
@@ -49,7 +62,7 @@ def main() -> None:
     filters.append(
         "".join(mix_labels)
         + f"amix=inputs={len(mix_labels)}:normalize=0:duration=longest,"
-        + f"atrim=0:{total:.3f},loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,"
+        + f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,"
         + f"asetpts=N/SR/TB,apad=pad_dur=0.5,atrim=0:{total:.3f}[out]"
     )
 
@@ -75,7 +88,7 @@ def main() -> None:
         "pcm_s16le",
         str(OUT),
     ]
-    log(f"mixing {len(sfx)} SFX + BGM @ {bgm_volume:.0%} into {OUT.relative_to(ROOT)}")
+    log(f"mixing {len(sfx)} SFX + BGM @ {bgm_volume:.0%} (ducked) into {OUT.relative_to(ROOT)}")
     subprocess.run(command, check=True)
 
     probe = subprocess.run(

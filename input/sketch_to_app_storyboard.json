@@ -1,0 +1,350 @@
+{
+  "meta": {
+    "title": "Coretan Kertas Ini Jadi Aplikasi Beneran",
+    "slug": "exelyn_sketch_to_app",
+    "fps": 60,
+    "width": 1080,
+    "height": 1920,
+    "audioMode": "master",
+    "ttsScript": "input/sketch_to_app_tts.txt",
+    "tailSeconds": 1.2,
+    "bgmVolume": 0.3,
+    "bgmFadeOutSeconds": 2.0,
+    "voice": "f5-tts:Eempostor/F5-TTS-INDO-FINETUNE-V2",
+    "rate": "1.05x",
+    "pitch": "reference"
+  },
+  "scenes": [
+    {
+      "id": "sk_hook",
+      "component": "SketchHook",
+      "narration": "Bisa nggak coretan di kertas kayak gini langsung jadi aplikasi beneran?",
+      "cues": [
+        {
+          "id": "coretan",
+          "phrase": "coretan di kertas"
+        },
+        {
+          "id": "jadi",
+          "phrase": "langsung jadi aplikasi beneran"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "card_snap_1.wav",
+          "at": 0.0,
+          "gain": 0.3
+        },
+        {
+          "file": "brand_whoosh.wav",
+          "anchor": "langsung jadi aplikasi beneran",
+          "gain": 0.25
+        }
+      ],
+      "props": {
+        "kicker": "EKSPERIMEN #01",
+        "titleTop": "CORETAN KERTAS",
+        "titleBottom": "JADI APLIKASI?",
+        "question": "BISA JADI APP?",
+        "verdict": "1 FOTO → 1 APLIKASI"
+      }
+    },
+    {
+      "id": "sk_sketch",
+      "component": "SketchSketch",
+      "narration": "Ini sketsa aplikasi daftar tugas. Kotak, tombol, semuanya digambar asal pakai spidol.",
+      "cues": [
+        {
+          "id": "sketsa",
+          "phrase": "sketsa aplikasi daftar tugas"
+        },
+        {
+          "id": "spidol",
+          "phrase": "digambar asal pakai spidol"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "card_snap_2.wav",
+          "at": 0.0,
+          "gain": 0.3
+        },
+        {
+          "file": "typing_fast.wav",
+          "anchor": "digambar asal pakai spidol",
+          "gain": 0.2
+        }
+      ],
+      "props": {
+        "kicker": "SKETSA ASAL",
+        "title": "DAFTAR TUGAS",
+        "paperLabel": "1 FOTO",
+        "blocks": [
+          {
+            "label": "HEADER",
+            "note": "judul app"
+          },
+          {
+            "label": "LIST",
+            "note": "3 tugas"
+          },
+          {
+            "label": "TOMBOL",
+            "note": "+ tambah"
+          }
+        ],
+        "verdict": "SPIDOL DOANG"
+      }
+    },
+    {
+      "id": "sk_upload",
+      "component": "SketchUpload",
+      "narration": "Aku foto, terus aku kirim ke AI dengan satu perintah: ubah sketsa ini jadi aplikasi pencatat tugas yang tombolnya beneran berfungsi.",
+      "cues": [
+        {
+          "id": "foto",
+          "phrase": "Aku foto"
+        },
+        {
+          "id": "perintah",
+          "phrase": "dengan satu perintah"
+        },
+        {
+          "id": "fungsi",
+          "phrase": "tombolnya beneran berfungsi"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Aku foto",
+          "gain": 0.3
+        },
+        {
+          "file": "typing_fast.wav",
+          "anchor": "dengan satu perintah",
+          "gain": 0.28
+        },
+        {
+          "file": "card_snap_3.wav",
+          "anchor": "tombolnya beneran berfungsi",
+          "gain": 0.3
+        }
+      ],
+      "props": {
+        "kicker": "KIRIM KE AI",
+        "title": "1 FOTO, 1 PERINTAH",
+        "prompt": "Ubah sketsa ini jadi aplikasi pencatat tugas yang tombolnya berfungsi.",
+        "attachment": "sketsa-daftar-tugas.jpg",
+        "sendLabel": "KIRIM",
+        "verdict": "MULTIMODAL"
+      }
+    },
+    {
+      "id": "sk_build",
+      "component": "SketchBuild",
+      "narration": "AI baca tata letaknya, bukan cuma tulisannya. Peran, konteks, dan batasan tetap aku kasih, biar hasilnya nggak ngawur. Beberapa detik kemudian, kodenya jadi.",
+      "cues": [
+        {
+          "id": "layout",
+          "phrase": "AI baca tata letaknya"
+        },
+        {
+          "id": "rumus",
+          "phrase": "Peran, konteks, dan batasan"
+        },
+        {
+          "id": "kode",
+          "phrase": "kodenya jadi"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "typing_fast.wav",
+          "at": 0.0,
+          "gain": 0.26
+        },
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Peran, konteks, dan batasan",
+          "gain": 0.28
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "kodenya jadi",
+          "gain": 0.3
+        }
+      ],
+      "props": {
+        "kicker": "AI BACA LAYOUT",
+        "title": "KODE JADI",
+        "chips": [
+          "PERAN",
+          "KONTEKS",
+          "BATASAN"
+        ],
+        "lines": [
+          "<main class=\"todo\">",
+          "  <h1>Daftar Tugas</h1>",
+          "  <input placeholder=\"Tugas baru\"/>",
+          "  <button>+ Tambah</button>",
+          "  <ul id=\"list\"></ul>",
+          "</main>"
+        ],
+        "verdict": "0 ERROR"
+      }
+    },
+    {
+      "id": "sk_preview",
+      "component": "SketchPreview",
+      "narration": "Ini preview-nya.",
+      "cues": [
+        {
+          "id": "preview",
+          "phrase": "Ini preview-nya"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "success_chime.wav",
+          "at": 0.0,
+          "gain": 0.32
+        }
+      ],
+      "props": {
+        "kicker": "PREVIEW",
+        "title": "APP JADI",
+        "url": "exelyn.local/todo",
+        "appTitle": "Daftar Tugas",
+        "placeholder": "Tugas baru",
+        "addLabel": "Tambah",
+        "items": [
+          "Belajar prompt AI",
+          "Bikin video Shorts"
+        ],
+        "verdict": "LIVE PREVIEW"
+      }
+    },
+    {
+      "id": "sk_interact",
+      "component": "SketchInteract",
+      "narration": "Aku coba ketik tugas baru, tekan tambah, dan centang. Semuanya jalan.",
+      "cues": [
+        {
+          "id": "ketik",
+          "phrase": "ketik tugas baru"
+        },
+        {
+          "id": "tambah",
+          "phrase": "tekan tambah"
+        },
+        {
+          "id": "centang",
+          "phrase": "dan centang"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "typing_fast.wav",
+          "at": 0.0,
+          "gain": 0.26
+        },
+        {
+          "file": "ui_pop.wav",
+          "anchor": "tekan tambah",
+          "gain": 0.3
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "dan centang",
+          "gain": 0.28
+        }
+      ],
+      "props": {
+        "kicker": "UJI COBA",
+        "title": "BENERAN JALAN",
+        "typed": "Belajar AI",
+        "addLabel": "Tambah",
+        "items": [
+          "Belajar prompt AI",
+          "Bikin video Shorts",
+          "Belajar AI"
+        ],
+        "verdict": "KLIK → JALAN"
+      }
+    },
+    {
+      "id": "sk_payoff",
+      "component": "SketchPayoff",
+      "narration": "Dari coretan kertas jadi aplikasi hidup, tanpa nulis satu baris kode.",
+      "cues": [
+        {
+          "id": "coretan",
+          "phrase": "Dari coretan kertas"
+        },
+        {
+          "id": "nol",
+          "phrase": "tanpa nulis satu baris kode"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "bass_impact_soft.wav",
+          "anchor": "Dari coretan kertas",
+          "gain": 0.3
+        },
+        {
+          "file": "brand_whoosh.wav",
+          "anchor": "tanpa nulis satu baris kode",
+          "gain": 0.25
+        }
+      ],
+      "props": {
+        "kicker": "HASIL",
+        "titleTop": "CORETAN KERTAS",
+        "titleBottom": "JADI APLIKASI HIDUP",
+        "counter": "0",
+        "counterLabel": "BARIS KODE DITULIS",
+        "verdict": "1 FOTO"
+      }
+    },
+    {
+      "id": "sk_cta",
+      "component": "SketchCTA",
+      "narration": "Kalau kamu bisa ubah coretan jadi aplikasi, aplikasi apa yang mau kamu bikin pertama kali? Tulis di komentar. Subscribe EXELYN buat trik AI berikutnya.",
+      "cues": [
+        {
+          "id": "tanya",
+          "phrase": "aplikasi apa yang mau kamu bikin"
+        },
+        {
+          "id": "komentar",
+          "phrase": "Tulis di komentar"
+        },
+        {
+          "id": "subscribe",
+          "phrase": "Subscribe EXELYN"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "aplikasi apa yang mau kamu bikin",
+          "gain": 0.28
+        },
+        {
+          "file": "brand_whoosh.wav",
+          "anchor": "Subscribe EXELYN",
+          "gain": 0.28
+        }
+      ],
+      "props": {
+        "brand": "EXELYN",
+        "tagline": "AI & CODING MADE SIMPLE",
+        "question": "APLIKASI APA YANG MAU KAMU BIKIN?",
+        "commentLabel": "TULIS DI KOMENTAR",
+        "subscribeLabel": "SUBSCRIBE"
+      }
+    }
+  ]
+}

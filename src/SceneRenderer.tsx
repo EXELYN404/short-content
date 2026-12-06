@@ -22,6 +22,7 @@ import {VibeWarning} from './scenes/VibeWarning';
 import {VibeOutro} from './scenes/VibeOutro';
 import {CvaHook, CvaTask, CvaChatbot, CvaAgent, CvaHands, CvaLoop, CvaDecision, CvaReveal, CvaOutro} from './scenes/CvaScenes';
 import {GvaHook, GvaNews, GvaPrice, GvaTools, GvaSource, GvaOutro} from './scenes/GvaScenes';
+import {SketchHook, SketchSketch, SketchUpload, SketchBuild, SketchPreview, SketchInteract, SketchPayoff, SketchCTA} from './scenes/SketchScenes';
 import {VersusHook} from './scenes/VersusHook';
 import {VersusPosition} from './scenes/VersusPosition';
 import {VersusFeatures} from './scenes/VersusFeatures';
@@ -113,6 +114,22 @@ export const SceneRenderer: React.FC<{scene: SceneData; hasLogo?: boolean}> = ({
       return <GvaSource scene={scene} />;
     case 'GvaOutro':
       return <GvaOutro scene={scene} />;
+    case 'SketchHook':
+      return <SketchHook scene={scene} />;
+    case 'SketchSketch':
+      return <SketchSketch scene={scene} />;
+    case 'SketchUpload':
+      return <SketchUpload scene={scene} />;
+    case 'SketchBuild':
+      return <SketchBuild scene={scene} />;
+    case 'SketchPreview':
+      return <SketchPreview scene={scene} />;
+    case 'SketchInteract':
+      return <SketchInteract scene={scene} />;
+    case 'SketchPayoff':
+      return <SketchPayoff scene={scene} />;
+    case 'SketchCTA':
+      return <SketchCTA scene={scene} />;
     default:
       return null;
   }
