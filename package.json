@@ -16,7 +16,9 @@
     "hermes": "F5_SPEED=0.96 .venv-tts/bin/python scripts/generate_audio.py --script input/hermes_vs_openclaw_script.txt --storyboard input/hermes_vs_openclaw_storyboard.json --nfe-step 20",
     "build:hermes": "SLUG=exelyn_hermes_vs_openclaw SCRIPT=input/hermes_vs_openclaw_script.txt STORYBOARD=input/hermes_vs_openclaw_storyboard.json F5_SPEED=0.96 bash build_video.sh",
     "thumbnail": "npx remotion still src/index.ts ExelynThumbnail output/thumbnail_hermes_vs_openclaw.png --frame=0 --browser-executable=/usr/bin/chromium",
-    "build:website": "SLUG=exelyn_website_builder SCRIPT=input/website_builder_script.txt STORYBOARD=input/website_builder_storyboard.json F5_SPEED=1.0 F5_NFE_STEP=24 F5_TAIL_PAD=0.8 F5_MASTER_GAP=0.22 bash build_video.sh"
+    "build:website": "SLUG=exelyn_website_builder SCRIPT=input/website_builder_script.txt STORYBOARD=input/website_builder_storyboard.json F5_SPEED=1.0 F5_NFE_STEP=24 F5_TAIL_PAD=0.8 F5_MASTER_GAP=0.22 bash build_video.sh",
+    "audio:gva": ".venv-tts/bin/python scripts/generate_audio.py --script input/google_vs_ai_script.txt --storyboard input/google_vs_ai_storyboard.json --ref-audio input/ref/ref_gen_windah.wav --ref-text \"Gila sih, kadang hidup tuh kayak roller coaster banget. One day lo ngerasa on top of the world, besoknya bisa overthinking sampai jam tiga pagi.\" --nfe-step 32 --speed 1.0",
+    "build:gva": "SLUG=exelyn_google_vs_ai SCRIPT=input/google_vs_ai_script.txt STORYBOARD=input/google_vs_ai_storyboard.json F5_SPEED=1.0 F5_NFE_STEP=32 F5_TAIL_PAD=1.0 F5_MASTER_GAP=0.22 bash build_video.sh"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",

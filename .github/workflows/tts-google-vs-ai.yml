@@ -1,0 +1,85 @@
+name: TTS Google vs AI
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/tts-trigger.txt'
+
+concurrency:
+  group: tts-google-vs-ai
+  cancel-in-progress: true
+
+jobs:
+  narration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Cache pip, F5 model and whisper
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            models/F5-TTS-INDO-FINETUNE-V2
+            models/whisper
+          key: tts-gva-v1-${{ runner.os }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-tts.txt
+
+      - name: Fetch F5 checkpoint and reference voice
+        run: |
+          mkdir -p models/F5-TTS-INDO-FINETUNE-V2 input/ref public/audio
+          base=https://huggingface.co/Eempostor/F5-TTS-INDO-FINETUNE-V2/resolve/main
+          if [ ! -s models/F5-TTS-INDO-FINETUNE-V2/f5_tts_indo_v2.pt ]; then
+            curl -L --fail --retry 3 -o models/F5-TTS-INDO-FINETUNE-V2/f5_tts_indo_v2.pt "$base/f5_tts_indo_v2.pt"
+          fi
+          if [ ! -s models/F5-TTS-INDO-FINETUNE-V2/vocab.txt ]; then
+            curl -L --fail --retry 3 -o models/F5-TTS-INDO-FINETUNE-V2/vocab.txt "$base/vocab.txt"
+          fi
+          curl -L --fail --retry 3 -o input/ref/gen_windah.wav "$base/gen_windah.wav"
+          ffmpeg -y -v error -i input/ref/gen_windah.wav -t 8.30 -ar 24000 -ac 1 input/ref/ref_gen_windah.wav
+          ffprobe -v error -show_entries format=duration -of default=nw=1 input/ref/ref_gen_windah.wav
+
+      - name: Generate narration
+        env:
+          OMP_NUM_THREADS: '4'
+          F5_NFE_STEP: '32'
+          F5_SPEED: '1.0'
+          F5_MASTER_CHUNK_CHARS: '190'
+          F5_MASTER_GAP: '0.22'
+          WHISPER_MODEL: small
+        run: |
+          python scripts/generate_audio.py \
+            --script input/google_vs_ai_script.txt \
+            --storyboard input/google_vs_ai_storyboard.json \
+            --ref-audio input/ref/ref_gen_windah.wav \
+            --ref-text "Gila sih, kadang hidup tuh kayak roller coaster banget. One day lo ngerasa on top of the world, besoknya bisa overthinking sampai jam tiga pagi." \
+            --nfe-step 32 \
+            --speed 1.0 \
+            --out public/voiceover.mp3
+          python scripts/check_audio.py
+
+      - name: Report audio
+        run: |
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=sample_rate,channels,bit_rate -of default=nw=1 public/voiceover.mp3
+          ffmpeg -hide_banner -i public/voiceover.mp3 -af silencedetect=noise=-40dB:d=0.8 -f null - 2>&1 | grep -E 'silence_(start|end)' | head -30 || true
+
+      - name: Upload narration artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: google-vs-ai-voice
+          if-no-files-found: error
+          path: |
+            public/voiceover.mp3
+            public/captions.json
+            public/timeline.json
+            public/video-data.json

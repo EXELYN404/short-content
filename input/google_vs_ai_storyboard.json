@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "title": "3 Hal yang Google Masih Lebih Baik dari AI",
+    "slug": "exelyn_google_vs_ai",
+    "fps": 60,
+    "width": 1080,
+    "height": 1920,
+    "audioMode": "master",
+    "ttsScript": "input/google_vs_ai_tts.txt",
+    "tailSeconds": 1.0,
+    "bgmVolume": 0.18,
+    "bgmFadeOutSeconds": 2.0,
+    "voice": "f5-tts:Eempostor/F5-TTS-INDO-FINETUNE-V2",
+    "rate": "1.0x",
+    "pitch": "reference"
+  },
+  "scenes": [
+    {
+      "id": "gva_hook",
+      "component": "GvaHook",
+      "narration": "AI kamu kelihatan pintar. Tapi untuk 3 hal ini, Google masih jauh lebih jago.",
+      "cues": [
+        {"id": "pintar", "phrase": "AI kamu kelihatan pintar"},
+        {"id": "tiga", "phrase": "3 hal ini"},
+        {"id": "jago", "phrase": "Google masih jauh lebih jago"}
+      ],
+      "sfx": [
+        {"file": "bass_impact_soft.wav", "at": 0.0, "gain": 0.55},
+        {"file": "brand_whoosh.wav", "anchor": "3 hal ini", "gain": 0.4}
+      ],
+      "props": {
+        "kicker": "GOOGLE VS AI",
+        "titleTop": "3 HAL YANG",
+        "titleMid": "GOOGLE",
+        "titleBottom": "MASIH MENANG",
+        "panelLeft": "GOOGLE",
+        "panelRight": "AI",
+        "badge": "SPLIT SCREEN"
+      }
+    },
+    {
+      "id": "gva_news",
+      "component": "GvaNews",
+      "narration": "Pertama, berita terkini. AI bisa ketinggalan berita seminggu. Google detik ini juga.",
+      "cues": [
+        {"id": "berita", "phrase": "Pertama, berita terkini"},
+        {"id": "seminggu", "phrase": "ketinggalan berita seminggu"},
+        {"id": "detik", "phrase": "Google detik ini juga"}
+      ],
+      "sfx": [
+        {"file": "ui_pop.wav", "at": 0.0, "gain": 0.35},
+        {"file": "typing_fast.wav", "anchor": "ketinggalan berita seminggu", "gain": 0.3}
+      ],
+      "props": {
+        "kicker": "HAL 01",
+        "title": "BERITA TERKINI",
+        "staleLabel": "AI",
+        "staleValue": "7 HARI LALU",
+        "liveLabel": "GOOGLE",
+        "liveValue": "DETIK INI",
+        "verdict": "AI KETINGGALAN"
+      }
+    },
+    {
+      "id": "gva_price",
+      "component": "GvaPrice",
+      "narration": "Kedua, harga dan ketersediaan. Harga tiket, stok barang, hotel. Semua berubah tiap menit.",
+      "cues": [
+        {"id": "harga", "phrase": "Kedua, harga dan ketersediaan"},
+        {"id": "tiket", "phrase": "Harga tiket"},
+        {"id": "berubah", "phrase": "Semua berubah tiap menit"}
+      ],
+      "sfx": [
+        {"file": "card_snap_1.wav", "at": 0.0, "gain": 0.35},
+        {"file": "card_snap_2.wav", "anchor": "Harga tiket", "gain": 0.35},
+        {"file": "ui_pop.wav", "anchor": "Semua berubah tiap menit", "gain": 0.3}
+      ],
+      "props": {
+        "kicker": "HAL 02",
+        "title": "HARGA & STOK",
+        "cards": ["TIKET", "STOK", "HOTEL"],
+        "counterLabel": "BERUBAH TIAP MENIT",
+        "verdict": "DATA HARUS LIVE"
+      }
+    },
+    {
+      "id": "gva_tools",
+      "component": "GvaTools",
+      "narration": "AI nggak tahu harga hari ini, kecuali kamu kasih alat.",
+      "cues": [
+        {"id": "tahu", "phrase": "nggak tahu harga hari ini"},
+        {"id": "alat", "phrase": "kecuali kamu kasih alat"}
+      ],
+      "sfx": [
+        {"file": "glitch_error_soft.wav", "at": 0.0, "gain": 0.4},
+        {"file": "success_chime.wav", "anchor": "kecuali kamu kasih alat", "gain": 0.35}
+      ],
+      "props": {
+        "kicker": "TANPA ALAT",
+        "title": "AI BUTA HARGA",
+        "offLabel": "TANPA TOOL",
+        "offValue": "HARGA KEMARIN",
+        "onLabel": "DENGAN TOOL",
+        "onValue": "HARGA HARI INI",
+        "verdict": "KASIH ALAT, BARU AKURAT"
+      }
+    },
+    {
+      "id": "gva_source",
+      "component": "GvaSource",
+      "narration": "Ketiga, sumber yang bisa diklik. AI bisa ngarang link. Google kasih halaman aslinya.",
+      "cues": [
+        {"id": "sumber", "phrase": "Ketiga, sumber yang bisa diklik"},
+        {"id": "ngarang", "phrase": "AI bisa ngarang link"},
+        {"id": "halaman", "phrase": "Google kasih halaman aslinya"}
+      ],
+      "sfx": [
+        {"file": "card_snap_3.wav", "at": 0.0, "gain": 0.35},
+        {"file": "glitch_error_soft.wav", "anchor": "AI bisa ngarang link", "gain": 0.4},
+        {"file": "success_chime.wav", "anchor": "Google kasih halaman aslinya", "gain": 0.4}
+      ],
+      "props": {
+        "kicker": "HAL 03",
+        "title": "SUMBER BISA DIKLIK",
+        "fakeLabel": "AI",
+        "fakeValue": "LINK PALSU",
+        "realLabel": "GOOGLE",
+        "realValue": "HALAMAN ASLI",
+        "verdict": "CEK SUMBERNYA"
+      }
+    },
+    {
+      "id": "gva_outro",
+      "component": "GvaOutro",
+      "narration": "Jadi, pakai AI untuk mikir. Pakai Google untuk cek fakta. Simpan panduan ini sebelum pakai AI lagi.",
+      "cues": [
+        {"id": "mikir", "phrase": "pakai AI untuk mikir"},
+        {"id": "fakta", "phrase": "Google untuk cek fakta"},
+        {"id": "simpan", "phrase": "Simpan panduan ini"}
+      ],
+      "sfx": [
+        {"file": "success_chime.wav", "anchor": "pakai AI untuk mikir", "gain": 0.4},
+        {"file": "ui_pop.wav", "anchor": "Simpan panduan ini", "gain": 0.45}
+      ],
+      "props": {
+        "kicker": "PANDUAN CEPAT",
+        "titleTop": "AI UNTUK MIKIR",
+        "titleBottom": "GOOGLE UNTUK CEK FAKTA",
+        "cta": "SIMPAN SEBELUM PAKAI AI LAGI",
+        "brand": "EXELYN AI"
+      }
+    }
+  ]
+}
