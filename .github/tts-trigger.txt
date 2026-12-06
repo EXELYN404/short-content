@@ -1,1 +1,1 @@
-# Rebuild: TTS says "Ekselin", captions keep EXELYN (2026-12-06T09:15Z)
+# Build: offline AI on a potato laptop (2026-12-06T09:58Z)

@@ -23,6 +23,7 @@ import {VibeOutro} from './scenes/VibeOutro';
 import {CvaHook, CvaTask, CvaChatbot, CvaAgent, CvaHands, CvaLoop, CvaDecision, CvaReveal, CvaOutro} from './scenes/CvaScenes';
 import {GvaHook, GvaNews, GvaPrice, GvaTools, GvaSource, GvaOutro} from './scenes/GvaScenes';
 import {SketchHook, SketchSketch, SketchUpload, SketchBuild, SketchPreview, SketchInteract, SketchPayoff, SketchCTA} from './scenes/SketchScenes';
+import {OfflineHook, OfflineInstall, OfflineModel, OfflineRun, OfflinePerks, OfflineCTA} from './scenes/OfflineScenes';
 import {VersusHook} from './scenes/VersusHook';
 import {VersusPosition} from './scenes/VersusPosition';
 import {VersusFeatures} from './scenes/VersusFeatures';
@@ -130,6 +131,18 @@ export const SceneRenderer: React.FC<{scene: SceneData; hasLogo?: boolean}> = ({
       return <SketchPayoff scene={scene} />;
     case 'SketchCTA':
       return <SketchCTA scene={scene} />;
+    case 'OfflineHook':
+      return <OfflineHook scene={scene} />;
+    case 'OfflineInstall':
+      return <OfflineInstall scene={scene} />;
+    case 'OfflineModel':
+      return <OfflineModel scene={scene} />;
+    case 'OfflineRun':
+      return <OfflineRun scene={scene} />;
+    case 'OfflinePerks':
+      return <OfflinePerks scene={scene} />;
+    case 'OfflineCTA':
+      return <OfflineCTA scene={scene} />;
     default:
       return null;
   }

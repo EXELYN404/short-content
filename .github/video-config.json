@@ -1,7 +1,7 @@
 {
-  "slug": "exelyn_sketch_to_app",
-  "title": "Coretan Kertas Ini Jadi Aplikasi Beneran",
-  "script": "input/sketch_to_app_script.txt",
-  "storyboard": "input/sketch_to_app_storyboard.json",
-  "tts_script": "input/sketch_to_app_tts.txt"
+  "slug": "exelyn_offline_ai",
+  "title": "AI Pintar Offline di Laptop Kentang",
+  "script": "input/offline_ai_script.txt",
+  "storyboard": "input/offline_ai_storyboard.json",
+  "tts_script": "input/offline_ai_tts.txt"
 }

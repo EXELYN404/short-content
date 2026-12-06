@@ -1,0 +1,322 @@
+{
+  "meta": {
+    "title": "AI Pintar Offline di Laptop Kentang",
+    "slug": "exelyn_offline_ai",
+    "fps": 60,
+    "width": 1080,
+    "height": 1920,
+    "audioMode": "master",
+    "ttsScript": "input/offline_ai_tts.txt",
+    "tailSeconds": 1.2,
+    "bgmVolume": 0.3,
+    "bgmFadeOutSeconds": 2.0,
+    "voice": "f5-tts:Eempostor/F5-TTS-INDO-FINETUNE-V2",
+    "rate": "1.05x",
+    "pitch": "reference"
+  },
+  "scenes": [
+    {
+      "id": "of_hook",
+      "component": "OfflineHook",
+      "narration": "AI pintar nggak harus langganan mahal, dan nggak butuh internet. Lihat, Wi-Fi aku matiin. Tapi AI-nya tetap jalan.",
+      "cues": [
+        {
+          "id": "mahal",
+          "phrase": "langganan mahal"
+        },
+        {
+          "id": "wifi",
+          "phrase": "Wi-Fi aku matiin"
+        },
+        {
+          "id": "jalan",
+          "phrase": "tetap jalan"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Wi-Fi aku matiin",
+          "gain": 0.3
+        },
+        {
+          "file": "glitch_error_soft.wav",
+          "anchor": "Wi-Fi aku matiin",
+          "gain": 0.2
+        },
+        {
+          "file": "ui_pop.wav",
+          "anchor": "tetap jalan",
+          "gain": 0.3
+        }
+      ],
+      "props": {
+        "kicker": "EKSPERIMEN OFFLINE",
+        "title": "AI OFFLINE",
+        "titleBottom": "DI LAPTOP KENTANG",
+        "toggleLabel": "WI-FI",
+        "offLabel": "NO INTERNET",
+        "prompt": "Bikin fungsi Python buat hapus duplikat",
+        "verdict": "TANPA INTERNET"
+      }
+    },
+    {
+      "id": "of_install",
+      "component": "OfflineInstall",
+      "narration": "Caranya, install Ollama atau LM Studio. Dua-duanya gratis, ringan, jalan di Windows dan Mac.",
+      "cues": [
+        {
+          "id": "ollama",
+          "phrase": "install Ollama"
+        },
+        {
+          "id": "lm",
+          "phrase": "LM Studio"
+        },
+        {
+          "id": "os",
+          "phrase": "Windows dan Mac"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "at": 0.0,
+          "gain": 0.3
+        },
+        {
+          "file": "card_snap_1.wav",
+          "anchor": "LM Studio",
+          "gain": 0.28
+        }
+      ],
+      "props": {
+        "kicker": "LANGKAH 1",
+        "title": "INSTALL APLIKASINYA",
+        "apps": [
+          {
+            "name": "Ollama",
+            "tag": "TERMINAL",
+            "size": "120 MB",
+            "note": "ringan, cepat"
+          },
+          {
+            "name": "LM Studio",
+            "tag": "GUI",
+            "size": "350 MB",
+            "note": "tanpa terminal"
+          }
+        ],
+        "badges": [
+          "GRATIS",
+          "WINDOWS",
+          "MAC"
+        ],
+        "verdict": "2 PILIHAN"
+      }
+    },
+    {
+      "id": "of_model",
+      "component": "OfflineModel",
+      "narration": "Habis itu, unduh model kecil kayak Qwen 2.5 tiga B atau Gemma 2 dua B. Ukurannya cuma dua sampai empat giga, aman buat RAM delapan giga, tanpa kartu grafis mahal.",
+      "cues": [
+        {
+          "id": "qwen",
+          "phrase": "Qwen 2.5 tiga B"
+        },
+        {
+          "id": "ukuran",
+          "phrase": "dua sampai empat giga"
+        },
+        {
+          "id": "ram",
+          "phrase": "RAM delapan giga"
+        },
+        {
+          "id": "gpu",
+          "phrase": "tanpa kartu grafis"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "card_snap_2.wav",
+          "anchor": "Qwen 2.5 tiga B",
+          "gain": 0.28
+        },
+        {
+          "file": "ui_pop.wav",
+          "anchor": "RAM delapan giga",
+          "gain": 0.3
+        }
+      ],
+      "props": {
+        "kicker": "LANGKAH 2",
+        "title": "PILIH MODEL KECIL",
+        "models": [
+          {
+            "name": "Qwen 2.5 3B",
+            "size": "1,9 GB",
+            "bar": 0.42
+          },
+          {
+            "name": "Gemma 2 2B",
+            "size": "1,6 GB",
+            "bar": 0.36
+          },
+          {
+            "name": "Llama 3.2 3B",
+            "size": "2,0 GB",
+            "bar": 0.45
+          }
+        ],
+        "ramLabel": "RAM 8 GB",
+        "ramValue": "AMAN",
+        "gpuLabel": "TANPA GPU",
+        "verdict": "RINGAN"
+      }
+    },
+    {
+      "id": "of_run",
+      "component": "OfflineRun",
+      "narration": "Sekarang, Wi-Fi masih mati. Aku minta dia nulis kode Python, dan jawabannya langsung jadi. Bisa juga buat nulis caption atau ngerangkum PDF.",
+      "cues": [
+        {
+          "id": "offline",
+          "phrase": "Wi-Fi masih mati"
+        },
+        {
+          "id": "kode",
+          "phrase": "nulis kode Python"
+        },
+        {
+          "id": "jadi",
+          "phrase": "jawabannya langsung jadi"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "typing_fast.wav",
+          "at": 0.0,
+          "gain": 0.26
+        },
+        {
+          "file": "typing_fast.wav",
+          "anchor": "nulis kode Python",
+          "gain": 0.24
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "jawabannya langsung jadi",
+          "gain": 0.3
+        }
+      ],
+      "props": {
+        "kicker": "LANGKAH 3",
+        "title": "UJI COBA OFFLINE",
+        "command": "ollama run qwen2.5:3b",
+        "prompt": "buatkan fungsi python hapus duplikat",
+        "lines": [
+          "def unik(data):",
+          "    hasil = []",
+          "    for x in data:",
+          "        if x not in hasil:",
+          "            hasil.append(x)",
+          "    return hasil"
+        ],
+        "offLabel": "WI-FI OFF",
+        "verdict": "JALAN"
+      }
+    },
+    {
+      "id": "of_perks",
+      "component": "OfflinePerks",
+      "narration": "Gratis selamanya, tanpa kuota, dan datamu nggak keluar dari laptop.",
+      "cues": [
+        {
+          "id": "gratis",
+          "phrase": "Gratis selamanya"
+        },
+        {
+          "id": "kuota",
+          "phrase": "tanpa kuota"
+        },
+        {
+          "id": "data",
+          "phrase": "datamu nggak keluar"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "card_snap_3.wav",
+          "at": 0.0,
+          "gain": 0.28
+        },
+        {
+          "file": "ui_pop.wav",
+          "anchor": "tanpa kuota",
+          "gain": 0.28
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "datamu nggak keluar",
+          "gain": 0.28
+        }
+      ],
+      "props": {
+        "kicker": "UNTUNGNYA",
+        "title": "GRATIS SELAMANYA",
+        "perks": [
+          {
+            "label": "GRATIS",
+            "note": "tanpa langganan"
+          },
+          {
+            "label": "TANPA KUOTA",
+            "note": "offline total"
+          },
+          {
+            "label": "DATA AMAN",
+            "note": "di laptop sendiri"
+          }
+        ],
+        "counter": "Rp0",
+        "counterLabel": "BIAYA BULANAN",
+        "verdict": "0 RUPIAH"
+      }
+    },
+    {
+      "id": "of_cta",
+      "component": "OfflineCTA",
+      "narration": "Simpan video ini buat dicoba nanti. Subscribe EXELYN buat trik AI berikutnya.",
+      "cues": [
+        {
+          "id": "simpan",
+          "phrase": "Simpan video ini"
+        },
+        {
+          "id": "sub",
+          "phrase": "Subscribe EXELYN"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Simpan video ini",
+          "gain": 0.28
+        },
+        {
+          "file": "brand_whoosh.wav",
+          "anchor": "Subscribe EXELYN",
+          "gain": 0.28
+        }
+      ],
+      "props": {
+        "brand": "EXELYN",
+        "tagline": "AI & CODING MADE SIMPLE",
+        "headline": "SIMPAN VIDEO INI",
+        "saveLabel": "SIMPAN",
+        "subscribeLabel": "SUBSCRIBE"
+      }
+    }
+  ]
+}
