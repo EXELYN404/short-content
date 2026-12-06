@@ -88,3 +88,20 @@ Status: `ide` → `brief` → `render` → `terbit`.
 3. **#44 Empat AI satu soal** — paling dicari, bisa jadi seri.
 4. **#1 AI vs UTBK** — retensi tinggi, format ujian.
 5. **#32 Deteksi penipuan** — paling berguna, gampang disimpan.
+
+## Batch 6 — Produksi konten dan kerja kantor
+
+| # | Judul | Hook | Status |
+|---|---|---|---|
+| 54 | Video ini dibuat AI | "Video ini 100% dibuat AI. Ini prosesnya dari naskah sampai render." | ide |
+| 55 | Thumbnail AI vs saya | "Dua thumbnail. Satu buatan saya, satu buatan AI. Yang AI menang." | ide |
+| 56 | Transkrip podcast 1 jam | "Podcast satu jam jadi transkrip dalam 20 detik. Saya cek salahnya." | ide |
+| 57 | Balas komentar toxic | "Saya suruh AI balas komentar paling kasar di video saya." | ide |
+| 58 | 30 judul clickbait | "AI bikin 30 judul. Cuma satu yang berani saya pakai." | ide |
+| 59 | Excel jadi dashboard | "Saya kasih file Excel berantakan. AI bikin dashboard dalam 5 menit." | ide |
+| 60 | Suara saya bahasa Inggris | "Video saya diterjemahkan ke Inggris, tapi suaranya tetap suara saya." | ide |
+| 61 | Notulen rapat | "Rapat 45 menit. AI bikin notulen dan daftar tugas dalam 1 menit." | ide |
+| 62 | Soal ujian dari PDF | "Saya kasih materi 80 halaman. AI bikin 20 soal, saya koreksi." | ide |
+| 63 | CS toko online | "AI jawab 100 chat pembeli. Satu jawabannya bikin saya rugi." | ide |
+| 64 | Itinerary liburan | "Budget 2 juta, 3 hari. AI bikin rencananya, saya cek harganya." | ide |
+| 65 | Musik bebas royalti | "Saya minta AI bikin musik untuk video ini. Tidak ada copyright." | ide |
