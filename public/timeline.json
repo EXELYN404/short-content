@@ -1,10 +1,10 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 36.361,
-  "totalDuration": 37.561,
+  "duration": 36.307,
+  "totalDuration": 37.507,
   "fps": 60,
-  "totalFrames": 2254,
+  "totalFrames": 2250,
   "bgmVolume": 0.26,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
@@ -211,26 +211,26 @@
       "id": "repo_cta",
       "component": "MemoryCTA",
       "start": 31.37,
-      "end": 37.561,
+      "end": 37.507,
       "startFrame": 1882,
-      "endFrame": 2254,
+      "endFrame": 2250,
       "cues": {
         "save": {
           "start": 31.42,
-          "end": 32.64,
+          "end": 33.02,
           "startFrame": 1885,
-          "endFrame": 1958
+          "endFrame": 1981
         },
         "follow": {
-          "start": 32.64,
-          "end": 37.561,
-          "startFrame": 1958,
-          "endFrame": 2254
+          "start": 33.02,
+          "end": 37.507,
+          "startFrame": 1981,
+          "endFrame": 2250
         }
       },
       "props": {
         "headline": "SIMPAN VIDEO INI",
-        "sub": "REPO VIRAL BERIKUTNYA",
+        "sub": "INFO MENARIK LAINNYA",
         "save": "SIMPAN",
         "subscribe": "SUBSCRIBE"
       }
@@ -365,7 +365,7 @@
     },
     {
       "file": "transition_whoosh.wav",
-      "time": 30.9,
+      "time": 30.92,
       "gain": 0.16,
       "scene": "repo_facts"
     },
@@ -377,7 +377,7 @@
     },
     {
       "file": "success_chime.wav",
-      "time": 32.64,
+      "time": 33.02,
       "gain": 0.22,
       "scene": "repo_cta"
     }
