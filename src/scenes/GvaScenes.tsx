@@ -404,7 +404,7 @@ export const GvaNews: React.FC<{scene: SceneData}> = ({scene}) => {
   const detik = localCue(scene, 'detik', 190);
 
   const stamp = pop(frame, seminggu, fps, 11, 200);
-  const live = pop(frame, detik, fps, 12, 160);
+  const live = pop(frame, berita + 16, fps, 14, 130);
   const staleShift = (1 - stamp) * -60;
 
   return (
@@ -1000,7 +1000,7 @@ export const GvaSource: React.FC<{scene: SceneData}> = ({scene}) => {
   const glitchOn = frame > ngarang && frame < ngarang + 34;
   const jitter = glitchOn ? (seeded(frame) - 0.5) * 16 : 0;
   const stamp = pop(frame, ngarang + 18, fps, 10, 220);
-  const realIn = pop(frame, halaman, fps, 13, 150);
+  const realIn = pop(frame, sumber + 16, fps, 14, 130);
   const click = pop(frame, halaman + 20, fps, 16, 180);
 
   return (
