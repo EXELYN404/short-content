@@ -1,12 +1,16 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Background} from '../components/Background';
-import {GlassCard} from '../components/GlassCard';
 import {SceneFrame} from '../components/SceneFrame';
 import {ArrowIcon, CheckIcon, Cursor, Kicker, SparkleIcon, TypingDots} from '../components/ui';
 import {localCue} from '../lib';
-import {COLORS, FONT, FONT_BODY, FONT_MONO} from '../theme';
+import {COLORS, FONT, FONT_BODY, FONT_MONO, STYLE, glassStyle} from '../theme';
 import {SceneData} from '../types';
+
+
+const Panel: React.FC<{style?: React.CSSProperties; children: React.ReactNode}> = ({style, children}) => (
+  <div style={{...glassStyle, borderRadius: STYLE.radii.card, position: 'relative', overflow: 'hidden', ...style}}>{children}</div>
+);
 
 const CLAMP = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
@@ -73,7 +77,7 @@ export const OfflineHook: React.FC<{scene: SceneData}> = ({scene}) => {
             <div style={{fontFamily: FONT, fontSize: 96, fontWeight: 900, letterSpacing: -2, color: COLORS.ink}}>{p.title}</div>
             <div style={{fontFamily: FONT, fontSize: 62, fontWeight: 900, letterSpacing: -1, color: COLORS.accent}}>{p.titleBottom}</div>
           </div>
-          <GlassCard style={{marginTop: 30, width: 840, padding: 24, flexShrink: 0}} intensity={0.26}>
+          <Panel style={{marginTop: 30, width: 840, padding: 24, flexShrink: 0}}>
             <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
               <div style={{display: 'flex', alignItems: 'center', gap: 16}}>
                 <WifiIcon size={46} off={off} color={off ? COLORS.danger : COLORS.ink} />
@@ -100,7 +104,7 @@ export const OfflineHook: React.FC<{scene: SceneData}> = ({scene}) => {
                 </div>
               )}
             </div>
-          </GlassCard>
+          </Panel>
           <div style={{marginTop: 26, opacity: fade(frame, jalan, jalan + 12)}}>
             <Badge tone="success">{p.verdict}</Badge>
           </div>
@@ -131,7 +135,7 @@ export const OfflineInstall: React.FC<{scene: SceneData}> = ({scene}) => {
             {p.apps.map((app, i) => {
               const enter = i === 0 ? a : b;
               return (
-                <GlassCard key={app.name} style={{width: 400, padding: 26, flexShrink: 0, transform: `scale(${0.88 + enter * 0.12}) translateY(${(1 - enter) * 40}px)`, opacity: Math.min(1, enter * 1.4)}} intensity={0.3}>
+                <Panel key={app.name} style={{width: 400, padding: 26, flexShrink: 0, transform: `scale(${0.88 + enter * 0.12}) translateY(${(1 - enter) * 40}px)`, opacity: Math.min(1, enter * 1.4)}}>
                   <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
                     <span style={{fontFamily: FONT, fontSize: 38, fontWeight: 800, color: COLORS.ink}}>{app.name}</span>
                     <Badge>{app.tag}</Badge>
@@ -148,7 +152,7 @@ export const OfflineInstall: React.FC<{scene: SceneData}> = ({scene}) => {
                       <Cursor size={40} />
                     </div>
                   ) : null}
-                </GlassCard>
+                </Panel>
               );
             })}
           </div>
@@ -178,7 +182,7 @@ export const OfflineModel: React.FC<{scene: SceneData}> = ({scene}) => {
         <div style={{height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 320}}>
           <Kicker>{p.kicker}</Kicker>
           <div style={{marginTop: 18, fontFamily: FONT, fontSize: 82, fontWeight: 900, letterSpacing: -1.5, color: COLORS.ink}}>{p.title}</div>
-          <GlassCard style={{marginTop: 34, width: 860, padding: 28, flexShrink: 0}} intensity={0.24}>
+          <Panel style={{marginTop: 34, width: 860, padding: 28, flexShrink: 0}}>
             {p.models.map((model, i) => {
               const enter = pop(frame, qwen + i * 10, fps, 14, 160);
               const grow = fade(frame, ukuran + i * 6, ukuran + 30 + i * 6);
@@ -200,7 +204,7 @@ export const OfflineModel: React.FC<{scene: SceneData}> = ({scene}) => {
               </Badge>
               <Badge style={{opacity: fade(frame, gpu, gpu + 12)}}>{p.gpuLabel}</Badge>
             </div>
-          </GlassCard>
+          </Panel>
           <div style={{marginTop: 28, opacity: fade(frame, gpu + 10, gpu + 22)}}>
             <Badge tone="success">{p.verdict}</Badge>
           </div>
@@ -228,7 +232,7 @@ export const OfflineRun: React.FC<{scene: SceneData}> = ({scene}) => {
         <div style={{height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 320}}>
           <Kicker>{p.kicker}</Kicker>
           <div style={{marginTop: 18, fontFamily: FONT, fontSize: 82, fontWeight: 900, letterSpacing: -1.5, color: COLORS.ink}}>{p.title}</div>
-          <GlassCard style={{marginTop: 34, width: 880, padding: 0, overflow: 'hidden', flexShrink: 0}} intensity={0.22}>
+          <Panel style={{marginTop: 34, width: 880, padding: 0, overflow: 'hidden', flexShrink: 0}}>
             <div style={{display: 'flex', alignItems: 'center', gap: 12, padding: '16px 22px', borderBottom: '1px solid rgba(255,255,255,0.08)'}}>
               <span style={{width: 12, height: 12, borderRadius: 6, background: 'rgba(255,255,255,0.22)'}} />
               <span style={{width: 12, height: 12, borderRadius: 6, background: 'rgba(255,255,255,0.16)'}} />
@@ -251,7 +255,7 @@ export const OfflineRun: React.FC<{scene: SceneData}> = ({scene}) => {
                 ))}
               </div>
             </div>
-          </GlassCard>
+          </Panel>
           <div style={{marginTop: 26, display: 'flex', gap: 14, alignItems: 'center', transform: `scale(${0.9 + ok * 0.1})`, opacity: fade(frame, jadi, jadi + 12)}}>
             <CheckIcon size={30} />
             <span style={{fontFamily: FONT, fontSize: 30, fontWeight: 800, color: COLORS.success}}>{p.verdict}</span>
@@ -281,7 +285,7 @@ export const OfflinePerks: React.FC<{scene: SceneData}> = ({scene}) => {
             {p.perks.map((perk, i) => {
               const enter = pop(frame, stamps[i], fps, 12, 200);
               return (
-                <GlassCard key={perk.label} style={{padding: '24px 28px', display: 'flex', alignItems: 'center', gap: 20, transform: `scale(${0.94 + enter * 0.06})`, opacity: Math.min(1, enter * 1.6)}} intensity={0.26}>
+                <Panel key={perk.label} style={{padding: '24px 28px', display: 'flex', alignItems: 'center', gap: 20, transform: `scale(${0.94 + enter * 0.06})`, opacity: Math.min(1, enter * 1.6)}}>
                   <div style={{width: 54, height: 54, borderRadius: 16, background: 'rgba(74,222,128,0.14)', border: '1px solid rgba(74,222,128,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
                     <CheckIcon size={30} />
                   </div>
@@ -289,7 +293,7 @@ export const OfflinePerks: React.FC<{scene: SceneData}> = ({scene}) => {
                     <div style={{fontFamily: FONT, fontSize: 34, fontWeight: 800, color: COLORS.ink}}>{perk.label}</div>
                     <div style={{fontFamily: FONT_BODY, fontSize: 22, color: COLORS.muted}}>{perk.note}</div>
                   </div>
-                </GlassCard>
+                </Panel>
               );
             })}
           </div>
