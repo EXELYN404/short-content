@@ -1,7 +1,7 @@
 {
-  "slug": "exelyn_ai_memory",
-  "title": "Kenapa AI Lupa Semua yang Kamu Bilang",
-  "script": "input/ai_memory_script.txt",
-  "storyboard": "input/ai_memory_storyboard.json",
-  "tts_script": "input/ai_memory_tts.txt"
+  "slug": "exelyn_openui",
+  "title": "Repo viral: OpenUI",
+  "script": "input/openui_script.txt",
+  "storyboard": "input/openui_storyboard.json",
+  "tts_script": "input/openui_tts.txt"
 }

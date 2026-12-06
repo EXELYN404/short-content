@@ -1,0 +1,344 @@
+{
+  "meta": {
+    "title": "Repo viral: OpenUI",
+    "slug": "exelyn_openui",
+    "fps": 60,
+    "width": 1080,
+    "height": 1920,
+    "audioMode": "master",
+    "ttsScript": "input/openui_tts.txt",
+    "tailSeconds": 1.2,
+    "bgmVolume": 0.26,
+    "bgmFadeOutSeconds": 2.0,
+    "voice": "f5-tts:Eempostor/F5-TTS-INDO-FINETUNE-V2",
+    "rate": "1.05x",
+    "pitch": "reference"
+  },
+  "scenes": [
+    {
+      "id": "repo_hook",
+      "component": "RepoHook",
+      "narration": "Repo ini naik seribu bintang dalam satu hari. Namanya OpenUI.",
+      "cues": [
+        {
+          "id": "stars",
+          "phrase": "seribu bintang"
+        },
+        {
+          "id": "name",
+          "phrase": "Namanya OpenUI"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Repo ini",
+          "gain": 0.22
+        },
+        {
+          "file": "riser_short.wav",
+          "anchor": "seribu bintang",
+          "gain": 0.18
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "Namanya OpenUI",
+          "gain": 0.22
+        },
+        {
+          "file": "transition_whoosh.wav",
+          "anchor": "OpenUI",
+          "gain": 0.16
+        }
+      ],
+      "props": {
+        "repo": "thesysdev / openui",
+        "desc": "Open Standard for Generative UI",
+        "stars": "bintang",
+        "today": "+1.055 hari ini",
+        "badge": "TRENDING #2 HARI INI"
+      }
+    },
+    {
+      "id": "repo_problem",
+      "component": "RepoProblem",
+      "narration": "Biasanya AI menjawab dengan teks panjang. OpenUI membalik itu. AI langsung mengirim tampilan: tombol, tabel, grafik.",
+      "cues": [
+        {
+          "id": "text",
+          "phrase": "teks panjang"
+        },
+        {
+          "id": "flip",
+          "phrase": "membalik itu"
+        },
+        {
+          "id": "ui",
+          "phrase": "tombol, tabel, grafik"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_tick.wav",
+          "anchor": "teks panjang",
+          "gain": 0.16
+        },
+        {
+          "file": "sub_drop.wav",
+          "anchor": "membalik itu",
+          "gain": 0.22
+        },
+        {
+          "file": "ui_pop.wav",
+          "anchor": "tombol",
+          "gain": 0.2
+        },
+        {
+          "file": "ui_tick.wav",
+          "anchor": "tabel",
+          "gain": 0.18
+        },
+        {
+          "file": "ui_tick.wav",
+          "anchor": "grafik",
+          "gain": 0.18
+        }
+      ],
+      "props": {
+        "leftTitle": "AI BIASA",
+        "rightTitle": "OPENUI",
+        "ui": [
+          "TOMBOL",
+          "TABEL",
+          "GRAFIK",
+          "FORM",
+          "KARTU"
+        ]
+      }
+    },
+    {
+      "id": "repo_pipeline",
+      "component": "RepoPipeline",
+      "narration": "Caranya, AI menulis satu bahasa ringkas, lalu aplikasi mengubahnya jadi komponen React, Vue, Svelte, atau Angular. Token yang dipakai sampai enam puluh tujuh persen lebih hemat dibanding JSON.",
+      "cues": [
+        {
+          "id": "lang",
+          "phrase": "bahasa ringkas"
+        },
+        {
+          "id": "comp",
+          "phrase": "jadi komponen"
+        },
+        {
+          "id": "fw",
+          "phrase": "React, Vue"
+        },
+        {
+          "id": "save",
+          "phrase": "lebih hemat"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "bahasa ringkas",
+          "gain": 0.22
+        },
+        {
+          "file": "card_snap_1.wav",
+          "anchor": "jadi komponen",
+          "gain": 0.2
+        },
+        {
+          "file": "ui_tick.wav",
+          "anchor": "React, Vue",
+          "gain": 0.16
+        },
+        {
+          "file": "riser_short.wav",
+          "anchor": "lebih hemat",
+          "gain": 0.2
+        },
+        {
+          "file": "transition_whoosh.wav",
+          "anchor": "dibanding JSON",
+          "gain": 0.16
+        }
+      ],
+      "props": {
+        "steps": [
+          "AI menulis OpenUI Lang",
+          "Aplikasi mengubahnya jadi komponen",
+          "Tampil langsung di layar"
+        ],
+        "frameworks": [
+          "REACT",
+          "VUE",
+          "SVELTE",
+          "ANGULAR"
+        ],
+        "saving": "67% LEBIH HEMAT TOKEN"
+      }
+    },
+    {
+      "id": "repo_demo",
+      "component": "RepoDemo",
+      "narration": "Artinya, chatbot kamu bisa berhenti jadi dinding teks. Kamu tanya harga, jawabannya tabel. Kamu minta jadwal, jawabannya kalender.",
+      "cues": [
+        {
+          "id": "wall",
+          "phrase": "dinding teks"
+        },
+        {
+          "id": "price",
+          "phrase": "tanya harga"
+        },
+        {
+          "id": "table",
+          "phrase": "jawabannya tabel"
+        },
+        {
+          "id": "cal",
+          "phrase": "jawabannya kalender"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "dinding teks",
+          "gain": 0.2
+        },
+        {
+          "file": "card_snap_2.wav",
+          "anchor": "jawabannya tabel",
+          "gain": 0.22
+        },
+        {
+          "file": "card_snap_3.wav",
+          "anchor": "jawabannya kalender",
+          "gain": 0.22
+        },
+        {
+          "file": "transition_whoosh.wav",
+          "anchor": "kalender",
+          "gain": 0.16
+        }
+      ],
+      "props": {
+        "q1": "Bandingkan 3 paket",
+        "table": [
+          {
+            "name": "Basic",
+            "price": "Rp 49rb"
+          },
+          {
+            "name": "Pro",
+            "price": "Rp 149rb"
+          },
+          {
+            "name": "Team",
+            "price": "Rp 399rb"
+          }
+        ],
+        "q2": "Jadwal saya",
+        "days": [
+          "SEN",
+          "SEL",
+          "RAB",
+          "KAM",
+          "JUM"
+        ]
+      }
+    },
+    {
+      "id": "repo_facts",
+      "component": "RepoFacts",
+      "narration": "Lisensinya MIT, gratis. Sudah delapan belas ribu bintang.",
+      "cues": [
+        {
+          "id": "mit",
+          "phrase": "Lisensinya MIT"
+        },
+        {
+          "id": "free",
+          "phrase": "gratis"
+        },
+        {
+          "id": "stars",
+          "phrase": "delapan belas ribu bintang"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Lisensinya MIT",
+          "gain": 0.22
+        },
+        {
+          "file": "ui_tick.wav",
+          "anchor": "gratis",
+          "gain": 0.16
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "delapan belas ribu bintang",
+          "gain": 0.24
+        },
+        {
+          "file": "transition_whoosh.wav",
+          "anchor": "bintang",
+          "gain": 0.16
+        }
+      ],
+      "props": {
+        "facts": [
+          {
+            "k": "Lisensi",
+            "v": "MIT, gratis"
+          },
+          {
+            "k": "Bintang",
+            "v": "18.860"
+          },
+          {
+            "k": "Naik hari ini",
+            "v": "+1.055"
+          }
+        ]
+      }
+    },
+    {
+      "id": "repo_cta",
+      "component": "MemoryCTA",
+      "narration": "Simpan video ini, dan ikuti Ekselin untuk repo viral berikutnya.",
+      "cues": [
+        {
+          "id": "save",
+          "phrase": "Simpan video ini"
+        },
+        {
+          "id": "follow",
+          "phrase": "ikuti Ekselin"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "brand_whoosh.wav",
+          "anchor": "Simpan video ini",
+          "gain": 0.26
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "ikuti Ekselin",
+          "gain": 0.22
+        }
+      ],
+      "props": {
+        "headline": "SIMPAN VIDEO INI",
+        "sub": "REPO VIRAL BERIKUTNYA",
+        "save": "SIMPAN",
+        "subscribe": "SUBSCRIBE"
+      }
+    }
+  ]
+}
