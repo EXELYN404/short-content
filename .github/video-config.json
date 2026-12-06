@@ -1,7 +1,7 @@
 {
-  "slug": "exelyn_ai_honesty",
-  "title": "Tes Kejujuran AI",
-  "script": "input/ai_honesty_script.txt",
-  "storyboard": "input/ai_honesty_storyboard.json",
-  "tts_script": "input/ai_honesty_tts.txt"
+  "slug": "exelyn_ai_memory",
+  "title": "Kenapa AI Lupa Semua yang Kamu Bilang",
+  "script": "input/ai_memory_script.txt",
+  "storyboard": "input/ai_memory_storyboard.json",
+  "tts_script": "input/ai_memory_tts.txt"
 }

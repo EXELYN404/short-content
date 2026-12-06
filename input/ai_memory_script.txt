@@ -1,0 +1,8 @@
+AI ini baru saja lupa siapa saya. Padahal kemarin kami ngobrol dua jam.
+Bukan karena AI-nya bodoh. Dia memang tidak punya ingatan. Setiap chat baru, dia mulai dari nol.
+Anggap AI seperti asisten baru. Ada tiga catatan yang harus kamu siapkan.
+Pertama, catatan harian. Ini obrolan yang sedang berjalan. Selama chat masih terbuka, dia ingat semuanya.
+Kedua, buku biodata. Satu file kecil berisi siapa kamu, pekerjaanmu, dan gaya bahasa yang kamu suka. Tempel di awal chat baru, dan AI langsung kenal kamu.
+Ketiga, arsip dokumen. Catatan lama yang bisa dia cari saat kamu tanya.
+Tiga catatan. Tidak perlu coding. Cukup satu file teks.
+Simpan video ini, dan ikuti EXELYN untuk cara berikutnya.

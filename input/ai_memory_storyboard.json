@@ -1,0 +1,310 @@
+{
+  "meta": {
+    "title": "Kenapa AI Lupa Semua yang Kamu Bilang",
+    "slug": "exelyn_ai_memory",
+    "fps": 60,
+    "width": 1080,
+    "height": 1920,
+    "audioMode": "master",
+    "ttsScript": "input/ai_memory_tts.txt",
+    "tailSeconds": 1.2,
+    "bgmVolume": 0.26,
+    "bgmFadeOutSeconds": 2.0,
+    "voice": "f5-tts:Eempostor/F5-TTS-INDO-FINETUNE-V2",
+    "rate": "1.05x",
+    "pitch": "reference"
+  },
+  "scenes": [
+    {
+      "id": "mem_hook",
+      "component": "MemoryHook",
+      "narration": "AI ini baru saja lupa siapa saya. Padahal kemarin kami ngobrol dua jam.",
+      "cues": [
+        {
+          "id": "ask",
+          "phrase": "lupa siapa saya"
+        },
+        {
+          "id": "answer",
+          "phrase": "Padahal kemarin"
+        },
+        {
+          "id": "stamp",
+          "phrase": "ngobrol dua jam"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "typing_fast.wav",
+          "anchor": "lupa siapa saya",
+          "gain": 0.22
+        },
+        {
+          "file": "ui_tick.wav",
+          "anchor": "Padahal kemarin",
+          "gain": 0.18
+        },
+        {
+          "file": "glitch_error_soft.wav",
+          "anchor": "ngobrol dua jam",
+          "gain": 0.28
+        },
+        {
+          "file": "transition_whoosh.wav",
+          "anchor": "dua jam",
+          "gain": 0.18
+        }
+      ],
+      "props": {
+        "question": "Kamu ingat proyek saya kemarin?",
+        "answer": "Saya tidak tahu siapa Anda. Mari kita mulai dari awal.",
+        "stamp": "AMNESIA"
+      }
+    },
+    {
+      "id": "mem_problem",
+      "component": "MemoryProblem",
+      "narration": "Bukan karena AI-nya bodoh. Dia memang tidak punya ingatan. Setiap chat baru, dia mulai dari nol.",
+      "cues": [
+        {
+          "id": "notdumb",
+          "phrase": "Bukan karena"
+        },
+        {
+          "id": "noMemory",
+          "phrase": "tidak punya ingatan"
+        },
+        {
+          "id": "zero",
+          "phrase": "mulai dari nol"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "sub_drop.wav",
+          "anchor": "tidak punya ingatan",
+          "gain": 0.24
+        },
+        {
+          "file": "ui_pop.wav",
+          "anchor": "mulai dari nol",
+          "gain": 0.2
+        },
+        {
+          "file": "transition_whoosh.wav",
+          "anchor": "dari nol",
+          "gain": 0.16
+        }
+      ],
+      "props": {
+        "lineA": "AI TIDAK BODOH.",
+        "lineB": "DIA TIDAK PUNYA INGATAN.",
+        "notes": [
+          {
+            "n": "01",
+            "title": "CATATAN HARIAN"
+          },
+          {
+            "n": "02",
+            "title": "BUKU BIODATA"
+          },
+          {
+            "n": "03",
+            "title": "ARSIP DOKUMEN"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mem_daily",
+      "component": "MemoryDaily",
+      "narration": "Pertama, catatan harian. Ini obrolan yang sedang berjalan. Selama chat masih terbuka, dia ingat semuanya.",
+      "cues": [
+        {
+          "id": "first",
+          "phrase": "Pertama, catatan harian"
+        },
+        {
+          "id": "link",
+          "phrase": "dia ingat semuanya"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Pertama, catatan harian",
+          "gain": 0.24
+        },
+        {
+          "file": "ui_tick.wav",
+          "anchor": "sedang berjalan",
+          "gain": 0.16
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "dia ingat semuanya",
+          "gain": 0.2
+        },
+        {
+          "file": "transition_whoosh.wav",
+          "anchor": "semuanya",
+          "gain": 0.16
+        }
+      ],
+      "props": {
+        "step": "1 CATATAN HARIAN",
+        "body": "Selama chat terbuka, konteks tetap nyambung.",
+        "messages": [
+          "Bikin fungsi hapus duplikat",
+          "Sudah, ini versinya",
+          "Tambah filter harga",
+          "Siap, sudah saya tambah"
+        ]
+      }
+    },
+    {
+      "id": "mem_profile",
+      "component": "MemoryProfile",
+      "narration": "Kedua, buku biodata. Satu file kecil berisi siapa kamu, pekerjaanmu, dan gaya bahasa yang kamu suka. Tempel di awal chat baru, dan AI langsung kenal kamu.",
+      "cues": [
+        {
+          "id": "second",
+          "phrase": "Kedua, buku biodata"
+        },
+        {
+          "id": "paste",
+          "phrase": "Tempel di awal chat baru"
+        },
+        {
+          "id": "reply",
+          "phrase": "langsung kenal kamu"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Kedua, buku biodata",
+          "gain": 0.24
+        },
+        {
+          "file": "paper_slide.wav",
+          "anchor": "Tempel di awal chat baru",
+          "gain": 0.22
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "langsung kenal kamu",
+          "gain": 0.24
+        },
+        {
+          "file": "transition_whoosh.wav",
+          "anchor": "kenal kamu",
+          "gain": 0.16
+        }
+      ],
+      "props": {
+        "step": "2 BUKU BIODATA",
+        "file": "profil.txt",
+        "lines": [
+          "nama: Rizky",
+          "kerja: penjual online",
+          "gaya: santai, singkat",
+          "aturan: jangan pakai istilah rumit"
+        ],
+        "reply": "Halo, Rizky. Lanjut proyek kemarin?"
+      }
+    },
+    {
+      "id": "mem_archive",
+      "component": "MemoryArchive",
+      "narration": "Ketiga, arsip dokumen. Catatan lama yang bisa dia cari saat kamu tanya.",
+      "cues": [
+        {
+          "id": "third",
+          "phrase": "Ketiga, arsip dokumen"
+        },
+        {
+          "id": "type",
+          "phrase": "bisa dia cari"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Ketiga, arsip dokumen",
+          "gain": 0.24
+        },
+        {
+          "file": "typing_fast.wav",
+          "anchor": "bisa dia cari",
+          "gain": 0.2
+        },
+        {
+          "file": "ui_tick.wav",
+          "anchor": "kamu tanya",
+          "gain": 0.16
+        },
+        {
+          "file": "transition_whoosh.wav",
+          "anchor": "tanya",
+          "gain": 0.16
+        }
+      ],
+      "props": {
+        "step": "3 ARSIP DOKUMEN",
+        "query": "proposal",
+        "files": [
+          "catatan-rapat.txt",
+          "proposal-2024.pdf",
+          "ide-konten.md"
+        ]
+      }
+    },
+    {
+      "id": "mem_cta",
+      "component": "MemoryCTA",
+      "narration": "Tiga catatan. Tidak perlu coding. Cukup satu file teks. Simpan video ini, dan ikuti EXELYN untuk cara berikutnya.",
+      "cues": [
+        {
+          "id": "three",
+          "phrase": "Tiga catatan"
+        },
+        {
+          "id": "nocode",
+          "phrase": "Tidak perlu coding"
+        },
+        {
+          "id": "save",
+          "phrase": "Simpan video ini"
+        },
+        {
+          "id": "follow",
+          "phrase": "ikuti EXELYN"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "riser_short.wav",
+          "anchor": "Tidak perlu coding",
+          "gain": 0.18
+        },
+        {
+          "file": "brand_whoosh.wav",
+          "anchor": "Simpan video ini",
+          "gain": 0.26
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "ikuti EXELYN",
+          "gain": 0.22
+        }
+      ],
+      "props": {
+        "headline": "SIMPAN VIDEO INI",
+        "sub": "CARA MEMBUAT AI INGAT",
+        "save": "SIMPAN",
+        "subscribe": "SUBSCRIBE"
+      }
+    }
+  ]
+}

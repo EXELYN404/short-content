@@ -23,6 +23,7 @@ import {VibeOutro} from './scenes/VibeOutro';
 import {CvaHook, CvaTask, CvaChatbot, CvaAgent, CvaHands, CvaLoop, CvaDecision, CvaReveal, CvaOutro} from './scenes/CvaScenes';
 import {GvaHook, GvaNews, GvaPrice, GvaTools, GvaSource, GvaOutro} from './scenes/GvaScenes';
 import {SketchHook, SketchSketch, SketchUpload, SketchBuild, SketchPreview, SketchInteract, SketchPayoff, SketchCTA} from './scenes/SketchScenes';
+import {MemoryHook, MemoryProblem, MemoryDaily, MemoryProfile, MemoryArchive, MemoryCTA} from './scenes/MemoryScenes';
 import {HonestyHook, HonestyTest1, HonestyWhy, HonestyTest2, HonestyRules, HonestyCTA} from './scenes/HonestyScenes';
 import {OfflineHook, OfflineInstall, OfflineModel, OfflineRun, OfflinePerks, OfflineCTA} from './scenes/OfflineScenes';
 import {VersusHook} from './scenes/VersusHook';
@@ -34,6 +35,18 @@ import {VersusOutro} from './scenes/VersusOutro';
 
 export const SceneRenderer: React.FC<{scene: SceneData; hasLogo?: boolean}> = ({scene, hasLogo = false}) => {
   switch (scene.component) {
+    case 'MemoryHook':
+      return <MemoryHook scene={scene} />;
+    case 'MemoryProblem':
+      return <MemoryProblem scene={scene} />;
+    case 'MemoryDaily':
+      return <MemoryDaily scene={scene} />;
+    case 'MemoryProfile':
+      return <MemoryProfile scene={scene} />;
+    case 'MemoryArchive':
+      return <MemoryArchive scene={scene} />;
+    case 'MemoryCTA':
+      return <MemoryCTA scene={scene} />;
     case 'HonestyHook':
       return <HonestyHook scene={scene} />;
     case 'HonestyTest1':
