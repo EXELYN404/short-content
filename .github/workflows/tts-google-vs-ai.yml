@@ -2,13 +2,23 @@ name: TTS Google vs AI
 
 on:
   workflow_dispatch:
+    inputs:
+      nfe_step:
+        description: F5 inference steps (higher = slower, cleaner)
+        default: '24'
+      speed:
+        description: Narration speed
+        default: '1.0'
   push:
     paths:
       - '.github/tts-trigger.txt'
 
+permissions:
+  contents: write
+
 concurrency:
   group: tts-google-vs-ai
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   narration:
@@ -52,8 +62,8 @@ jobs:
       - name: Generate narration
         env:
           OMP_NUM_THREADS: '4'
-          F5_NFE_STEP: '32'
-          F5_SPEED: '1.0'
+          F5_NFE_STEP: ${{ inputs.nfe_step || '24' }}
+          F5_SPEED: ${{ inputs.speed || '1.0' }}
           F5_MASTER_CHUNK_CHARS: '190'
           F5_MASTER_GAP: '0.22'
           WHISPER_MODEL: small
@@ -63,8 +73,8 @@ jobs:
             --storyboard input/google_vs_ai_storyboard.json \
             --ref-audio input/ref/ref_gen_windah.wav \
             --ref-text "Gila sih, kadang hidup tuh kayak roller coaster banget. One day lo ngerasa on top of the world, besoknya bisa overthinking sampai jam tiga pagi." \
-            --nfe-step 32 \
-            --speed 1.0 \
+            --nfe-step "$F5_NFE_STEP" \
+            --speed "$F5_SPEED" \
             --out public/voiceover.mp3
           python scripts/check_audio.py
 
@@ -83,3 +93,15 @@ jobs:
             public/captions.json
             public/timeline.json
             public/video-data.json
+
+      - name: Commit narration to branch
+        run: |
+          git config user.name "EXELYN AI"
+          git config user.email "exelynbooks@gmail.com"
+          git add -f public/voiceover.mp3 public/captions.json public/timeline.json public/video-data.json
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "chore(tts): add Google vs AI narration master"
+          git push
