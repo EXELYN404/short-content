@@ -92,6 +92,7 @@ const CaptionLine: React.FC<{line: Word[]; frame: number; fps: number}> = ({line
                 color: active ? '#08080a' : spoken ? '#ffffff' : 'rgba(255,255,255,0.45)',
                 opacity: active || spoken ? 1 : 0.45,
                 padding: active ? `${fontSize * 0.04}px ${fontSize * 0.2}px ${fontSize * 0.08}px` : '0 1px',
+                margin: active ? '0 6px' : '0',
                 borderRadius: fontSize * 0.14,
                 background: active ? 'rgba(248,250,252,0.94)' : 'transparent',
                 backdropFilter: active ? 'blur(16px)' : undefined,
