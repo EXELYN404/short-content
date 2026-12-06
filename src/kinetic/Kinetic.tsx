@@ -49,10 +49,10 @@ const useCamera = (dur: number, keywordAt: number, focus: {x: number; y: number}
   const punch = interpolate(f, [keywordAt, keywordAt + 20, keywordAt + 80], [0, 0.03, 0], {...clamp, easing: easeOut});
   const exit = interpolate(f, [dur - 16, dur], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)});
   return {
-    transform: `translate(${Math.sin(f / 74) * 7}px, ${Math.cos(f / 96) * 9}px) rotate(${Math.sin(f / 120) * 0.4}deg) scale(${push + punch})`,
+    transform: `translate(${Math.sin(f / 74) * 7}px, ${Math.cos(f / 96) * 9}px) rotate(${Math.sin(f / 120) * 0.4}deg) scale(${push + punch + exit * 0.05})`,
     transformOrigin: `${focus.x * 100}% ${focus.y * 100}%`,
-    filter: `blur(${exit * 9}px)`,
-    opacity: 1 - exit * 0.85,
+    filter: `blur(${exit * 5}px)`,
+    opacity: 1 - exit * 0.35,
   };
 };
 
