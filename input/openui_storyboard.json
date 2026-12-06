@@ -290,7 +290,7 @@
     {
       "id": "repo_cta",
       "component": "MemoryCTA",
-      "narration": "Simpan video ini, dan ikuti Ekselin untuk repo viral berikutnya.",
+      "narration": "Simpan video ini, dan ikuti Ekselin untuk info menarik lainnya.",
       "cues": [
         {
           "id": "save",
@@ -315,7 +315,7 @@
       ],
       "props": {
         "headline": "SIMPAN VIDEO INI",
-        "sub": "REPO VIRAL BERIKUTNYA",
+        "sub": "INFO MENARIK LAINNYA",
         "save": "SIMPAN",
         "subscribe": "SUBSCRIBE"
       }
