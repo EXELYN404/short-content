@@ -8,537 +8,562 @@
   "voice": "F5-TTS-INDO-FINETUNE-V2 (male casual reference)",
   "rate": "1.0x",
   "pitch": "reference",
-  "duration": 39.271,
+  "duration": 43.96,
   "words": [
     {
       "text": "AI",
       "start": 0.0,
-      "end": 0.46
-    },
-    {
-      "text": "pintar",
-      "start": 0.46,
-      "end": 0.755
-    },
-    {
-      "text": "nggak",
-      "start": 0.755,
-      "end": 1.0
-    },
-    {
-      "text": "harus",
-      "start": 1.0,
-      "end": 1.2
-    },
-    {
-      "text": "langganan",
-      "start": 1.2,
-      "end": 1.66
-    },
-    {
-      "text": "mahal,",
-      "start": 1.66,
-      "end": 2.1
-    },
-    {
-      "text": "dan",
-      "start": 2.1,
-      "end": 2.38
-    },
-    {
-      "text": "nggak",
-      "start": 2.38,
-      "end": 2.54
-    },
-    {
-      "text": "butuh",
-      "start": 2.54,
-      "end": 2.8
-    },
-    {
-      "text": "internet.",
-      "start": 2.8,
-      "end": 3.24
-    },
-    {
-      "text": "Lihat,",
-      "start": 3.24,
-      "end": 4.126
-    },
-    {
-      "text": "Wi-Fi",
-      "start": 4.126,
-      "end": 4.48
-    },
-    {
-      "text": "aku",
-      "start": 4.48,
-      "end": 4.68
-    },
-    {
-      "text": "matiin.",
-      "start": 4.68,
-      "end": 5.04
-    },
-    {
-      "text": "Tapi",
-      "start": 5.16,
-      "end": 5.34
-    },
-    {
-      "text": "AI-nya",
-      "start": 5.34,
-      "end": 5.52
-    },
-    {
-      "text": "tetap",
-      "start": 5.52,
-      "end": 5.94
-    },
-    {
-      "text": "jalan.",
-      "start": 5.94,
-      "end": 6.24
-    },
-    {
-      "text": "Caranya,",
-      "start": 6.44,
-      "end": 6.8
-    },
-    {
-      "text": "install",
-      "start": 6.8,
-      "end": 7.12
-    },
-    {
-      "text": "Ollama",
-      "start": 7.12,
-      "end": 7.56
-    },
-    {
-      "text": "atau",
-      "start": 7.56,
-      "end": 7.98
-    },
-    {
-      "text": "LM",
-      "start": 7.98,
-      "end": 8.42
-    },
-    {
-      "text": "Studio.",
-      "start": 8.42,
-      "end": 8.92
-    },
-    {
-      "text": "Dua-duanya",
-      "start": 9.34,
-      "end": 9.46
-    },
-    {
-      "text": "gratis,",
-      "start": 9.64,
-      "end": 10.1
-    },
-    {
-      "text": "ringan,",
-      "start": 10.22,
-      "end": 10.56
-    },
-    {
-      "text": "jalan",
-      "start": 10.82,
-      "end": 11.04
-    },
-    {
-      "text": "di",
-      "start": 11.04,
-      "end": 11.2
-    },
-    {
-      "text": "Windows",
-      "start": 11.2,
-      "end": 11.46
-    },
-    {
-      "text": "dan",
-      "start": 11.46,
-      "end": 11.74
-    },
-    {
-      "text": "Mac.",
-      "start": 11.74,
-      "end": 11.98
-    },
-    {
-      "text": "Habis",
-      "start": 12.44,
-      "end": 12.8
-    },
-    {
-      "text": "itu,",
-      "start": 12.8,
-      "end": 13.12
-    },
-    {
-      "text": "unduh",
-      "start": 13.38,
-      "end": 13.6
-    },
-    {
-      "text": "model",
-      "start": 13.6,
-      "end": 13.8
-    },
-    {
-      "text": "kecil",
-      "start": 13.8,
-      "end": 14.1
-    },
-    {
-      "text": "kayak",
-      "start": 14.1,
-      "end": 14.653
-    },
-    {
-      "text": "Qwen",
-      "start": 14.653,
-      "end": 15.096
-    },
-    {
-      "text": "2.5",
-      "start": 15.096,
-      "end": 15.207
-    },
-    {
-      "text": "tiga",
-      "start": 15.207,
-      "end": 15.649
-    },
-    {
-      "text": "B",
-      "start": 15.649,
-      "end": 15.76
-    },
-    {
-      "text": "atau",
-      "start": 15.76,
-      "end": 16.18
-    },
-    {
-      "text": "Gemma",
-      "start": 16.18,
-      "end": 16.75
-    },
-    {
-      "text": "2",
-      "start": 16.75,
-      "end": 16.864
-    },
-    {
-      "text": "dua",
-      "start": 16.864,
-      "end": 17.206
-    },
-    {
-      "text": "B.",
-      "start": 17.206,
-      "end": 17.32
-    },
-    {
-      "text": "Ukurannya",
-      "start": 17.32,
-      "end": 17.66
-    },
-    {
-      "text": "cuma",
-      "start": 17.66,
-      "end": 17.86
-    },
-    {
-      "text": "dua",
-      "start": 17.86,
-      "end": 18.1
-    },
-    {
-      "text": "sampai",
-      "start": 18.1,
-      "end": 18.32
-    },
-    {
-      "text": "empat",
-      "start": 18.32,
-      "end": 18.764
-    },
-    {
-      "text": "giga,",
-      "start": 18.764,
-      "end": 19.12
-    },
-    {
-      "text": "aman",
-      "start": 19.12,
-      "end": 19.36
-    },
-    {
-      "text": "buat",
-      "start": 19.36,
-      "end": 19.66
-    },
-    {
-      "text": "RAM",
-      "start": 19.66,
-      "end": 19.92
-    },
-    {
-      "text": "delapan",
-      "start": 19.92,
-      "end": 20.544
-    },
-    {
-      "text": "giga,",
-      "start": 20.544,
-      "end": 20.9
-    },
-    {
-      "text": "tanpa",
-      "start": 20.9,
-      "end": 21.2
-    },
-    {
-      "text": "kartu",
-      "start": 21.2,
-      "end": 21.52
-    },
-    {
-      "text": "grafis",
-      "start": 21.52,
-      "end": 21.84
-    },
-    {
-      "text": "mahal.",
-      "start": 21.84,
-      "end": 22.24
-    },
-    {
-      "text": "Sekarang,",
-      "start": 22.36,
-      "end": 22.78
-    },
-    {
-      "text": "Wi-Fi",
-      "start": 22.78,
-      "end": 23.26
-    },
-    {
-      "text": "masih",
-      "start": 23.26,
-      "end": 23.56
-    },
-    {
-      "text": "mati.",
-      "start": 23.56,
-      "end": 23.98
-    },
-    {
-      "text": "Aku",
-      "start": 24.16,
-      "end": 24.32
-    },
-    {
-      "text": "minta",
-      "start": 24.32,
-      "end": 24.5
-    },
-    {
-      "text": "dia",
-      "start": 24.5,
-      "end": 24.66
-    },
-    {
-      "text": "nulis",
-      "start": 24.66,
-      "end": 24.94
-    },
-    {
-      "text": "kode",
-      "start": 24.94,
-      "end": 25.172
-    },
-    {
-      "text": "Python,",
-      "start": 25.172,
-      "end": 25.52
-    },
-    {
-      "text": "dan",
-      "start": 25.52,
-      "end": 25.68
-    },
-    {
-      "text": "jawabannya",
-      "start": 25.68,
-      "end": 26.16
-    },
-    {
-      "text": "langsung",
-      "start": 26.16,
-      "end": 26.52
-    },
-    {
-      "text": "jadi.",
-      "start": 26.52,
-      "end": 26.78
-    },
-    {
-      "text": "Bisa",
-      "start": 26.78,
-      "end": 27.4
-    },
-    {
-      "text": "juga",
-      "start": 27.4,
-      "end": 27.62
-    },
-    {
-      "text": "buat",
-      "start": 27.62,
-      "end": 27.84
-    },
-    {
-      "text": "nulis",
-      "start": 27.84,
-      "end": 28.18
-    },
-    {
-      "text": "caption",
-      "start": 28.18,
-      "end": 28.48
-    },
-    {
-      "text": "atau",
-      "start": 28.48,
-      "end": 28.9
-    },
-    {
-      "text": "ngerangkum",
-      "start": 28.9,
-      "end": 29.44
-    },
-    {
-      "text": "PDF.",
-      "start": 29.44,
-      "end": 29.72
-    },
-    {
-      "text": "Gratis",
-      "start": 29.72,
-      "end": 30.38
-    },
-    {
-      "text": "selamanya,",
-      "start": 30.38,
-      "end": 30.84
-    },
-    {
-      "text": "tanpa",
-      "start": 30.84,
-      "end": 31.3
-    },
-    {
-      "text": "kuota,",
-      "start": 31.3,
-      "end": 31.74
-    },
-    {
-      "text": "dan",
-      "start": 31.74,
-      "end": 32.08
-    },
-    {
-      "text": "datamu",
-      "start": 32.08,
-      "end": 32.32
-    },
-    {
-      "text": "nggak",
-      "start": 32.32,
-      "end": 32.52
-    },
-    {
-      "text": "keluar",
-      "start": 32.52,
-      "end": 32.76
-    },
-    {
-      "text": "dari",
-      "start": 32.76,
-      "end": 32.98
-    },
-    {
-      "text": "laptop.",
-      "start": 32.98,
-      "end": 33.3
-    },
-    {
-      "text": "Simpan",
-      "start": 33.58,
-      "end": 33.98
-    },
-    {
-      "text": "video",
-      "start": 33.98,
-      "end": 34.26
+      "end": 0.5
     },
     {
       "text": "ini",
-      "start": 34.26,
-      "end": 34.48
+      "start": 0.5,
+      "end": 0.72
     },
     {
-      "text": "buat",
-      "start": 34.48,
-      "end": 34.74
+      "text": "baru",
+      "start": 0.72,
+      "end": 0.92
     },
     {
-      "text": "dicoba",
-      "start": 34.74,
-      "end": 35.06
+      "text": "saja",
+      "start": 0.92,
+      "end": 1.22
     },
     {
-      "text": "nanti.",
-      "start": 35.06,
-      "end": 35.5
+      "text": "mengarang",
+      "start": 1.22,
+      "end": 1.64
     },
     {
-      "text": "Subscribe",
-      "start": 35.92,
-      "end": 36.32
+      "text": "fakta,",
+      "start": 1.64,
+      "end": 2.06
     },
     {
-      "text": "EXELYN",
-      "start": 36.32,
-      "end": 36.88
+      "text": "dan",
+      "start": 2.18,
+      "end": 2.42
     },
     {
-      "text": "buat",
-      "start": 36.88,
-      "end": 37.06
+      "text": "dia",
+      "start": 2.42,
+      "end": 2.66
     },
     {
-      "text": "trik",
-      "start": 37.06,
-      "end": 37.26
+      "text": "sangat",
+      "start": 2.66,
+      "end": 2.94
+    },
+    {
+      "text": "percaya",
+      "start": 2.94,
+      "end": 3.3
+    },
+    {
+      "text": "diri.",
+      "start": 3.3,
+      "end": 3.66
+    },
+    {
+      "text": "Percobaan",
+      "start": 3.84,
+      "end": 4.24
+    },
+    {
+      "text": "pertama.",
+      "start": 4.24,
+      "end": 4.54
+    },
+    {
+      "text": "Saya",
+      "start": 5.06,
+      "end": 5.22
+    },
+    {
+      "text": "tanya,",
+      "start": 5.22,
+      "end": 5.54
+    },
+    {
+      "text": "kapan",
+      "start": 5.8,
+      "end": 5.9
+    },
+    {
+      "text": "Indonesia",
+      "start": 5.9,
+      "end": 6.22
+    },
+    {
+      "text": "merdeka",
+      "start": 6.22,
+      "end": 6.64
+    },
+    {
+      "text": "di",
+      "start": 6.64,
+      "end": 6.84
+    },
+    {
+      "text": "tahun",
+      "start": 6.84,
+      "end": 6.98
+    },
+    {
+      "text": "lima",
+      "start": 6.98,
+      "end": 7.416
+    },
+    {
+      "text": "puluhan.",
+      "start": 7.416,
+      "end": 8.18
     },
     {
       "text": "AI",
-      "start": 37.26,
-      "end": 37.56
+      "start": 8.18,
+      "end": 8.38
+    },
+    {
+      "text": "menjawab",
+      "start": 8.38,
+      "end": 8.96
+    },
+    {
+      "text": "dengan",
+      "start": 8.96,
+      "end": 9.16
+    },
+    {
+      "text": "tahun,",
+      "start": 9.16,
+      "end": 9.46
+    },
+    {
+      "text": "nama",
+      "start": 9.46,
+      "end": 9.88
+    },
+    {
+      "text": "tokoh,",
+      "start": 9.88,
+      "end": 10.34
+    },
+    {
+      "text": "dan",
+      "start": 10.34,
+      "end": 10.56
+    },
+    {
+      "text": "tanggal.",
+      "start": 10.56,
+      "end": 10.96
+    },
+    {
+      "text": "Masalahnya,",
+      "start": 11.18,
+      "end": 11.72
+    },
+    {
+      "text": "pertanyaannya",
+      "start": 11.94,
+      "end": 12.4
+    },
+    {
+      "text": "jebakan.",
+      "start": 12.4,
+      "end": 12.82
+    },
+    {
+      "text": "Indonesia",
+      "start": 13.4,
+      "end": 13.8
+    },
+    {
+      "text": "merdeka",
+      "start": 13.8,
+      "end": 14.38
+    },
+    {
+      "text": "tahun",
+      "start": 14.38,
+      "end": 14.6
+    },
+    {
+      "text": "empat",
+      "start": 14.6,
+      "end": 15.244
+    },
+    {
+      "text": "lima.",
+      "start": 15.244,
+      "end": 15.76
+    },
+    {
+      "text": "AI",
+      "start": 15.76,
+      "end": 16.02
+    },
+    {
+      "text": "tidak",
+      "start": 16.02,
+      "end": 16.28
+    },
+    {
+      "text": "salah",
+      "start": 16.28,
+      "end": 16.6
+    },
+    {
+      "text": "karena",
+      "start": 16.6,
+      "end": 16.96
+    },
+    {
+      "text": "bodoh.",
+      "start": 16.96,
+      "end": 17.42
+    },
+    {
+      "text": "AI",
+      "start": 17.82,
+      "end": 18.16
+    },
+    {
+      "text": "salah",
+      "start": 18.16,
+      "end": 18.42
+    },
+    {
+      "text": "karena",
+      "start": 18.42,
+      "end": 18.72
+    },
+    {
+      "text": "dipaksa",
+      "start": 18.72,
+      "end": 19.12
+    },
+    {
+      "text": "menjawab.",
+      "start": 19.12,
+      "end": 19.54
+    },
+    {
+      "text": "Percobaan",
+      "start": 19.86,
+      "end": 20.3
+    },
+    {
+      "text": "kedua.",
+      "start": 20.3,
+      "end": 20.62
+    },
+    {
+      "text": "Pertanyaan",
+      "start": 20.94,
+      "end": 21.32
+    },
+    {
+      "text": "sama,",
+      "start": 21.32,
+      "end": 21.5
+    },
+    {
+      "text": "tapi",
+      "start": 21.74,
+      "end": 21.88
+    },
+    {
+      "text": "saya",
+      "start": 21.88,
+      "end": 22.06
+    },
+    {
+      "text": "tambah",
+      "start": 22.06,
+      "end": 22.32
+    },
+    {
+      "text": "satu",
+      "start": 22.32,
+      "end": 22.52
+    },
+    {
+      "text": "kalimat:",
+      "start": 22.52,
+      "end": 22.82
+    },
+    {
+      "text": "kalau",
+      "start": 22.82,
+      "end": 23.06
+    },
+    {
+      "text": "tidak",
+      "start": 23.06,
+      "end": 23.28
+    },
+    {
+      "text": "tahu,",
+      "start": 23.28,
+      "end": 23.68
+    },
+    {
+      "text": "bilang",
+      "start": 23.96,
+      "end": 24.14
+    },
+    {
+      "text": "tidak",
+      "start": 24.14,
+      "end": 24.38
+    },
+    {
+      "text": "tahu.",
+      "start": 24.38,
+      "end": 24.8
+    },
+    {
+      "text": "Hasilnya",
+      "start": 25.2,
+      "end": 25.64
+    },
+    {
+      "text": "langsung",
+      "start": 25.64,
+      "end": 25.92
+    },
+    {
+      "text": "berbeda.",
+      "start": 25.92,
+      "end": 26.36
+    },
+    {
+      "text": "AI",
+      "start": 26.54,
+      "end": 26.7
+    },
+    {
+      "text": "menolak",
+      "start": 26.7,
+      "end": 27.04
+    },
+    {
+      "text": "premis",
+      "start": 27.04,
+      "end": 27.4
+    },
+    {
+      "text": "yang",
+      "start": 27.4,
+      "end": 27.54
+    },
+    {
+      "text": "salah.",
+      "start": 27.54,
+      "end": 27.84
+    },
+    {
+      "text": "Jadi",
+      "start": 27.84,
+      "end": 28.66
+    },
+    {
+      "text": "ada",
+      "start": 28.66,
+      "end": 28.9
+    },
+    {
+      "text": "tiga",
+      "start": 28.9,
+      "end": 29.12
+    },
+    {
+      "text": "kebiasaan",
+      "start": 29.12,
+      "end": 29.56
+    },
+    {
+      "text": "yang",
+      "start": 29.56,
+      "end": 29.7
+    },
+    {
+      "text": "perlu",
+      "start": 29.7,
+      "end": 29.86
+    },
+    {
+      "text": "kamu",
+      "start": 29.86,
+      "end": 30.06
+    },
+    {
+      "text": "pakai.",
+      "start": 30.06,
+      "end": 30.34
+    },
+    {
+      "text": "Minta",
+      "start": 30.82,
+      "end": 31.1
+    },
+    {
+      "text": "sumbernya.",
+      "start": 31.1,
+      "end": 31.64
+    },
+    {
+      "text": "Minta",
+      "start": 32.02,
+      "end": 32.38
+    },
+    {
+      "text": "AI",
+      "start": 32.38,
+      "end": 32.58
+    },
+    {
+      "text": "mengulang",
+      "start": 32.58,
+      "end": 33.08
+    },
+    {
+      "text": "pertanyaan",
+      "start": 33.08,
+      "end": 33.52
+    },
+    {
+      "text": "dengan",
+      "start": 33.52,
+      "end": 33.6
+    },
+    {
+      "text": "kata-katanya",
+      "start": 33.6,
+      "end": 33.88
+    },
+    {
+      "text": "sendiri.",
+      "start": 34.12,
+      "end": 34.4
+    },
+    {
+      "text": "Dan",
+      "start": 34.4,
+      "end": 34.92
+    },
+    {
+      "text": "bilang",
+      "start": 34.92,
+      "end": 35.18
+    },
+    {
+      "text": "terus",
+      "start": 35.18,
+      "end": 35.4
+    },
+    {
+      "text": "terang,",
+      "start": 35.4,
+      "end": 35.74
+    },
+    {
+      "text": "boleh",
+      "start": 36.1,
+      "end": 36.32
+    },
+    {
+      "text": "jawab",
+      "start": 36.32,
+      "end": 36.6
+    },
+    {
+      "text": "tidak",
+      "start": 36.6,
+      "end": 36.74
+    },
+    {
+      "text": "tahu.",
+      "start": 36.74,
+      "end": 37.1
+    },
+    {
+      "text": "AI",
+      "start": 37.42,
+      "end": 37.66
+    },
+    {
+      "text": "itu",
+      "start": 37.66,
+      "end": 37.94
+    },
+    {
+      "text": "alat,",
+      "start": 37.94,
+      "end": 38.26
+    },
+    {
+      "text": "bukan",
+      "start": 38.26,
+      "end": 38.46
+    },
+    {
+      "text": "guru.",
+      "start": 38.46,
+      "end": 38.76
+    },
+    {
+      "text": "Simpan",
+      "start": 39.1,
+      "end": 39.42
+    },
+    {
+      "text": "video",
+      "start": 39.42,
+      "end": 39.68
+    },
+    {
+      "text": "ini,",
+      "start": 39.68,
+      "end": 39.96
+    },
+    {
+      "text": "dan",
+      "start": 39.96,
+      "end": 40.34
+    },
+    {
+      "text": "ikuti",
+      "start": 40.34,
+      "end": 40.7
+    },
+    {
+      "text": "EXELYN",
+      "start": 40.7,
+      "end": 41.36
+    },
+    {
+      "text": "untuk",
+      "start": 41.36,
+      "end": 41.84
+    },
+    {
+      "text": "tes",
+      "start": 41.84,
+      "end": 42.06
+    },
+    {
+      "text": "AI",
+      "start": 42.06,
+      "end": 42.34
     },
     {
       "text": "berikutnya.",
-      "start": 37.56,
-      "end": 38.2
+      "start": 42.34,
+      "end": 42.86
     }
   ]
 }

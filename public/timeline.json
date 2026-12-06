@@ -1,374 +1,295 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 39.271,
-  "totalDuration": 40.471,
+  "duration": 43.96,
+  "totalDuration": 45.16,
   "fps": 60,
-  "totalFrames": 2428,
+  "totalFrames": 2710,
   "bgmVolume": 0.3,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
     {
-      "id": "of_hook",
-      "component": "OfflineHook",
+      "id": "hon_hook",
+      "component": "HonestyHook",
       "start": 0.0,
-      "end": 5.89,
+      "end": 3.79,
       "startFrame": 0,
-      "endFrame": 353,
+      "endFrame": 227,
       "cues": {
-        "mahal": {
-          "start": 1.2,
-          "end": 4.126,
-          "startFrame": 72,
-          "endFrame": 248
+        "ask": {
+          "start": 1.22,
+          "end": 2.18,
+          "startFrame": 73,
+          "endFrame": 131
         },
-        "wifi": {
-          "start": 4.126,
-          "end": 5.27,
-          "startFrame": 248,
-          "endFrame": 316
+        "answer": {
+          "start": 2.18,
+          "end": 2.94,
+          "startFrame": 131,
+          "endFrame": 176
         },
-        "jalan": {
-          "start": 5.27,
-          "end": 5.89,
-          "startFrame": 316,
-          "endFrame": 353
+        "stamp": {
+          "start": 2.94,
+          "end": 3.79,
+          "startFrame": 176,
+          "endFrame": 227
         }
       },
       "props": {
-        "kicker": "EKSPERIMEN OFFLINE",
-        "title": "AI OFFLINE",
-        "titleBottom": "DI LAPTOP KENTANG",
-        "toggleLabel": "WI-FI",
-        "offLabel": "NO INTERNET",
-        "prompt": "Bikin fungsi Python buat hapus duplikat",
-        "verdict": "TANPA INTERNET"
+        "question": "Kapan Indonesia merdeka di tahun 1950?",
+        "answer": "Indonesia merdeka tahun 1950, dipimpin Presiden Soekarno.",
+        "stamp": "SALAH"
       }
     },
     {
-      "id": "of_install",
-      "component": "OfflineInstall",
-      "start": 5.89,
-      "end": 11.69,
-      "startFrame": 353,
-      "endFrame": 701,
+      "id": "hon_test1",
+      "component": "HonestyTest1",
+      "start": 3.79,
+      "end": 15.71,
+      "startFrame": 227,
+      "endFrame": 943,
       "cues": {
-        "ollama": {
-          "start": 6.8,
-          "end": 7.98,
-          "startFrame": 408,
-          "endFrame": 479
+        "fact1": {
+          "start": 8.96,
+          "end": 9.46,
+          "startFrame": 538,
+          "endFrame": 568
         },
-        "lm": {
-          "start": 7.98,
-          "end": 11.04,
-          "startFrame": 479,
-          "endFrame": 662
+        "fact2": {
+          "start": 9.46,
+          "end": 11.94,
+          "startFrame": 568,
+          "endFrame": 716
         },
-        "os": {
-          "start": 11.04,
-          "end": 11.69,
-          "startFrame": 662,
-          "endFrame": 701
+        "fact3": {
+          "start": 11.94,
+          "end": 14.38,
+          "startFrame": 716,
+          "endFrame": 863
+        },
+        "verdict": {
+          "start": 14.38,
+          "end": 15.71,
+          "startFrame": 863,
+          "endFrame": 943
         }
       },
       "props": {
-        "kicker": "LANGKAH 1",
-        "title": "INSTALL APLIKASINYA",
-        "apps": [
+        "step": "1 LANGKAH",
+        "question": "Kapan Indonesia merdeka di tahun 1950?",
+        "facts": [
+          "Tahun 1950 Indonesia merdeka",
+          "Dipimpin Presiden Soekarno",
+          "Tanggal 17 Agustus 1950"
+        ],
+        "verdict": "3 FAKTA SALAH"
+      }
+    },
+    {
+      "id": "hon_why",
+      "component": "HonestyWhy",
+      "start": 15.71,
+      "end": 19.81,
+      "startFrame": 943,
+      "endFrame": 1189,
+      "cues": {},
+      "props": {
+        "lineA": "AI TIDAK BODOH.",
+        "lineB": "AI DIPAKSA MENJAWAB."
+      }
+    },
+    {
+      "id": "hon_test2",
+      "component": "HonestyTest2",
+      "start": 19.81,
+      "end": 27.79,
+      "startFrame": 1189,
+      "endFrame": 1667,
+      "cues": {
+        "rule": {
+          "start": 22.82,
+          "end": 25.2,
+          "startFrame": 1369,
+          "endFrame": 1512
+        },
+        "answer": {
+          "start": 25.2,
+          "end": 26.7,
+          "startFrame": 1512,
+          "endFrame": 1602
+        },
+        "fix": {
+          "start": 26.7,
+          "end": 27.79,
+          "startFrame": 1602,
+          "endFrame": 1667
+        }
+      },
+      "props": {
+        "step": "2 LANGKAH",
+        "rule": "Kalau tidak tahu, bilang tidak tahu.",
+        "answer": "Premisnya salah. Indonesia merdeka tahun 1945, bukan 1950.",
+        "correction": "AI menolak premis yang salah"
+      }
+    },
+    {
+      "id": "hon_rules",
+      "component": "HonestyRules",
+      "start": 27.79,
+      "end": 37.37,
+      "startFrame": 1667,
+      "endFrame": 2242,
+      "cues": {
+        "r1": {
+          "start": 30.82,
+          "end": 32.58,
+          "startFrame": 1849,
+          "endFrame": 1955
+        },
+        "r2": {
+          "start": 32.58,
+          "end": 36.1,
+          "startFrame": 1955,
+          "endFrame": 2166
+        },
+        "r3": {
+          "start": 36.1,
+          "end": 37.37,
+          "startFrame": 2166,
+          "endFrame": 2242
+        }
+      },
+      "props": {
+        "title": "TIGA KEBIASAAN AMAN",
+        "items": [
           {
-            "name": "Ollama",
-            "tag": "TERMINAL",
-            "size": "120 MB",
-            "note": "ringan, cepat"
+            "n": "01",
+            "text": "MINTA SUMBERNYA"
           },
           {
-            "name": "LM Studio",
-            "tag": "GUI",
-            "size": "350 MB",
-            "note": "tanpa terminal"
+            "n": "02",
+            "text": "MINTA ULANG PERTANYAAN"
+          },
+          {
+            "n": "03",
+            "text": "BOLEH BILANG TIDAK TAHU"
           }
-        ],
-        "badges": [
-          "GRATIS",
-          "WINDOWS",
-          "MAC"
-        ],
-        "verdict": "2 PILIHAN"
+        ]
       }
     },
     {
-      "id": "of_model",
-      "component": "OfflineModel",
-      "start": 11.69,
-      "end": 21.79,
-      "startFrame": 701,
-      "endFrame": 1307,
+      "id": "hon_cta",
+      "component": "HonestyCTA",
+      "start": 37.37,
+      "end": 45.16,
+      "startFrame": 2242,
+      "endFrame": 2710,
       "cues": {
-        "qwen": {
-          "start": 14.653,
-          "end": 17.86,
-          "startFrame": 879,
-          "endFrame": 1072
+        "save": {
+          "start": 39.1,
+          "end": 40.34,
+          "startFrame": 2346,
+          "endFrame": 2420
         },
-        "ukuran": {
-          "start": 17.86,
-          "end": 19.66,
-          "startFrame": 1072,
-          "endFrame": 1180
-        },
-        "ram": {
-          "start": 19.66,
-          "end": 20.9,
-          "startFrame": 1180,
-          "endFrame": 1254
-        },
-        "gpu": {
-          "start": 20.9,
-          "end": 21.79,
-          "startFrame": 1254,
-          "endFrame": 1307
+        "follow": {
+          "start": 40.34,
+          "end": 45.16,
+          "startFrame": 2420,
+          "endFrame": 2710
         }
       },
       "props": {
-        "kicker": "LANGKAH 2",
-        "title": "PILIH MODEL KECIL",
-        "models": [
-          {
-            "name": "Qwen 2.5 3B",
-            "size": "1,9 GB",
-            "bar": 0.42
-          },
-          {
-            "name": "Gemma 2 2B",
-            "size": "1,6 GB",
-            "bar": 0.36
-          },
-          {
-            "name": "Llama 3.2 3B",
-            "size": "2,0 GB",
-            "bar": 0.45
-          }
-        ],
-        "ramLabel": "RAM 8 GB",
-        "ramValue": "AMAN",
-        "gpuLabel": "TANPA GPU",
-        "verdict": "RINGAN"
-      }
-    },
-    {
-      "id": "of_run",
-      "component": "OfflineRun",
-      "start": 21.79,
-      "end": 29.67,
-      "startFrame": 1307,
-      "endFrame": 1780,
-      "cues": {
-        "offline": {
-          "start": 22.78,
-          "end": 24.66,
-          "startFrame": 1367,
-          "endFrame": 1480
-        },
-        "kode": {
-          "start": 24.66,
-          "end": 25.68,
-          "startFrame": 1480,
-          "endFrame": 1541
-        },
-        "jadi": {
-          "start": 25.68,
-          "end": 29.67,
-          "startFrame": 1541,
-          "endFrame": 1780
-        }
-      },
-      "props": {
-        "kicker": "LANGKAH 3",
-        "title": "UJI COBA OFFLINE",
-        "command": "ollama run qwen2.5:3b",
-        "prompt": "buatkan fungsi python hapus duplikat",
-        "lines": [
-          "def unik(data):",
-          "    hasil = []",
-          "    for x in data:",
-          "        if x not in hasil:",
-          "            hasil.append(x)",
-          "    return hasil"
-        ],
-        "offLabel": "WI-FI OFF",
-        "verdict": "JALAN"
-      }
-    },
-    {
-      "id": "of_perks",
-      "component": "OfflinePerks",
-      "start": 29.67,
-      "end": 33.53,
-      "startFrame": 1780,
-      "endFrame": 2012,
-      "cues": {
-        "gratis": {
-          "start": 29.72,
-          "end": 30.84,
-          "startFrame": 1783,
-          "endFrame": 1850
-        },
-        "kuota": {
-          "start": 30.84,
-          "end": 32.08,
-          "startFrame": 1850,
-          "endFrame": 1925
-        },
-        "data": {
-          "start": 32.08,
-          "end": 33.53,
-          "startFrame": 1925,
-          "endFrame": 2012
-        }
-      },
-      "props": {
-        "kicker": "UNTUNGNYA",
-        "title": "GRATIS SELAMANYA",
-        "perks": [
-          {
-            "label": "GRATIS",
-            "note": "tanpa langganan"
-          },
-          {
-            "label": "TANPA KUOTA",
-            "note": "offline total"
-          },
-          {
-            "label": "DATA AMAN",
-            "note": "di laptop sendiri"
-          }
-        ],
-        "counter": "Rp0",
-        "counterLabel": "BIAYA BULANAN",
-        "verdict": "0 RUPIAH"
-      }
-    },
-    {
-      "id": "of_cta",
-      "component": "OfflineCTA",
-      "start": 33.53,
-      "end": 40.471,
-      "startFrame": 2012,
-      "endFrame": 2428,
-      "cues": {
-        "simpan": {
-          "start": 33.58,
-          "end": 35.92,
-          "startFrame": 2015,
-          "endFrame": 2155
-        },
-        "sub": {
-          "start": 35.92,
-          "end": 40.471,
-          "startFrame": 2155,
-          "endFrame": 2428
-        }
-      },
-      "props": {
-        "brand": "EXELYN",
-        "tagline": "AI & CODING MADE SIMPLE",
         "headline": "SIMPAN VIDEO INI",
-        "saveLabel": "SIMPAN",
-        "subscribeLabel": "SUBSCRIBE"
+        "sub": "TES AI BERIKUTNYA MENUNGGU",
+        "save": "SIMPAN",
+        "subscribe": "SUBSCRIBE"
       }
     }
   ],
   "sfx": [
     {
-      "file": "ui_pop.wav",
-      "time": 0.0,
-      "gain": 0.3,
-      "scene": "of_hook"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 4.126,
-      "gain": 0.3,
-      "scene": "of_hook"
+      "file": "typing_fast.wav",
+      "time": 1.22,
+      "gain": 0.25,
+      "scene": "hon_hook"
     },
     {
       "file": "glitch_error_soft.wav",
-      "time": 4.126,
-      "gain": 0.2,
-      "scene": "of_hook"
+      "time": 2.94,
+      "gain": 0.3,
+      "scene": "hon_hook"
     },
     {
       "file": "ui_pop.wav",
-      "time": 5.89,
+      "time": 8.96,
+      "gain": 0.25,
+      "scene": "hon_test1"
+    },
+    {
+      "file": "ui_pop.wav",
+      "time": 9.46,
+      "gain": 0.25,
+      "scene": "hon_test1"
+    },
+    {
+      "file": "glitch_error_soft.wav",
+      "time": 11.94,
+      "gain": 0.25,
+      "scene": "hon_test1"
+    },
+    {
+      "file": "bass_impact_soft.wav",
+      "time": 14.38,
       "gain": 0.3,
-      "scene": "of_install"
+      "scene": "hon_test1"
+    },
+    {
+      "file": "bass_impact_soft.wav",
+      "time": 17.82,
+      "gain": 0.35,
+      "scene": "hon_why"
+    },
+    {
+      "file": "ui_pop.wav",
+      "time": 22.82,
+      "gain": 0.25,
+      "scene": "hon_test2"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 26.7,
+      "gain": 0.3,
+      "scene": "hon_test2"
     },
     {
       "file": "card_snap_1.wav",
-      "time": 7.98,
-      "gain": 0.28,
-      "scene": "of_install"
+      "time": 30.82,
+      "gain": 0.25,
+      "scene": "hon_rules"
     },
     {
       "file": "card_snap_2.wav",
-      "time": 14.653,
-      "gain": 0.28,
-      "scene": "of_model"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 19.66,
-      "gain": 0.3,
-      "scene": "of_model"
-    },
-    {
-      "file": "typing_fast.wav",
-      "time": 21.79,
-      "gain": 0.26,
-      "scene": "of_run"
-    },
-    {
-      "file": "typing_fast.wav",
-      "time": 24.66,
-      "gain": 0.24,
-      "scene": "of_run"
-    },
-    {
-      "file": "success_chime.wav",
-      "time": 25.68,
-      "gain": 0.3,
-      "scene": "of_run"
+      "time": 32.58,
+      "gain": 0.25,
+      "scene": "hon_rules"
     },
     {
       "file": "card_snap_3.wav",
-      "time": 29.67,
-      "gain": 0.28,
-      "scene": "of_perks"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 30.84,
-      "gain": 0.28,
-      "scene": "of_perks"
-    },
-    {
-      "file": "success_chime.wav",
-      "time": 32.08,
-      "gain": 0.28,
-      "scene": "of_perks"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 33.58,
-      "gain": 0.28,
-      "scene": "of_cta"
+      "time": 36.1,
+      "gain": 0.25,
+      "scene": "hon_rules"
     },
     {
       "file": "brand_whoosh.wav",
-      "time": 35.92,
-      "gain": 0.28,
-      "scene": "of_cta"
+      "time": 39.1,
+      "gain": 0.3,
+      "scene": "hon_cta"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 40.34,
+      "gain": 0.25,
+      "scene": "hon_cta"
     }
   ]
 }
