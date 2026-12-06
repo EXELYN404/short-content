@@ -1,2 +1,1 @@
-# Touch to render Google vs AI from the latest narration artifact.
-run: 2026-12-06T08:18Z
+# Render sketch-to-app from the latest narration artifact (2026-12-06T09:00Z)
