@@ -152,6 +152,16 @@ jobs:
           python3 -m pip install --upgrade pip
           python3 -m pip install "numpy>=2.0.0"
 
+      - name: Read video config
+        run: |
+          python3 - <<'PYCFG'
+          import json, os
+          c = json.load(open('.github/video-config.json'))
+          with open(os.environ['GITHUB_ENV'], 'a') as f:
+              f.write(f"SLUG={c['slug']}\n")
+          PYCFG
+          echo "slug=$SLUG"
+
       - name: Check narration exists
         run: |
           test -s public/voiceover.mp3 || { echo "public/voiceover.mp3 missing; run the narration job first"; exit 1; }

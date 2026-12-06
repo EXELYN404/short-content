@@ -110,7 +110,7 @@ export const HonestyHook: React.FC<{scene: SceneData}> = ({scene}) => {
 export const HonestyTest1: React.FC<{scene: SceneData}> = ({scene}) => {
   const frame = useCurrentFrame();
   const p = scene.props as {step: string; question: string; facts: string[]; verdict: string};
-  const rows = [localCue(scene, 'fact1', 40), localCue(scene, 'fact2', 90), localCue(scene, 'fact3', 140)];
+  const rows = [localCue(scene, 'fact1', 40), localCue(scene, 'fact2', 90), localCue(scene, 'fact3', 140)].map((c, i) => Math.min(c, 22 + i * 26));
   const verdictAt = localCue(scene, 'verdict', 220);
   return (
     <AbsoluteFill>
