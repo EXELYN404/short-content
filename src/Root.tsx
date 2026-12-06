@@ -3,6 +3,7 @@ import {CalculateMetadataFunction, Composition} from 'remotion';
 import videoData from '../public/video-data.json';
 import cvaData from '../public/cva-data.json';
 import {ExelynVideo} from './Video';
+import {KineticVideo} from './kinetic/Kinetic';
 import {ExelynThumbnail} from './Thumbnail';
 import {VideoProps} from './types';
 import './fonts';
@@ -22,6 +23,16 @@ export const RemotionRoot: React.FC = () => (
     <Composition
       id="ExelynAIAgent"
       component={ExelynVideo}
+      durationInFrames={defaultProps.durationInFrames}
+      fps={defaultProps.fps}
+      width={defaultProps.width}
+      height={defaultProps.height}
+      defaultProps={defaultProps}
+      calculateMetadata={calculateMetadata}
+    />
+    <Composition
+      id="KineticExplainer"
+      component={KineticVideo}
       durationInFrames={defaultProps.durationInFrames}
       fps={defaultProps.fps}
       width={defaultProps.width}

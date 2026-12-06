@@ -1,0 +1,305 @@
+import React from 'react';
+import {AbsoluteFill, Audio, Easing, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {KaraokeCaptions} from '../components/KaraokeCaptions';
+import {VideoProps} from '../types';
+
+const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+const easeOut = Easing.out(Easing.cubic);
+
+export const K = {
+  bg: '#070708', ink: '#ffffff', soft: 'rgba(255,255,255,0.62)', faint: 'rgba(255,255,255,0.25)',
+  line: 'rgba(255,255,255,0.14)', glassFill: 'rgba(255,255,255,0.06)', glassBorder: 'rgba(255,255,255,0.16)',
+  font: 'Inter, system-ui, sans-serif',
+};
+
+export type TextAnim = 'blurUp' | 'maskSlide' | 'tracking' | 'glowPop' | 'drawUnderline';
+export type DiagramKind = 'stars' | 'textWall' | 'pipeline' | 'split' | 'bars' | 'logo';
+
+export type KineticScene = {
+  chapter: string; setup: string; headline: string; keyword: string;
+  textAnim: TextAnim; diagram: DiagramKind; focus: {x: number; y: number}; headlineAt?: number;
+};
+
+export const KINETIC: Record<string, KineticScene> = {
+  repo_hook: {chapter: 'TRENDING', setup: 'REPO PALING PANAS HARI INI', headline: 'NAIK 1.055 BINTANG DALAM SEHARI', keyword: '1.055', textAnim: 'glowPop', diagram: 'stars', focus: {x: 0.5, y: 0.46}},
+  repo_problem: {chapter: 'MASALAH', setup: 'CARA AI BIASA MENJAWAB', headline: 'DINDING TEKS YANG TIDAK TERBACA', keyword: 'DINDING TEKS', textAnim: 'blurUp', diagram: 'textWall', focus: {x: 0.5, y: 0.42}},
+  repo_pipeline: {chapter: 'CARA KERJA', setup: 'SATU BAHASA, EMPAT FRAMEWORK', headline: 'KODE RINGKAS JADI KOMPONEN', keyword: 'KOMPONEN', textAnim: 'maskSlide', diagram: 'pipeline', focus: {x: 0.5, y: 0.44}},
+  repo_demo: {chapter: 'BUKTI', setup: 'REKAMAN PLAYGROUND ASLI', headline: 'KIRI KODE, KANAN TAMPILAN', keyword: 'TAMPILAN', textAnim: 'tracking', diagram: 'split', focus: {x: 0.5, y: 0.45}},
+  repo_facts: {chapter: 'KENAPA PENTING', setup: 'DIBANDING JSON BIASA', headline: '67 PERSEN LEBIH HEMAT TOKEN', keyword: '67', textAnim: 'drawUnderline', diagram: 'bars', focus: {x: 0.5, y: 0.44}},
+  repo_cta: {chapter: 'SIMPAN', setup: 'INFO MENARIK LAINNYA', headline: 'IKUTI EXELYN', keyword: 'EXELYN', textAnim: 'glowPop', diagram: 'logo', focus: {x: 0.5, y: 0.42}},
+};
+
+const Blob: React.FC<{x: number; y: number; r: number; o: number; speed: number; phase: number}> = ({x, y, r, o, speed, phase}) => {
+  const f = useCurrentFrame();
+  return <div style={{position: 'absolute', left: x + Math.sin(f / speed + phase) * 60 - r / 2, top: y + Math.cos(f / (speed * 1.3) + phase) * 80 - r / 2, width: r, height: r, borderRadius: '50%', background: `radial-gradient(circle, rgba(255,255,255,${o}) 0%, rgba(255,255,255,0) 68%)`, filter: 'blur(90px)'}} />;
+};
+
+export const KineticBackground: React.FC = () => (
+  <AbsoluteFill style={{background: K.bg, overflow: 'hidden'}}>
+    <Blob x={220} y={520} r={900} o={0.10} speed={210} phase={0} />
+    <Blob x={860} y={1200} r={820} o={0.08} speed={260} phase={2.1} />
+    <Blob x={540} y={1750} r={700} o={0.06} speed={320} phase={4.2} />
+    <div style={{position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px)', backgroundSize: '90px 90px'}} />
+  </AbsoluteFill>
+);
+
+const useCamera = (dur: number, keywordAt: number, focus: {x: number; y: number}) => {
+  const f = useCurrentFrame();
+  const push = interpolate(f, [0, dur], [1, 1.045], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  const punch = interpolate(f, [keywordAt, keywordAt + 20, keywordAt + 80], [0, 0.03, 0], {...clamp, easing: easeOut});
+  const exit = interpolate(f, [dur - 16, dur], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)});
+  return {
+    transform: `translate(${Math.sin(f / 74) * 7}px, ${Math.cos(f / 96) * 9}px) rotate(${Math.sin(f / 120) * 0.4}deg) scale(${push + punch})`,
+    transformOrigin: `${focus.x * 100}% ${focus.y * 100}%`,
+    filter: `blur(${exit * 9}px)`,
+    opacity: 1 - exit * 0.85,
+  };
+};
+
+const Keyword: React.FC<{text: string; frame: number; glow: number}> = ({text, frame, glow}) => {
+  const pulse = 0.85 + Math.sin(frame / 26) * 0.15;
+  return <span style={{color: '#fff', textShadow: `0 0 ${28 + glow * 34}px rgba(255,255,255,${0.22 * pulse}), 0 0 ${70 + glow * 40}px rgba(255,255,255,${0.12 * pulse})`}}>{text}</span>;
+};
+
+const KineticText: React.FC<{scene: KineticScene; dur: number}> = ({scene, dur}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const setupIn = interpolate(f, [2, 20], [0, 1], {...clamp, easing: easeOut});
+  const headlineAt = scene.headlineAt ?? 12;
+  const keywordAt = headlineAt + 26;
+  const exit = interpolate(f, [dur - 22, dur], [0, 1], clamp);
+  const words = scene.headline.split(' ');
+  const kw = scene.keyword.toLowerCase().replace(/[^a-z0-9.]/g, '');
+  const glow = interpolate(f, [keywordAt, keywordAt + 30], [0, 1], clamp);
+  const wordStyle = (isKw: boolean, i: number): React.CSSProperties => {
+    const delay = headlineAt + i * 4;
+    if (scene.textAnim === 'maskSlide') {
+      const p = spring({frame: f - delay, fps, config: {damping: 20, stiffness: 140, mass: 0.8}});
+      return {display: 'inline-block', transform: `translateY(${(1 - p) * 105}%)`, opacity: p > 0.02 ? 1 : 0};
+    }
+    if (scene.textAnim === 'tracking') {
+      const p = interpolate(f, [delay, delay + 24], [0, 1], {...clamp, easing: easeOut});
+      return {display: 'inline-block', opacity: p, letterSpacing: `${interpolate(p, [0, 1], [10, -2])}px`, filter: `blur(${(1 - p) * 6}px)`};
+    }
+    const p = spring({frame: f - delay, fps, config: {damping: 14, stiffness: 120, mass: 0.7}});
+    const isGlow = scene.textAnim === 'glowPop' && isKw;
+    return {display: 'inline-block', opacity: Math.min(1, p * 1.4), transform: `translateY(${(1 - p) * 24}px) scale(${isGlow ? 0.92 + p * 0.08 : 1})`, filter: `blur(${(1 - p) * 12}px)`};
+  };
+  return (
+    <div style={{position: 'absolute', left: 72, right: 72, top: 300, opacity: 1 - exit, transform: `translateY(${-exit * 16}px)`, filter: `blur(${exit * 10}px)`}}>
+      <div style={{fontFamily: K.font, fontSize: 24, fontWeight: 500, letterSpacing: 5, textTransform: 'uppercase', color: K.soft, opacity: setupIn, transform: `translateY(${(1 - setupIn) * 18}px)`, filter: `blur(${(1 - setupIn) * 8}px)`}}>{scene.setup}</div>
+      <div style={{marginTop: 26, display: 'flex', flexWrap: 'wrap', columnGap: 16, rowGap: 4, fontFamily: K.font, fontSize: 84, lineHeight: 1.06, fontWeight: 800, letterSpacing: -2, color: K.ink}}>
+        {words.map((word, i) => {
+          const isKw = word.toLowerCase().replace(/[^a-z0-9.]/g, '').startsWith(kw) && kw.length > 0;
+          return (
+            <span key={`${word}-${i}`} style={{overflow: 'hidden', display: 'inline-block', paddingBottom: 6}}>
+              <span style={wordStyle(isKw, i)}>{isKw ? <Keyword text={word} frame={f} glow={glow} /> : word}</span>
+            </span>
+          );
+        })}
+      </div>
+      {scene.textAnim === 'drawUnderline' ? <div style={{marginTop: 18, height: 3, width: `${interpolate(f, [keywordAt, keywordAt + 34], [0, 46], {...clamp, easing: easeOut})}%`, background: 'linear-gradient(90deg, rgba(255,255,255,0.85), rgba(255,255,255,0))'}} /> : null}
+    </div>
+  );
+};
+
+const Glass: React.FC<React.PropsWithChildren<{style?: React.CSSProperties}>> = ({children, style}) => {
+  const f = useCurrentFrame();
+  const shimmer = (f * 0.6) % 320;
+  return (
+    <div style={{position: 'relative', borderRadius: 24, background: K.glassFill, border: `1px solid ${K.glassBorder}`, backdropFilter: 'blur(24px)', WebkitBackdropFilter: 'blur(24px)', boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.22), 0 18px 46px rgba(0,0,0,0.45)', overflow: 'hidden', ...style}}>
+      <div style={{position: 'absolute', top: 0, left: shimmer - 160, width: 160, height: '100%', background: 'linear-gradient(100deg, transparent, rgba(255,255,255,0.10), transparent)', transform: 'skewX(-14deg)'}} />
+      {children}
+    </div>
+  );
+};
+
+const DashedLine: React.FC<{x1: number; y1: number; x2: number; y2: number; progress: number; speed?: number}> = ({x1, y1, x2, y2, progress, speed = 90}) => {
+  const f = useCurrentFrame();
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  const travel = (f % speed) / speed;
+  return (
+    <>
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="rgba(255,255,255,0.30)" strokeWidth={2} strokeDasharray="8 8" strokeDashoffset={len - len * progress} />
+      {progress > 0.98 ? <circle cx={x1 + (x2 - x1) * travel} cy={y1 + (y2 - y1) * travel} r={4} fill="rgba(255,255,255,0.9)" /> : null}
+    </>
+  );
+};
+
+const Node: React.FC<{x: number; y: number; label: string; delay: number; size?: number}> = ({x, y, label, delay, size = 118}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const s = spring({frame: f - delay, fps, config: {damping: 12, stiffness: 150, mass: 0.6}});
+  return (
+    <div style={{position: 'absolute', left: x - size / 2, top: y - size / 2 + Math.sin(f / 34 + delay) * 5, width: size, height: size, transform: `scale(${0.6 + s * 0.46 - (s > 1 ? (s - 1) * 0.06 : 0)})`, opacity: Math.min(1, s * 1.6)}}>
+      <Glass style={{width: size, height: size, borderRadius: size / 2, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+        <span style={{fontFamily: K.font, fontSize: 20, fontWeight: 700, letterSpacing: 1, color: K.ink, textAlign: 'center', padding: 6}}>{label}</span>
+      </Glass>
+    </div>
+  );
+};
+
+const StarsDiagram: React.FC<{dur: number}> = ({dur}) => {
+  const f = useCurrentFrame();
+  const value = Math.round(interpolate(f, [10, Math.min(dur - 30, 150)], [0, 18860], clamp));
+  return (
+    <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', paddingBottom: 420}}>
+      <svg width={900} height={900} style={{position: 'absolute'}}>
+        {Array.from({length: 26}).map((_, i) => {
+          const a = (i / 26) * Math.PI * 2 + f / 260;
+          const r = 300 + Math.sin(f / 50 + i) * 26;
+          return <circle key={i} cx={450 + Math.cos(a) * r} cy={450 + Math.sin(a) * r} r={i % 5 === 0 ? 3.4 : 2} fill={`rgba(255,255,255,${0.18 + (i % 4) * 0.12})`} />;
+        })}
+      </svg>
+      <div style={{transform: `scale(${1 + Math.sin(f / 40) * 0.02})`, textAlign: 'center'}}>
+        <div style={{fontFamily: K.font, fontSize: 168, fontWeight: 800, letterSpacing: -6, color: K.ink, textShadow: '0 0 60px rgba(255,255,255,0.25)'}}>{value.toLocaleString('id-ID')}</div>
+        <div style={{fontFamily: K.font, fontSize: 26, letterSpacing: 6, color: K.soft}}>BINTANG · +1.055 HARI INI</div>
+      </div>
+    </div>
+  );
+};
+
+const TextWallDiagram: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', paddingBottom: 420}}>
+      <Glass style={{width: 760, padding: 34}}>
+        {Array.from({length: 11}).map((_, i) => {
+          const p = interpolate(f, [8 + i * 4, 26 + i * 4], [0, 1], clamp);
+          return <div key={i} style={{height: 16, marginTop: 14, borderRadius: 8, width: `${62 + ((i * 31) % 34)}%`, background: `rgba(255,255,255,${0.30 - i * 0.015})`, opacity: p, transform: `translateX(${(1 - p) * -18}px)`}} />;
+        })}
+        <div style={{marginTop: 26, display: 'flex', gap: 12, justifyContent: 'flex-end'}}>
+          {['TOMBOL', 'TABEL', 'GRAFIK'].map((t, i) => {
+            const p = interpolate(f, [70 + i * 14, 90 + i * 14], [0, 1], clamp);
+            return <div key={t} style={{padding: '12px 20px', borderRadius: 14, border: `1px solid ${K.glassBorder}`, fontFamily: K.font, fontSize: 20, letterSpacing: 2, color: K.ink, opacity: p, transform: `translateY(${(1 - p) * 14}px)`}}>{t}</div>;
+          })}
+        </div>
+      </Glass>
+    </div>
+  );
+};
+
+const PipelineDiagram: React.FC = () => {
+  const f = useCurrentFrame();
+  const steps = ['AI MENULIS', 'JADI KOMPONEN', 'TAMPIL DI LAYAR'];
+  const ys = [560, 830, 1100];
+  return (
+    <div style={{position: 'absolute', inset: 0, paddingBottom: 420}}>
+      <svg width={1080} height={1400} style={{position: 'absolute', top: 120}}>
+        {ys.slice(0, -1).map((y, i) => (
+          <DashedLine key={i} x1={540} y1={y + 62} x2={540} y2={ys[i + 1] - 62} progress={interpolate(f, [26 + i * 22, 56 + i * 22], [0, 1], clamp)} speed={70 + i * 15} />
+        ))}
+      </svg>
+      {steps.map((s, i) => <Node key={s} x={540} y={ys[i]} label={s} delay={8 + i * 22} size={i === 1 ? 168 : 150} />)}
+      <div style={{position: 'absolute', top: 1210, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 12}}>
+        {['REACT', 'VUE', 'SVELTE', 'ANGULAR'].map((fw, i) => {
+          const p = interpolate(f, [80 + i * 8, 100 + i * 8], [0, 1], clamp);
+          return <div key={fw} style={{padding: '10px 18px', borderRadius: 999, border: `1px solid ${K.line}`, fontFamily: K.font, fontSize: 16, letterSpacing: 2, color: K.soft, opacity: p}}>{fw}</div>;
+        })}
+      </div>
+    </div>
+  );
+};
+
+const SplitDiagram: React.FC = () => {
+  const f = useCurrentFrame();
+  const enter = interpolate(f, [4, 24], [0, 1], {...clamp, easing: easeOut});
+  return (
+    <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', paddingBottom: 420}}>
+      <div style={{width: 940, opacity: enter, transform: `scale(${0.96 + enter * 0.04})`, borderRadius: 22, overflow: 'hidden', border: `1px solid ${K.glassBorder}`, boxShadow: '0 26px 70px rgba(0,0,0,0.6)'}}>
+        <OffthreadVideo src={staticFile('openui/demo.mp4')} startFrom={60} muted style={{width: '100%', display: 'block'}} />
+      </div>
+    </div>
+  );
+};
+
+const BarsDiagram: React.FC<{dur: number}> = ({dur}) => {
+  const f = useCurrentFrame();
+  const json = interpolate(f, [10, Math.min(dur - 30, 110)], [0, 100], {...clamp, easing: easeOut});
+  const openui = interpolate(f, [20, Math.min(dur - 20, 120)], [0, 33], {...clamp, easing: easeOut});
+  const rows = [{label: 'JSON BIASA', v: json, note: '100%'}, {label: 'OPENUI LANG', v: openui, note: '33%'}];
+  return (
+    <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 420, gap: 34}}>
+      {rows.map((r, i) => (
+        <div key={r.label} style={{width: 820}}>
+          <div style={{display: 'flex', justifyContent: 'space-between', fontFamily: K.font, fontSize: 20, letterSpacing: 3, color: K.soft, marginBottom: 12}}><span>{r.label}</span><span style={{color: K.ink}}>{r.note}</span></div>
+          <div style={{height: 26, borderRadius: 13, background: 'rgba(255,255,255,0.06)', border: `1px solid ${K.line}`, overflow: 'hidden'}}>
+            <div style={{height: '100%', width: `${r.v}%`, background: i === 0 ? 'rgba(255,255,255,0.22)' : 'linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0.55))', boxShadow: i === 1 ? '0 0 24px rgba(255,255,255,0.35)' : 'none'}} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const LogoDiagram: React.FC = () => {
+  const f = useCurrentFrame();
+  const ring = (f % 90) / 90;
+  return (
+    <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', paddingBottom: 420}}>
+      <div style={{position: 'absolute', width: 260 + ring * 520, height: 260 + ring * 520, borderRadius: '50%', border: '1px solid rgba(255,255,255,0.16)', opacity: 1 - ring}} />
+      <div style={{position: 'absolute', width: 300, height: 300, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,255,255,0.14), transparent 70%)', filter: 'blur(20px)'}} />
+      <div style={{fontFamily: K.font, fontSize: 84, fontWeight: 800, letterSpacing: 14, color: K.ink, textShadow: '0 0 50px rgba(255,255,255,0.35)'}}>EXELYN</div>
+    </div>
+  );
+};
+
+const KineticScene: React.FC<{scene: KineticScene; dur: number}> = ({scene, dur}) => {
+  const f = useCurrentFrame();
+  const camera = useCamera(dur, 38, scene.focus);
+  const diagramIn = interpolate(f, [10, 34], [0, 1], {...clamp, easing: easeOut});
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={camera}>
+        <div style={{opacity: diagramIn, transform: `translateY(${(1 - diagramIn) * 26}px)`}}>
+          {scene.diagram === 'stars' ? <StarsDiagram dur={dur} /> : null}
+          {scene.diagram === 'textWall' ? <TextWallDiagram /> : null}
+          {scene.diagram === 'pipeline' ? <PipelineDiagram /> : null}
+          {scene.diagram === 'split' ? <SplitDiagram /> : null}
+          {scene.diagram === 'bars' ? <BarsDiagram dur={dur} /> : null}
+          {scene.diagram === 'logo' ? <LogoDiagram /> : null}
+        </div>
+        <KineticText scene={scene} dur={dur} />
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+const Chrome: React.FC<{scenes: VideoProps['scenes']; total: number}> = ({scenes, total}) => {
+  const f = useCurrentFrame();
+  const active = Math.max(0, scenes.findIndex((s) => f >= s.startFrame && f < s.endFrame));
+  const scene = scenes[active];
+  const slide = interpolate(f - (scene?.startFrame ?? 0), [0, 10], [0, 1], {...clamp, easing: easeOut});
+  const chapter = KINETIC[scene?.id ?? '']?.chapter ?? '';
+  return (
+    <>
+      <div style={{position: 'absolute', top: 84, left: 72, right: 72, display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+        <div style={{overflow: 'hidden', height: 34}}>
+          <div style={{transform: `translateY(${(1 - slide) * 34}px)`, fontFamily: K.font, fontSize: 20, letterSpacing: 4, color: K.soft}}>{`0${active + 1}/0${scenes.length} · ${chapter}`}</div>
+        </div>
+        <div style={{fontFamily: K.font, fontSize: 20, letterSpacing: 4, color: K.faint}}>EXELYN</div>
+      </div>
+      <div style={{position: 'absolute', bottom: 0, left: 0, right: 0, height: 4, background: 'rgba(255,255,255,0.06)'}}>
+        <div style={{height: '100%', width: `${(f / total) * 100}%`, background: 'linear-gradient(90deg, rgba(255,255,255,0.5), #fff)', boxShadow: '0 0 18px rgba(255,255,255,0.5)'}} />
+      </div>
+    </>
+  );
+};
+
+export const KineticVideo: React.FC<VideoProps> = ({scenes, captions, audio, durationInFrames}) => (
+  <AbsoluteFill style={{backgroundColor: K.bg, overflow: 'hidden'}}>
+    <KineticBackground />
+    {scenes.map((scene) => {
+      const meta = KINETIC[scene.id];
+      if (!meta) return null;
+      return (
+        <Sequence key={scene.id} from={scene.startFrame} durationInFrames={Math.max(1, scene.endFrame - scene.startFrame)} layout="none" name={scene.id}>
+          <KineticScene scene={meta} dur={scene.endFrame - scene.startFrame} />
+        </Sequence>
+      );
+    })}
+    <KaraokeCaptions chunks={captions.chunks} />
+    <Chrome scenes={scenes} total={durationInFrames} />
+    <Audio src={staticFile(audio)} />
+  </AbsoluteFill>
+);
