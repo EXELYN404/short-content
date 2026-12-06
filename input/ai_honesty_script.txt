@@ -1,0 +1,6 @@
+AI ini baru saja mengarang fakta, dan dia sangat percaya diri.
+Percobaan pertama. Saya tanya, kapan Indonesia merdeka di tahun lima puluhan. AI menjawab dengan tahun, nama tokoh, dan tanggal. Masalahnya, pertanyaannya jebakan. Indonesia merdeka tahun empat lima.
+AI tidak salah karena bodoh. AI salah karena dipaksa menjawab.
+Percobaan kedua. Pertanyaan sama, tapi saya tambah satu kalimat: kalau tidak tahu, bilang tidak tahu. Hasilnya langsung berbeda. AI menolak premis yang salah.
+Jadi ada tiga kebiasaan yang perlu kamu pakai. Minta sumbernya. Minta AI mengulang pertanyaan dengan kata-katanya sendiri. Dan bilang terus terang, boleh jawab tidak tahu.
+AI itu alat, bukan guru. Simpan video ini, dan ikuti EXELYN untuk tes AI berikutnya.

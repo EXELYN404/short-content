@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EXELYN flat cel character preview</title>
+<style>html,body{margin:0;background:#0a0c10}#stage{display:block}</style>
+<script type="importmap">
+{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}
+</script>
+</head>
+<body>
+<canvas id="stage" width="2400" height="3000"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import {createTown} from './scenes/town.js';
+import {createCharacterTexture} from './scenes/stickman2d.js';
+
+const PANEL_W = 1200;
+const PANEL_H = 1500;
+const canvas = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true});
+renderer.setPixelRatio(1);
+renderer.setSize(2400, 3000, false);
+
+const {scene} = createTown(renderer);
+
+const charH = 1.55;
+const charW = charH * 0.5;
+const plane = new THREE.Mesh(
+  new THREE.PlaneGeometry(charW, charH),
+  new THREE.MeshBasicMaterial({transparent: true, toneMapped: false}),
+);
+plane.position.set(0, charH / 2, 0);
+scene.add(plane);
+
+const caster = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.17, 0.19, charH * 0.92, 16),
+  new THREE.MeshBasicMaterial({colorWrite: false, depthWrite: false}),
+);
+caster.position.set(0, charH * 0.46, 0);
+caster.castShadow = true;
+scene.add(caster);
+
+const blobCanvas = document.createElement('canvas');
+blobCanvas.width = blobCanvas.height = 256;
+const bctx = blobCanvas.getContext('2d');
+const grad = bctx.createRadialGradient(128, 128, 8, 128, 128, 126);
+grad.addColorStop(0, 'rgba(0,0,0,0.42)');
+grad.addColorStop(1, 'rgba(0,0,0,0)');
+bctx.fillStyle = grad;
+bctx.fillRect(0, 0, 256, 256);
+const blob = new THREE.Mesh(
+  new THREE.PlaneGeometry(1.0, 0.55),
+  new THREE.MeshBasicMaterial({map: new THREE.CanvasTexture(blobCanvas), transparent: true, depthWrite: false, toneMapped: false}),
+);
+blob.rotation.x = -Math.PI / 2;
+blob.position.set(0, 0.012, 0.02);
+scene.add(blob);
+
+const poses = [
+  {bounce: 0, armL: 0.22, armR: -0.22, elbowL: 0.1, elbowR: -0.1, eyes: 'normal', brows: 'neutral', mouth: 'smile'},
+  {bounce: 0, armL: 0.22, armR: -0.22, eyes: 'normal', brows: 'neutral', mouth: 'smile'},
+  {bounce: 0.02, armL: 0.55, armR: -0.55, elbowL: 0.5, elbowR: -0.5, eyes: 'wide', brows: 'raised', mouth: 'open'},
+  {bounce: 0, armL: 0.3, armR: -0.35, elbowL: 0.35, elbowR: -0.2, eyes: 'normal', brows: 'neutral', mouth: 'smile', squash: 0.74, headTilt: 0.05},
+];
+const textures = poses.map((pose) => createCharacterTexture(THREE, {width: 1024, height: 2048, pose}));
+
+const views = [
+  {pos: [0, 1.1, 3.4], target: [0, 0.85, 0], fov: 34},
+  {pos: [0.02, 1.33, 1.15], target: [0, 1.3, 0], fov: 26},
+  {pos: [0.02, 1.33, 1.15], target: [0, 1.3, 0], fov: 26},
+  {pos: [1.5, 1.25, 3.0], target: [0, 0.88, 0], fov: 34},
+];
+
+const cameras = views.map((v) => {
+  const camera = new THREE.PerspectiveCamera(v.fov, PANEL_W / PANEL_H, 0.05, 60);
+  camera.position.set(...v.pos);
+  camera.lookAt(...v.target);
+  return camera;
+});
+
+renderer.setScissorTest(true);
+cameras.forEach((camera, index) => {
+  plane.material.map = textures[index].texture;
+  plane.material.needsUpdate = true;
+  plane.quaternion.copy(camera.quaternion);
+  const col = index % 2;
+  const row = Math.floor(index / 2);
+  const x = col * PANEL_W;
+  const y = 3000 - (row + 1) * PANEL_H;
+  renderer.setViewport(x, y, PANEL_W, PANEL_H);
+  renderer.setScissor(x, y, PANEL_W, PANEL_H);
+  renderer.render(scene, camera);
+});
+
+window.__previewReady = true;
+</script>
+</body>
+</html>

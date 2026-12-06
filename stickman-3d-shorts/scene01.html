@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>scene 01 preview</title>
+<style>html,body{margin:0;background:#0a0c10}#stage{display:block}</style>
+<script type="importmap">
+{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}
+</script>
+</head>
+<body>
+<canvas id="stage" width="1440" height="2560"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import {createTown} from './scenes/town.js';
+import {createCharacterTexture} from './scenes/stickman2d.js';
+import {createCrowdTexture} from './scenes/crowd.js';
+
+const W = 1440;
+const H = 2560;
+const canvas = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true});
+renderer.setPixelRatio(1);
+renderer.setSize(W, H, false);
+
+const {scene} = createTown(renderer);
+
+// crowd wall behind the character
+const crowd = new THREE.Mesh(
+  new THREE.PlaneGeometry(26, 6.0),
+  new THREE.MeshBasicMaterial({map: createCrowdTexture(THREE), transparent: true, depthWrite: false, toneMapped: false}),
+);
+crowd.position.set(0, 3.0, -7.6);
+scene.add(crowd);
+
+// main character
+const charH = 1.55;
+const charW = charH * 0.5;
+const pose = {armR: -2.45, elbowR: -0.35, armL: 0.35, elbowL: 0.15, brows: 'raised', mouth: 'open', headTilt: -0.04};
+const tex = createCharacterTexture(THREE, {width: 1024, height: 2048, pose});
+const plane = new THREE.Mesh(new THREE.PlaneGeometry(charW, charH), new THREE.MeshBasicMaterial({map: tex.texture, transparent: true, toneMapped: false}));
+plane.position.set(0, charH / 2, 1.2);
+scene.add(plane);
+
+const caster = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.19, charH * 0.92, 16), new THREE.MeshBasicMaterial({colorWrite: false, depthWrite: false}));
+caster.position.set(0, charH * 0.46, 1.2);
+caster.castShadow = true;
+scene.add(caster);
+
+const blobCanvas = document.createElement('canvas');
+blobCanvas.width = blobCanvas.height = 256;
+const bctx = blobCanvas.getContext('2d');
+const grad = bctx.createRadialGradient(128, 128, 8, 128, 128, 126);
+grad.addColorStop(0, 'rgba(0,0,0,0.45)');
+grad.addColorStop(1, 'rgba(0,0,0,0)');
+bctx.fillStyle = grad;
+bctx.fillRect(0, 0, 256, 256);
+const blob = new THREE.Mesh(
+  new THREE.PlaneGeometry(1.0, 0.55),
+  new THREE.MeshBasicMaterial({map: new THREE.CanvasTexture(blobCanvas), transparent: true, depthWrite: false, toneMapped: false}),
+);
+blob.rotation.x = -Math.PI / 2;
+blob.position.set(0, 0.012, 1.22);
+scene.add(blob);
+
+const camera = new THREE.PerspectiveCamera(38, W / H, 0.05, 80);
+camera.position.set(0.2, 0.7, 4.6);
+camera.lookAt(0, 1.0, 0.8);
+plane.quaternion.copy(camera.quaternion);
+
+renderer.render(scene, camera);
+window.__previewReady = true;
+</script>
+</body>
+</html>

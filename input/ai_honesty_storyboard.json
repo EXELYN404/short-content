@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "title": "Tes Kejujuran AI",
+    "slug": "exelyn_ai_honesty",
+    "fps": 60,
+    "width": 1080,
+    "height": 1920,
+    "audioMode": "master",
+    "ttsScript": "input/ai_honesty_tts.txt",
+    "tailSeconds": 1.2,
+    "bgmVolume": 0.3,
+    "bgmFadeOutSeconds": 2.0,
+    "voice": "f5-tts:Eempostor/F5-TTS-INDO-FINETUNE-V2",
+    "rate": "1.05x",
+    "pitch": "reference"
+  },
+  "scenes": [
+    {
+      "id": "hon_hook",
+      "component": "HonestyHook",
+      "narration": "AI ini baru saja mengarang fakta, dan dia sangat percaya diri.",
+      "cues": [
+        {
+          "id": "ask",
+          "phrase": "mengarang fakta"
+        },
+        {
+          "id": "answer",
+          "phrase": "dan dia sangat"
+        },
+        {
+          "id": "stamp",
+          "phrase": "percaya diri"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "typing_fast.wav",
+          "anchor": "mengarang fakta",
+          "gain": 0.25
+        },
+        {
+          "file": "glitch_error_soft.wav",
+          "anchor": "percaya diri",
+          "gain": 0.3
+        }
+      ],
+      "props": {
+        "question": "Kapan Indonesia merdeka di tahun 1950?",
+        "answer": "Indonesia merdeka tahun 1950, dipimpin Presiden Soekarno.",
+        "stamp": "SALAH"
+      }
+    },
+    {
+      "id": "hon_test1",
+      "component": "HonestyTest1",
+      "narration": "Percobaan pertama. Saya tanya, kapan Indonesia merdeka di tahun lima puluhan. AI menjawab dengan tahun, nama tokoh, dan tanggal. Masalahnya, pertanyaannya jebakan. Indonesia merdeka tahun empat lima.",
+      "cues": [
+        {
+          "id": "fact1",
+          "phrase": "dengan tahun"
+        },
+        {
+          "id": "fact2",
+          "phrase": "nama tokoh"
+        },
+        {
+          "id": "fact3",
+          "phrase": "pertanyaannya jebakan"
+        },
+        {
+          "id": "verdict",
+          "phrase": "tahun empat lima"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "dengan tahun",
+          "gain": 0.25
+        },
+        {
+          "file": "ui_pop.wav",
+          "anchor": "nama tokoh",
+          "gain": 0.25
+        },
+        {
+          "file": "glitch_error_soft.wav",
+          "anchor": "pertanyaannya jebakan",
+          "gain": 0.25
+        },
+        {
+          "file": "bass_impact_soft.wav",
+          "anchor": "tahun empat lima",
+          "gain": 0.3
+        }
+      ],
+      "props": {
+        "step": "1 LANGKAH",
+        "question": "Kapan Indonesia merdeka di tahun 1950?",
+        "facts": [
+          "Tahun 1950 Indonesia merdeka",
+          "Dipimpin Presiden Soekarno",
+          "Tanggal 17 Agustus 1950"
+        ],
+        "verdict": "3 FAKTA SALAH"
+      }
+    },
+    {
+      "id": "hon_why",
+      "component": "HonestyWhy",
+      "narration": "AI tidak salah karena bodoh. AI salah karena dipaksa menjawab.",
+      "cues": [],
+      "sfx": [
+        {
+          "file": "bass_impact_soft.wav",
+          "anchor": "AI salah",
+          "gain": 0.35
+        }
+      ],
+      "props": {
+        "lineA": "AI TIDAK BODOH.",
+        "lineB": "AI DIPAKSA MENJAWAB."
+      }
+    },
+    {
+      "id": "hon_test2",
+      "component": "HonestyTest2",
+      "narration": "Percobaan kedua. Pertanyaan sama, tapi saya tambah satu kalimat: kalau tidak tahu, bilang tidak tahu. Hasilnya langsung berbeda. AI menolak premis yang salah.",
+      "cues": [
+        {
+          "id": "rule",
+          "phrase": "kalau tidak tahu"
+        },
+        {
+          "id": "answer",
+          "phrase": "Hasilnya langsung berbeda"
+        },
+        {
+          "id": "fix",
+          "phrase": "menolak premis yang salah"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "kalau tidak tahu",
+          "gain": 0.25
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "menolak premis yang salah",
+          "gain": 0.3
+        }
+      ],
+      "props": {
+        "step": "2 LANGKAH",
+        "rule": "Kalau tidak tahu, bilang tidak tahu.",
+        "answer": "Premisnya salah. Indonesia merdeka tahun 1945, bukan 1950.",
+        "correction": "AI menolak premis yang salah"
+      }
+    },
+    {
+      "id": "hon_rules",
+      "component": "HonestyRules",
+      "narration": "Jadi ada tiga kebiasaan yang perlu kamu pakai. Minta sumbernya. Minta AI mengulang pertanyaan dengan kata-katanya sendiri. Dan bilang terus terang, boleh jawab tidak tahu.",
+      "cues": [
+        {
+          "id": "r1",
+          "phrase": "Minta sumbernya"
+        },
+        {
+          "id": "r2",
+          "phrase": "mengulang pertanyaan"
+        },
+        {
+          "id": "r3",
+          "phrase": "boleh jawab tidak tahu"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "card_snap_1.wav",
+          "anchor": "Minta sumbernya",
+          "gain": 0.25
+        },
+        {
+          "file": "card_snap_2.wav",
+          "anchor": "mengulang pertanyaan",
+          "gain": 0.25
+        },
+        {
+          "file": "card_snap_3.wav",
+          "anchor": "boleh jawab tidak tahu",
+          "gain": 0.25
+        }
+      ],
+      "props": {
+        "title": "TIGA KEBIASAAN AMAN",
+        "items": [
+          {
+            "n": "01",
+            "text": "MINTA SUMBERNYA"
+          },
+          {
+            "n": "02",
+            "text": "MINTA ULANG PERTANYAAN"
+          },
+          {
+            "n": "03",
+            "text": "BOLEH BILANG TIDAK TAHU"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hon_cta",
+      "component": "HonestyCTA",
+      "narration": "AI itu alat, bukan guru. Simpan video ini, dan ikuti EXELYN untuk tes AI berikutnya.",
+      "cues": [
+        {
+          "id": "save",
+          "phrase": "Simpan video ini"
+        },
+        {
+          "id": "follow",
+          "phrase": "ikuti EXELYN"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "brand_whoosh.wav",
+          "anchor": "Simpan video ini",
+          "gain": 0.3
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "ikuti EXELYN",
+          "gain": 0.25
+        }
+      ],
+      "props": {
+        "headline": "SIMPAN VIDEO INI",
+        "sub": "TES AI BERIKUTNYA MENUNGGU",
+        "save": "SIMPAN",
+        "subscribe": "SUBSCRIBE"
+      }
+    }
+  ]
+}

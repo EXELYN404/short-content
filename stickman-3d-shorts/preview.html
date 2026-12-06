@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EXELYN stickman preview</title>
+<style>
+  html, body { margin: 0; background: #07090c; }
+  #stage { display: block; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/node_modules/three/build/three.module.js",
+    "three/addons/": "/node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="stage" width="2400" height="3000"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import {createStudio} from './scenes/studio.js';
+import {createStickman, loadLogoIcon} from './scenes/stickman.js';
+
+const PANEL_W = 1200;
+const PANEL_H = 1500;
+const canvas = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true});
+renderer.setPixelRatio(1);
+renderer.setSize(2400, 3000, false);
+renderer.setScissorTest(true);
+
+const {scene} = createStudio(renderer, {width: PANEL_W, height: PANEL_H});
+const icon = await loadLogoIcon();
+const man = createStickman({logoIcon: icon});
+scene.add(man.root);
+
+const views = [
+  {name: 'front', pos: [0, 0.85, 3.0], target: [0, 0.78, 0], fov: 32},
+  {name: 'three-quarter', pos: [1.55, 0.95, 2.5], target: [0, 0.78, 0], fov: 32},
+  {name: 'face', pos: [0.2, 1.37, 0.9], target: [0, 1.31, 0], fov: 26},
+  {name: 'logo', pos: [0.11, 0.93, 0.52], target: [0, 0.9, 0], fov: 26},
+];
+
+const cameras = views.map((v) => {
+  const camera = new THREE.PerspectiveCamera(v.fov, PANEL_W / PANEL_H, 0.05, 40);
+  camera.position.set(...v.pos);
+  camera.lookAt(...v.target);
+  return camera;
+});
+
+const draw = () => {
+  renderer.setScissorTest(true);
+  cameras.forEach((camera, index) => {
+    const col = index % 2;
+    const row = Math.floor(index / 2);
+    const x = col * PANEL_W;
+    const y = 3000 - (row + 1) * PANEL_H;
+    renderer.setViewport(x, y, PANEL_W, PANEL_H);
+    renderer.setScissor(x, y, PANEL_W, PANEL_H);
+    renderer.render(scene, camera);
+  });
+};
+
+draw();
+window.__previewReady = true;
+window.__views = views.map((v) => v.name);
+</script>
+</body>
+</html>

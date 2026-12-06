@@ -1,7 +1,7 @@
 {
-  "slug": "exelyn_offline_ai",
-  "title": "AI Pintar Offline di Laptop Kentang",
-  "script": "input/offline_ai_script.txt",
-  "storyboard": "input/offline_ai_storyboard.json",
-  "tts_script": "input/offline_ai_tts.txt"
+  "slug": "exelyn_ai_honesty",
+  "title": "Tes Kejujuran AI",
+  "script": "input/ai_honesty_script.txt",
+  "storyboard": "input/ai_honesty_storyboard.json",
+  "tts_script": "input/ai_honesty_tts.txt"
 }

@@ -1,4 +1,4 @@
-import {GLASS, PALETTE, STYLE, TYPOGRAPHY} from './style/darkGlassMono';
+import {GLASS, PALETTE, STYLE, TYPOGRAPHY} from './style/neonDarkUI';
 
 export {STYLE};
 

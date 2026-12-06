@@ -23,6 +23,7 @@ import {VibeOutro} from './scenes/VibeOutro';
 import {CvaHook, CvaTask, CvaChatbot, CvaAgent, CvaHands, CvaLoop, CvaDecision, CvaReveal, CvaOutro} from './scenes/CvaScenes';
 import {GvaHook, GvaNews, GvaPrice, GvaTools, GvaSource, GvaOutro} from './scenes/GvaScenes';
 import {SketchHook, SketchSketch, SketchUpload, SketchBuild, SketchPreview, SketchInteract, SketchPayoff, SketchCTA} from './scenes/SketchScenes';
+import {HonestyHook, HonestyTest1, HonestyWhy, HonestyTest2, HonestyRules, HonestyCTA} from './scenes/HonestyScenes';
 import {OfflineHook, OfflineInstall, OfflineModel, OfflineRun, OfflinePerks, OfflineCTA} from './scenes/OfflineScenes';
 import {VersusHook} from './scenes/VersusHook';
 import {VersusPosition} from './scenes/VersusPosition';
@@ -33,6 +34,18 @@ import {VersusOutro} from './scenes/VersusOutro';
 
 export const SceneRenderer: React.FC<{scene: SceneData; hasLogo?: boolean}> = ({scene, hasLogo = false}) => {
   switch (scene.component) {
+    case 'HonestyHook':
+      return <HonestyHook scene={scene} />;
+    case 'HonestyTest1':
+      return <HonestyTest1 scene={scene} />;
+    case 'HonestyWhy':
+      return <HonestyWhy scene={scene} />;
+    case 'HonestyTest2':
+      return <HonestyTest2 scene={scene} />;
+    case 'HonestyRules':
+      return <HonestyRules scene={scene} />;
+    case 'HonestyCTA':
+      return <HonestyCTA scene={scene} />;
     case 'HookChat':
       return <HookChat scene={scene} />;
     case 'BrandIntro':

@@ -1,0 +1,105 @@
+{
+  "id": "dark-glass-mono",
+  "name": "Dark Glassmorphism x Monochrome Tech Minimalism",
+  "version": 1,
+  "description": "Near-black monochrome canvas, cool cyan light leak used sparingly, frosted glass surfaces, editorial display type, and terminal-grade monospace for product UI. Built for EXELYN AI Shorts and Reels.",
+  "palette": {
+    "bg": "#05070a",
+    "bgElevated": "#0b0f14",
+    "surface": "rgba(255, 255, 255, 0.035)",
+    "surfaceStrong": "rgba(255, 255, 255, 0.07)",
+    "ink": "#f4f4f5",
+    "muted": "rgba(244, 244, 245, 0.62)",
+    "dim": "rgba(244, 244, 245, 0.34)",
+    "line": "rgba(255, 255, 255, 0.10)",
+    "lineStrong": "rgba(255, 255, 255, 0.18)",
+    "accent": "#39ff88",
+    "accentDeep": "#17b862",
+    "glow": "#39ff88",
+    "success": "#39ff88",
+    "warning": "#ffb020",
+    "danger": "#ff4d5e",
+    "violet": "#39ff88",
+    "glass": "rgba(255, 255, 255, 0.035)",
+    "glassStrong": "rgba(255, 255, 255, 0.07)",
+    "border": "rgba(255, 255, 255, 0.10)",
+    "borderStrong": "rgba(255, 255, 255, 0.18)"
+  },
+  "typography": {
+    "display": "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif",
+    "body": "'Inter', 'Plus Jakarta Sans', system-ui, sans-serif",
+    "mono": "'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace",
+    "displayWeights": [
+      600,
+      700,
+      800
+    ],
+    "bodyWeights": [
+      400,
+      500,
+      600
+    ],
+    "tracking": {
+      "kicker": "0.18em",
+      "label": "0.12em",
+      "display": "-0.035em"
+    }
+  },
+  "glass": {
+    "background": "rgba(255, 255, 255, 0.035)",
+    "border": "1px solid rgba(255, 255, 255, 0.10)",
+    "backdropFilter": "blur(24px)",
+    "boxShadow": "0 30px 100px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.07)",
+    "radius": 36
+  },
+  "radii": {
+    "card": 36,
+    "panel": 24,
+    "control": 14,
+    "chip": 999
+  },
+  "motion": {
+    "enterFrames": 18,
+    "exitFrames": 13,
+    "spring": {
+      "damping": 18,
+      "stiffness": 130,
+      "mass": 0.85
+    },
+    "snapSpring": {
+      "damping": 14,
+      "stiffness": 180,
+      "mass": 0.7
+    },
+    "cameraDrift": 0.008
+  },
+  "background": {
+    "gridSize": 80,
+    "gridOpacity": 0.45,
+    "glowA": "rgba(57, 255, 136, 0.12)",
+    "glowB": "rgba(255, 255, 255, 0.035)",
+    "vignette": "rgba(0, 0, 0, 0.62)"
+  },
+  "rules": [
+    "Keep at least 90% of the frame neutral: near-black, graphite, silver, and white.",
+    "Use cyan only as a cold light leak or focus glow, never as a large fill.",
+    "No purple, indigo, rainbow, or multi-accent gradients.",
+    "Every main surface is frosted glass: low-opacity white fill, 1px light border, inner top highlight, soft black shadow.",
+    "Use one focal glass panel per scene; keep the rest of the frame quiet.",
+    "Display type is Plus Jakarta Sans; body is Inter; terminal and code are monospace.",
+    "Use generous negative space and an 8px spacing rhythm.",
+    "Motion is spring-based and restrained: short entrance, slow drift, no cartoon bounce.",
+    "Red, amber, and green are semantic only: error, warning, success. Never decorative.",
+    "Product demos use real EXELYN AI UI captures, not invented browser mockups.",
+    "Keep the EXELYN logo in the real UI header, then show the full brand lockup in the intro and outro.",
+    "Avoid AI-slop patterns: purple hero gradients, three identical icon cards, random 3D blobs, and low-contrast gray text."
+  ],
+  "brand": {
+    "product": "EXELYN AI",
+    "tagline": "AI & Coding Made Simple",
+    "logoInUi": "Keep the logo visible in the actual app header when recording the product.",
+    "intro": "Open with the EXELYN logo and name before the feature demo.",
+    "outro": "Close with the full logo lockup, tagline, and website URL.",
+    "logoAsset": "public/logo-exelyn.png"
+  }
+}
