@@ -21,6 +21,7 @@ import {VibeResult} from './scenes/VibeResult';
 import {VibeWarning} from './scenes/VibeWarning';
 import {VibeOutro} from './scenes/VibeOutro';
 import {CvaHook, CvaTask, CvaChatbot, CvaAgent, CvaHands, CvaLoop, CvaDecision, CvaReveal, CvaOutro} from './scenes/CvaScenes';
+import {GvaHook, GvaNews, GvaPrice, GvaTools, GvaSource, GvaOutro} from './scenes/GvaScenes';
 import {VersusHook} from './scenes/VersusHook';
 import {VersusPosition} from './scenes/VersusPosition';
 import {VersusFeatures} from './scenes/VersusFeatures';
@@ -100,6 +101,18 @@ export const SceneRenderer: React.FC<{scene: SceneData; hasLogo?: boolean}> = ({
       return <VersusVerdict scene={scene} />;
     case 'VersusOutro':
       return <VersusOutro scene={scene} hasLogo={hasLogo} />;
+    case 'GvaHook':
+      return <GvaHook scene={scene} />;
+    case 'GvaNews':
+      return <GvaNews scene={scene} />;
+    case 'GvaPrice':
+      return <GvaPrice scene={scene} />;
+    case 'GvaTools':
+      return <GvaTools scene={scene} />;
+    case 'GvaSource':
+      return <GvaSource scene={scene} />;
+    case 'GvaOutro':
+      return <GvaOutro scene={scene} />;
     default:
       return null;
   }
