@@ -1,314 +1,409 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 30.288,
-  "totalDuration": 31.288,
+  "duration": 44.962,
+  "totalDuration": 46.162,
   "fps": 60,
-  "totalFrames": 1877,
-  "bgmVolume": 0.18,
+  "totalFrames": 2770,
+  "bgmVolume": 0.3,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
     {
-      "id": "gva_hook",
-      "component": "GvaHook",
+      "id": "sk_hook",
+      "component": "SketchHook",
       "start": 0.0,
-      "end": 5.07,
+      "end": 3.95,
       "startFrame": 0,
-      "endFrame": 304,
+      "endFrame": 237,
       "cues": {
-        "pintar": {
-          "start": 0.0,
-          "end": 2.5,
-          "startFrame": 0,
-          "endFrame": 150
+        "coretan": {
+          "start": 0.64,
+          "end": 2.06,
+          "startFrame": 38,
+          "endFrame": 124
         },
-        "tiga": {
-          "start": 2.5,
-          "end": 3.44,
-          "startFrame": 150,
-          "endFrame": 206
-        },
-        "jago": {
-          "start": 3.44,
-          "end": 5.07,
-          "startFrame": 206,
-          "endFrame": 304
+        "jadi": {
+          "start": 2.06,
+          "end": 3.95,
+          "startFrame": 124,
+          "endFrame": 237
         }
       },
       "props": {
-        "kicker": "GOOGLE VS AI",
-        "titleTop": "3 HAL YANG",
-        "titleMid": "GOOGLE",
-        "titleBottom": "MASIH MENANG",
-        "panelLeft": "GOOGLE",
-        "panelRight": "AI",
-        "badge": "SPLIT SCREEN"
+        "kicker": "EKSPERIMEN #01",
+        "titleTop": "CORETAN KERTAS",
+        "titleBottom": "JADI APLIKASI?",
+        "question": "BISA JADI APP?",
+        "verdict": "1 FOTO → 1 APLIKASI"
       }
     },
     {
-      "id": "gva_news",
-      "component": "GvaNews",
-      "start": 5.07,
-      "end": 10.11,
-      "startFrame": 304,
-      "endFrame": 607,
+      "id": "sk_sketch",
+      "component": "SketchSketch",
+      "start": 3.95,
+      "end": 9.29,
+      "startFrame": 237,
+      "endFrame": 557,
       "cues": {
-        "berita": {
-          "start": 5.12,
-          "end": 7.02,
-          "startFrame": 307,
-          "endFrame": 421
+        "sketsa": {
+          "start": 4.12,
+          "end": 7.54,
+          "startFrame": 247,
+          "endFrame": 452
         },
-        "seminggu": {
-          "start": 7.02,
-          "end": 8.6,
-          "startFrame": 421,
-          "endFrame": 516
-        },
-        "detik": {
-          "start": 8.6,
-          "end": 10.11,
-          "startFrame": 516,
-          "endFrame": 607
+        "spidol": {
+          "start": 7.54,
+          "end": 9.29,
+          "startFrame": 452,
+          "endFrame": 557
         }
       },
       "props": {
-        "kicker": "HAL 01",
-        "title": "BERITA TERKINI",
-        "staleLabel": "AI",
-        "staleValue": "7 HARI LALU",
-        "liveLabel": "GOOGLE",
-        "liveValue": "DETIK INI",
-        "verdict": "AI KETINGGALAN"
-      }
-    },
-    {
-      "id": "gva_price",
-      "component": "GvaPrice",
-      "start": 10.11,
-      "end": 15.89,
-      "startFrame": 607,
-      "endFrame": 953,
-      "cues": {
-        "harga": {
-          "start": 10.16,
-          "end": 12.46,
-          "startFrame": 610,
-          "endFrame": 748
-        },
-        "tiket": {
-          "start": 12.46,
-          "end": 14.7,
-          "startFrame": 748,
-          "endFrame": 882
-        },
-        "berubah": {
-          "start": 14.7,
-          "end": 15.89,
-          "startFrame": 882,
-          "endFrame": 953
-        }
-      },
-      "props": {
-        "kicker": "HAL 02",
-        "title": "HARGA & STOK",
-        "cards": [
-          "TIKET",
-          "STOK",
-          "HOTEL"
+        "kicker": "SKETSA ASAL",
+        "title": "DAFTAR TUGAS",
+        "paperLabel": "1 FOTO",
+        "blocks": [
+          {
+            "label": "HEADER",
+            "note": "judul app"
+          },
+          {
+            "label": "LIST",
+            "note": "3 tugas"
+          },
+          {
+            "label": "TOMBOL",
+            "note": "+ tambah"
+          }
         ],
-        "counterLabel": "BERUBAH TIAP MENIT",
-        "verdict": "DATA HARUS LIVE"
+        "verdict": "SPIDOL DOANG"
       }
     },
     {
-      "id": "gva_tools",
-      "component": "GvaTools",
-      "start": 15.89,
-      "end": 18.99,
-      "startFrame": 953,
-      "endFrame": 1139,
+      "id": "sk_upload",
+      "component": "SketchUpload",
+      "start": 9.29,
+      "end": 17.17,
+      "startFrame": 557,
+      "endFrame": 1030,
       "cues": {
-        "tahu": {
-          "start": 16.117,
-          "end": 17.72,
-          "startFrame": 967,
-          "endFrame": 1063
+        "foto": {
+          "start": 9.34,
+          "end": 11.68,
+          "startFrame": 560,
+          "endFrame": 701
         },
-        "alat": {
-          "start": 17.72,
-          "end": 18.99,
-          "startFrame": 1063,
-          "endFrame": 1139
+        "perintah": {
+          "start": 11.68,
+          "end": 15.3,
+          "startFrame": 701,
+          "endFrame": 918
+        },
+        "fungsi": {
+          "start": 15.3,
+          "end": 17.17,
+          "startFrame": 918,
+          "endFrame": 1030
         }
       },
       "props": {
-        "kicker": "TANPA ALAT",
-        "title": "AI BUTA HARGA",
-        "offLabel": "TANPA TOOL",
-        "offValue": "HARGA KEMARIN",
-        "onLabel": "DENGAN TOOL",
-        "onValue": "HARGA HARI INI",
-        "verdict": "KASIH ALAT, BARU AKURAT"
+        "kicker": "KIRIM KE AI",
+        "title": "1 FOTO, 1 PERINTAH",
+        "prompt": "Ubah sketsa ini jadi aplikasi pencatat tugas yang tombolnya berfungsi.",
+        "attachment": "sketsa-daftar-tugas.jpg",
+        "sendLabel": "KIRIM",
+        "verdict": "MULTIMODAL"
       }
     },
     {
-      "id": "gva_source",
-      "component": "GvaSource",
-      "start": 18.99,
-      "end": 23.65,
-      "startFrame": 1139,
-      "endFrame": 1419,
+      "id": "sk_build",
+      "component": "SketchBuild",
+      "start": 17.17,
+      "end": 26.17,
+      "startFrame": 1030,
+      "endFrame": 1570,
       "cues": {
-        "sumber": {
-          "start": 19.04,
-          "end": 20.66,
-          "startFrame": 1142,
-          "endFrame": 1240
+        "layout": {
+          "start": 17.22,
+          "end": 19.72,
+          "startFrame": 1033,
+          "endFrame": 1183
         },
-        "ngarang": {
-          "start": 20.66,
-          "end": 22.0,
-          "startFrame": 1240,
-          "endFrame": 1320
+        "rumus": {
+          "start": 19.72,
+          "end": 25.06,
+          "startFrame": 1183,
+          "endFrame": 1504
         },
-        "halaman": {
-          "start": 22.0,
-          "end": 23.65,
-          "startFrame": 1320,
-          "endFrame": 1419
+        "kode": {
+          "start": 25.06,
+          "end": 26.17,
+          "startFrame": 1504,
+          "endFrame": 1570
         }
       },
       "props": {
-        "kicker": "HAL 03",
-        "title": "SUMBER BISA DIKLIK",
-        "fakeLabel": "AI",
-        "fakeValue": "LINK PALSU",
-        "realLabel": "GOOGLE",
-        "realValue": "HALAMAN ASLI",
-        "verdict": "CEK SUMBERNYA"
+        "kicker": "AI BACA LAYOUT",
+        "title": "KODE JADI",
+        "chips": [
+          "PERAN",
+          "KONTEKS",
+          "BATASAN"
+        ],
+        "lines": [
+          "<main class=\"todo\">",
+          "  <h1>Daftar Tugas</h1>",
+          "  <input placeholder=\"Tugas baru\"/>",
+          "  <button>+ Tambah</button>",
+          "  <ul id=\"list\"></ul>",
+          "</main>"
+        ],
+        "verdict": "0 ERROR"
       }
     },
     {
-      "id": "gva_outro",
-      "component": "GvaOutro",
-      "start": 23.65,
-      "end": 31.288,
-      "startFrame": 1419,
-      "endFrame": 1877,
+      "id": "sk_preview",
+      "component": "SketchPreview",
+      "start": 26.17,
+      "end": 26.89,
+      "startFrame": 1570,
+      "endFrame": 1613,
       "cues": {
-        "mikir": {
-          "start": 23.8,
-          "end": 25.54,
-          "startFrame": 1428,
-          "endFrame": 1532
-        },
-        "fakta": {
-          "start": 25.54,
-          "end": 27.1,
-          "startFrame": 1532,
-          "endFrame": 1626
-        },
-        "simpan": {
-          "start": 27.1,
-          "end": 31.288,
-          "startFrame": 1626,
-          "endFrame": 1877
+        "preview": {
+          "start": 26.22,
+          "end": 26.89,
+          "startFrame": 1573,
+          "endFrame": 1613
         }
       },
       "props": {
-        "kicker": "PANDUAN CEPAT",
-        "titleTop": "AI UNTUK MIKIR",
-        "titleBottom": "GOOGLE UNTUK CEK FAKTA",
-        "cta": "SIMPAN SEBELUM PAKAI AI LAGI",
-        "brand": "EXELYN AI"
+        "kicker": "PREVIEW",
+        "title": "APP JADI",
+        "url": "exelyn.local/todo",
+        "appTitle": "Daftar Tugas",
+        "placeholder": "Tugas baru",
+        "addLabel": "Tambah",
+        "items": [
+          "Belajar prompt AI",
+          "Bikin video Shorts"
+        ],
+        "verdict": "LIVE PREVIEW"
+      }
+    },
+    {
+      "id": "sk_interact",
+      "component": "SketchInteract",
+      "start": 26.89,
+      "end": 31.57,
+      "startFrame": 1613,
+      "endFrame": 1894,
+      "cues": {
+        "ketik": {
+          "start": 27.7,
+          "end": 28.64,
+          "startFrame": 1662,
+          "endFrame": 1718
+        },
+        "tambah": {
+          "start": 28.64,
+          "end": 29.24,
+          "startFrame": 1718,
+          "endFrame": 1754
+        },
+        "centang": {
+          "start": 29.24,
+          "end": 31.57,
+          "startFrame": 1754,
+          "endFrame": 1894
+        }
+      },
+      "props": {
+        "kicker": "UJI COBA",
+        "title": "BENERAN JALAN",
+        "typed": "Belajar AI",
+        "addLabel": "Tambah",
+        "items": [
+          "Belajar prompt AI",
+          "Bikin video Shorts",
+          "Belajar AI"
+        ],
+        "verdict": "KLIK → JALAN"
+      }
+    },
+    {
+      "id": "sk_payoff",
+      "component": "SketchPayoff",
+      "start": 31.57,
+      "end": 35.57,
+      "startFrame": 1894,
+      "endFrame": 2134,
+      "cues": {
+        "coretan": {
+          "start": 31.62,
+          "end": 33.64,
+          "startFrame": 1897,
+          "endFrame": 2018
+        },
+        "nol": {
+          "start": 33.64,
+          "end": 35.57,
+          "startFrame": 2018,
+          "endFrame": 2134
+        }
+      },
+      "props": {
+        "kicker": "HASIL",
+        "titleTop": "CORETAN KERTAS",
+        "titleBottom": "JADI APLIKASI HIDUP",
+        "counter": "0",
+        "counterLabel": "BARIS KODE DITULIS",
+        "verdict": "1 FOTO"
+      }
+    },
+    {
+      "id": "sk_cta",
+      "component": "SketchCTA",
+      "start": 35.57,
+      "end": 46.162,
+      "startFrame": 2134,
+      "endFrame": 2770,
+      "cues": {
+        "tanya": {
+          "start": 38.06,
+          "end": 40.54,
+          "startFrame": 2284,
+          "endFrame": 2432
+        },
+        "komentar": {
+          "start": 40.54,
+          "end": 41.56,
+          "startFrame": 2432,
+          "endFrame": 2494
+        },
+        "subscribe": {
+          "start": 41.56,
+          "end": 46.162,
+          "startFrame": 2494,
+          "endFrame": 2770
+        }
+      },
+      "props": {
+        "brand": "EXELYN",
+        "tagline": "AI & CODING MADE SIMPLE",
+        "question": "APLIKASI APA YANG MAU KAMU BIKIN?",
+        "commentLabel": "TULIS DI KOMENTAR",
+        "subscribeLabel": "SUBSCRIBE"
       }
     }
   ],
   "sfx": [
     {
-      "file": "bass_impact_soft.wav",
+      "file": "card_snap_1.wav",
       "time": 0.0,
-      "gain": 0.55,
-      "scene": "gva_hook"
+      "gain": 0.3,
+      "scene": "sk_hook"
     },
     {
       "file": "brand_whoosh.wav",
-      "time": 2.5,
-      "gain": 0.4,
-      "scene": "gva_hook"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 5.07,
-      "gain": 0.35,
-      "scene": "gva_news"
-    },
-    {
-      "file": "typing_fast.wav",
-      "time": 7.02,
-      "gain": 0.3,
-      "scene": "gva_news"
-    },
-    {
-      "file": "card_snap_1.wav",
-      "time": 10.11,
-      "gain": 0.35,
-      "scene": "gva_price"
+      "time": 2.06,
+      "gain": 0.25,
+      "scene": "sk_hook"
     },
     {
       "file": "card_snap_2.wav",
-      "time": 12.46,
-      "gain": 0.35,
-      "scene": "gva_price"
+      "time": 3.95,
+      "gain": 0.3,
+      "scene": "sk_sketch"
+    },
+    {
+      "file": "typing_fast.wav",
+      "time": 7.54,
+      "gain": 0.2,
+      "scene": "sk_sketch"
     },
     {
       "file": "ui_pop.wav",
-      "time": 14.7,
+      "time": 9.34,
       "gain": 0.3,
-      "scene": "gva_price"
+      "scene": "sk_upload"
     },
     {
-      "file": "glitch_error_soft.wav",
-      "time": 15.89,
-      "gain": 0.4,
-      "scene": "gva_tools"
-    },
-    {
-      "file": "success_chime.wav",
-      "time": 17.72,
-      "gain": 0.35,
-      "scene": "gva_tools"
+      "file": "typing_fast.wav",
+      "time": 11.68,
+      "gain": 0.28,
+      "scene": "sk_upload"
     },
     {
       "file": "card_snap_3.wav",
-      "time": 18.99,
-      "gain": 0.35,
-      "scene": "gva_source"
+      "time": 15.3,
+      "gain": 0.3,
+      "scene": "sk_upload"
     },
     {
-      "file": "glitch_error_soft.wav",
-      "time": 20.66,
-      "gain": 0.4,
-      "scene": "gva_source"
-    },
-    {
-      "file": "success_chime.wav",
-      "time": 22.0,
-      "gain": 0.4,
-      "scene": "gva_source"
-    },
-    {
-      "file": "success_chime.wav",
-      "time": 23.8,
-      "gain": 0.4,
-      "scene": "gva_outro"
+      "file": "typing_fast.wav",
+      "time": 17.17,
+      "gain": 0.26,
+      "scene": "sk_build"
     },
     {
       "file": "ui_pop.wav",
-      "time": 27.1,
-      "gain": 0.45,
-      "scene": "gva_outro"
+      "time": 19.72,
+      "gain": 0.28,
+      "scene": "sk_build"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 25.06,
+      "gain": 0.3,
+      "scene": "sk_build"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 26.17,
+      "gain": 0.32,
+      "scene": "sk_preview"
+    },
+    {
+      "file": "typing_fast.wav",
+      "time": 26.89,
+      "gain": 0.26,
+      "scene": "sk_interact"
+    },
+    {
+      "file": "ui_pop.wav",
+      "time": 28.64,
+      "gain": 0.3,
+      "scene": "sk_interact"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 29.24,
+      "gain": 0.28,
+      "scene": "sk_interact"
+    },
+    {
+      "file": "bass_impact_soft.wav",
+      "time": 31.62,
+      "gain": 0.3,
+      "scene": "sk_payoff"
+    },
+    {
+      "file": "brand_whoosh.wav",
+      "time": 33.64,
+      "gain": 0.25,
+      "scene": "sk_payoff"
+    },
+    {
+      "file": "ui_pop.wav",
+      "time": 38.06,
+      "gain": 0.28,
+      "scene": "sk_cta"
+    },
+    {
+      "file": "brand_whoosh.wav",
+      "time": 41.56,
+      "gain": 0.28,
+      "scene": "sk_cta"
     }
   ]
 }
