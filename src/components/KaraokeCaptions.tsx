@@ -51,6 +51,8 @@ const Chunk: React.FC<{chunk: CaptionChunk; frame: number}> = ({chunk, frame}) =
       >
         {chunk.words.map((word, i) => {
           const active = i === activeIndex;
+          const spoken = frame >= word.startFrame;
+          const wordPop = spring({frame: frame - word.startFrame, fps, config: {damping: 12, stiffness: 240, mass: 0.45}});
           return (
             <span
               key={`${word.startFrame}-${i}`}
@@ -62,14 +64,14 @@ const Chunk: React.FC<{chunk: CaptionChunk; frame: number}> = ({chunk, frame}) =
                 lineHeight: 1.16,
                 letterSpacing: -0.6,
                 textTransform: 'uppercase',
-                color: active ? '#f8fcff' : 'rgba(235,240,255,0.52)',
+                color: active ? '#f8fcff' : spoken ? 'rgba(235,240,255,0.78)' : 'rgba(235,240,255,0.34)',
                 padding: active ? `2px ${fontSize * 0.16}px 6px` : '2px 2px 6px',
                 borderRadius: 16,
                 background: active ? 'linear-gradient(180deg, rgba(125,211,252,0.32), rgba(56,189,248,0.14))' : 'transparent',
                 border: active ? '1px solid rgba(147,197,253,0.55)' : '1px solid transparent',
                 boxShadow: active ? '0 0 34px rgba(56,189,248,0.42), inset 0 1px 0 rgba(255,255,255,0.35)' : 'none',
                 textShadow: active ? '0 2px 22px rgba(0,0,0,0.55)' : '0 2px 14px rgba(0,0,0,0.55)',
-                transform: active ? 'scale(1.055) translateY(-2px)' : 'scale(1)',
+                transform: active ? 'scale(1.055) translateY(-2px)' : `scale(${0.9 + Math.min(1, wordPop) * 0.1})`,
                 transition: 'none',
               }}
             >
