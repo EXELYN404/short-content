@@ -1234,9 +1234,9 @@ export const GvaOutro: React.FC<{scene: SceneData}> = ({scene}) => {
             style={{
               marginTop: 18,
               fontFamily: FONT,
-              fontSize: 62,
+              fontSize: 54,
               fontWeight: 800,
-              letterSpacing: -1.6,
+              letterSpacing: -1.4,
               lineHeight: 1.06,
               color: COLORS.ink,
               opacity: Math.max(0, bottomIn),
