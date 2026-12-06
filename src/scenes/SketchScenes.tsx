@@ -392,7 +392,9 @@ export const SketchPreview: React.FC<{scene: SceneData}> = ({scene}) => {
 export const SketchInteract: React.FC<{scene: SceneData}> = ({scene}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const p = scene.props as {kicker: string; title: string; typed: string; addLabel: string; items: string[]; verdict: string};
+  const p = scene.props as {kicker: string; title: string; url: string; appTitle: string; placeholder: string; typed: string; addLabel: string; items: string[]; verdict: string};
+  const preview = localCue(scene, 'preview');
+  const enter = pop(frame, preview, fps, 13, 150);
   const ketik = localCue(scene, 'ketik');
   const tambah = localCue(scene, 'tambah');
   const centang = localCue(scene, 'centang');
@@ -409,11 +411,11 @@ export const SketchInteract: React.FC<{scene: SceneData}> = ({scene}) => {
         <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 220}}>
           <Kicker>{p.kicker}</Kicker>
           <div style={{marginTop: 22, fontFamily: FONT, fontSize: 84, fontWeight: 900, letterSpacing: -1.5, color: COLORS.ink}}>{p.title}</div>
-          <div style={{marginTop: 60, position: 'relative'}}>
+          <div style={{marginTop: 60, position: 'relative', transform: `scale(${0.9 + enter * 0.1}) translateY(${(1 - enter) * 50}px)`, opacity: Math.min(1, enter * 1.2)}}>
             <AppWindow
-              url="exelyn.local/todo"
-              title="Daftar Tugas"
-              placeholder="Tugas baru"
+              url={p.url}
+              title={p.appTitle}
+              placeholder={p.placeholder}
               addLabel={p.addLabel}
               items={p.items}
               typed={p.typed}

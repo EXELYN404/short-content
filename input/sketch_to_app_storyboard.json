@@ -195,41 +195,14 @@
       }
     },
     {
-      "id": "sk_preview",
-      "component": "SketchPreview",
-      "narration": "Ini preview-nya.",
+      "id": "sk_interact",
+      "component": "SketchInteract",
+      "narration": "Ini preview-nya. Aku coba ketik tugas baru, tekan tambah, dan centang. Semuanya jalan.",
       "cues": [
         {
           "id": "preview",
           "phrase": "Ini preview-nya"
-        }
-      ],
-      "sfx": [
-        {
-          "file": "success_chime.wav",
-          "at": 0.0,
-          "gain": 0.32
-        }
-      ],
-      "props": {
-        "kicker": "PREVIEW",
-        "title": "APP JADI",
-        "url": "exelyn.local/todo",
-        "appTitle": "Daftar Tugas",
-        "placeholder": "Tugas baru",
-        "addLabel": "Tambah",
-        "items": [
-          "Belajar prompt AI",
-          "Bikin video Shorts"
-        ],
-        "verdict": "LIVE PREVIEW"
-      }
-    },
-    {
-      "id": "sk_interact",
-      "component": "SketchInteract",
-      "narration": "Aku coba ketik tugas baru, tekan tambah, dan centang. Semuanya jalan.",
-      "cues": [
+        },
         {
           "id": "ketik",
           "phrase": "ketik tugas baru"
@@ -244,6 +217,11 @@
         }
       ],
       "sfx": [
+        {
+          "file": "success_chime.wav",
+          "at": 0.0,
+          "gain": 0.32
+        },
         {
           "file": "typing_fast.wav",
           "at": 0.0,
@@ -261,8 +239,11 @@
         }
       ],
       "props": {
-        "kicker": "UJI COBA",
+        "kicker": "PREVIEW + UJI COBA",
         "title": "BENERAN JALAN",
+        "url": "exelyn.local/todo",
+        "appTitle": "Daftar Tugas",
+        "placeholder": "Tugas baru",
         "typed": "Belajar AI",
         "addLabel": "Tambah",
         "items": [
