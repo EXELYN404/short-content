@@ -73,7 +73,7 @@ export const OfflineHook: React.FC<{scene: SceneData}> = ({scene}) => {
             <div style={{fontFamily: FONT, fontSize: 96, fontWeight: 900, letterSpacing: -2, color: COLORS.ink}}>{p.title}</div>
             <div style={{fontFamily: FONT, fontSize: 62, fontWeight: 900, letterSpacing: -1, color: COLORS.accent}}>{p.titleBottom}</div>
           </div>
-          <GlassCard style={{marginTop: 34, width: 840, padding: 26}} intensity={0.26}>
+          <GlassCard style={{marginTop: 30, width: 840, padding: 24, flexShrink: 0}} intensity={0.26}>
             <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
               <div style={{display: 'flex', alignItems: 'center', gap: 16}}>
                 <WifiIcon size={46} off={off} color={off ? COLORS.danger : COLORS.ink} />
@@ -131,7 +131,7 @@ export const OfflineInstall: React.FC<{scene: SceneData}> = ({scene}) => {
             {p.apps.map((app, i) => {
               const enter = i === 0 ? a : b;
               return (
-                <GlassCard key={app.name} style={{width: 400, padding: 26, transform: `scale(${0.88 + enter * 0.12}) translateY(${(1 - enter) * 40}px)`, opacity: Math.min(1, enter * 1.4)}} intensity={0.3}>
+                <GlassCard key={app.name} style={{width: 400, padding: 26, flexShrink: 0, transform: `scale(${0.88 + enter * 0.12}) translateY(${(1 - enter) * 40}px)`, opacity: Math.min(1, enter * 1.4)}} intensity={0.3}>
                   <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
                     <span style={{fontFamily: FONT, fontSize: 38, fontWeight: 800, color: COLORS.ink}}>{app.name}</span>
                     <Badge>{app.tag}</Badge>
@@ -178,12 +178,12 @@ export const OfflineModel: React.FC<{scene: SceneData}> = ({scene}) => {
         <div style={{height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 320}}>
           <Kicker>{p.kicker}</Kicker>
           <div style={{marginTop: 18, fontFamily: FONT, fontSize: 82, fontWeight: 900, letterSpacing: -1.5, color: COLORS.ink}}>{p.title}</div>
-          <GlassCard style={{marginTop: 40, width: 860, padding: 30}} intensity={0.24}>
+          <GlassCard style={{marginTop: 34, width: 860, padding: 28, flexShrink: 0}} intensity={0.24}>
             {p.models.map((model, i) => {
               const enter = pop(frame, qwen + i * 10, fps, 14, 160);
               const grow = fade(frame, ukuran + i * 6, ukuran + 30 + i * 6);
               return (
-                <div key={model.name} style={{marginBottom: 22, opacity: Math.min(1, enter * 1.5), transform: `translateX(${(1 - enter) * -30}px)`}}>
+                <div key={model.name} style={{marginBottom: 16, opacity: Math.min(1, enter * 1.5), transform: `translateX(${(1 - enter) * -30}px)`}}>
                   <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline'}}>
                     <span style={{fontFamily: FONT, fontSize: 34, fontWeight: 800, color: COLORS.ink}}>{model.name}</span>
                     <span style={{fontFamily: FONT_MONO, fontSize: 24, color: COLORS.accent}}>{model.size}</span>
@@ -228,7 +228,7 @@ export const OfflineRun: React.FC<{scene: SceneData}> = ({scene}) => {
         <div style={{height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 320}}>
           <Kicker>{p.kicker}</Kicker>
           <div style={{marginTop: 18, fontFamily: FONT, fontSize: 82, fontWeight: 900, letterSpacing: -1.5, color: COLORS.ink}}>{p.title}</div>
-          <GlassCard style={{marginTop: 38, width: 880, padding: 0, overflow: 'hidden'}} intensity={0.22}>
+          <GlassCard style={{marginTop: 34, width: 880, padding: 0, overflow: 'hidden', flexShrink: 0}} intensity={0.22}>
             <div style={{display: 'flex', alignItems: 'center', gap: 12, padding: '16px 22px', borderBottom: '1px solid rgba(255,255,255,0.08)'}}>
               <span style={{width: 12, height: 12, borderRadius: 6, background: 'rgba(255,255,255,0.22)'}} />
               <span style={{width: 12, height: 12, borderRadius: 6, background: 'rgba(255,255,255,0.16)'}} />
