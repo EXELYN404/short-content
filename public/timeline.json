@@ -1,10 +1,10 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 44.962,
-  "totalDuration": 46.162,
+  "duration": 45.182,
+  "totalDuration": 46.382,
   "fps": 60,
-  "totalFrames": 2770,
+  "totalFrames": 2783,
   "bgmVolume": 0.3,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
@@ -12,9 +12,9 @@
       "id": "sk_hook",
       "component": "SketchHook",
       "start": 0.0,
-      "end": 3.95,
+      "end": 3.97,
       "startFrame": 0,
-      "endFrame": 237,
+      "endFrame": 238,
       "cues": {
         "coretan": {
           "start": 0.64,
@@ -24,9 +24,9 @@
         },
         "jadi": {
           "start": 2.06,
-          "end": 3.95,
+          "end": 3.97,
           "startFrame": 124,
-          "endFrame": 237
+          "endFrame": 238
         }
       },
       "props": {
@@ -40,10 +40,10 @@
     {
       "id": "sk_sketch",
       "component": "SketchSketch",
-      "start": 3.95,
-      "end": 9.29,
-      "startFrame": 237,
-      "endFrame": 557,
+      "start": 3.97,
+      "end": 9.41,
+      "startFrame": 238,
+      "endFrame": 565,
       "cues": {
         "sketsa": {
           "start": 4.12,
@@ -53,9 +53,9 @@
         },
         "spidol": {
           "start": 7.54,
-          "end": 9.29,
+          "end": 9.41,
           "startFrame": 452,
-          "endFrame": 557
+          "endFrame": 565
         }
       },
       "props": {
@@ -82,28 +82,28 @@
     {
       "id": "sk_upload",
       "component": "SketchUpload",
-      "start": 9.29,
-      "end": 17.17,
-      "startFrame": 557,
-      "endFrame": 1030,
+      "start": 9.41,
+      "end": 17.39,
+      "startFrame": 565,
+      "endFrame": 1043,
       "cues": {
         "foto": {
-          "start": 9.34,
-          "end": 11.68,
-          "startFrame": 560,
-          "endFrame": 701
+          "start": 9.46,
+          "end": 11.86,
+          "startFrame": 568,
+          "endFrame": 712
         },
         "perintah": {
-          "start": 11.68,
-          "end": 15.3,
-          "startFrame": 701,
-          "endFrame": 918
+          "start": 11.86,
+          "end": 15.4,
+          "startFrame": 712,
+          "endFrame": 924
         },
         "fungsi": {
-          "start": 15.3,
-          "end": 17.17,
-          "startFrame": 918,
-          "endFrame": 1030
+          "start": 15.4,
+          "end": 17.39,
+          "startFrame": 924,
+          "endFrame": 1043
         }
       },
       "props": {
@@ -118,28 +118,28 @@
     {
       "id": "sk_build",
       "component": "SketchBuild",
-      "start": 17.17,
-      "end": 26.17,
-      "startFrame": 1030,
-      "endFrame": 1570,
+      "start": 17.39,
+      "end": 25.69,
+      "startFrame": 1043,
+      "endFrame": 1541,
       "cues": {
         "layout": {
-          "start": 17.22,
-          "end": 19.72,
-          "startFrame": 1033,
-          "endFrame": 1183
+          "start": 17.44,
+          "end": 20.0,
+          "startFrame": 1046,
+          "endFrame": 1200
         },
         "rumus": {
-          "start": 19.72,
-          "end": 25.06,
-          "startFrame": 1183,
-          "endFrame": 1504
+          "start": 20.0,
+          "end": 25.003,
+          "startFrame": 1200,
+          "endFrame": 1500
         },
         "kode": {
-          "start": 25.06,
-          "end": 26.17,
-          "startFrame": 1504,
-          "endFrame": 1570
+          "start": 25.003,
+          "end": 25.69,
+          "startFrame": 1500,
+          "endFrame": 1541
         }
       },
       "props": {
@@ -162,64 +162,44 @@
       }
     },
     {
-      "id": "sk_preview",
-      "component": "SketchPreview",
-      "start": 26.17,
-      "end": 26.89,
-      "startFrame": 1570,
-      "endFrame": 1613,
+      "id": "sk_interact",
+      "component": "SketchInteract",
+      "start": 25.69,
+      "end": 31.55,
+      "startFrame": 1541,
+      "endFrame": 1893,
       "cues": {
         "preview": {
-          "start": 26.22,
-          "end": 26.89,
-          "startFrame": 1573,
-          "endFrame": 1613
+          "start": 26.06,
+          "end": 27.76,
+          "startFrame": 1564,
+          "endFrame": 1666
+        },
+        "ketik": {
+          "start": 27.76,
+          "end": 28.7,
+          "startFrame": 1666,
+          "endFrame": 1722
+        },
+        "tambah": {
+          "start": 28.7,
+          "end": 29.44,
+          "startFrame": 1722,
+          "endFrame": 1766
+        },
+        "centang": {
+          "start": 29.44,
+          "end": 31.55,
+          "startFrame": 1766,
+          "endFrame": 1893
         }
       },
       "props": {
-        "kicker": "PREVIEW",
-        "title": "APP JADI",
+        "kicker": "PREVIEW + UJI COBA",
+        "title": "BENERAN JALAN",
         "url": "exelyn.local/todo",
         "appTitle": "Daftar Tugas",
         "placeholder": "Tugas baru",
-        "addLabel": "Tambah",
-        "items": [
-          "Belajar prompt AI",
-          "Bikin video Shorts"
-        ],
-        "verdict": "LIVE PREVIEW"
-      }
-    },
-    {
-      "id": "sk_interact",
-      "component": "SketchInteract",
-      "start": 26.89,
-      "end": 31.57,
-      "startFrame": 1613,
-      "endFrame": 1894,
-      "cues": {
-        "ketik": {
-          "start": 27.7,
-          "end": 28.64,
-          "startFrame": 1662,
-          "endFrame": 1718
-        },
-        "tambah": {
-          "start": 28.64,
-          "end": 29.24,
-          "startFrame": 1718,
-          "endFrame": 1754
-        },
-        "centang": {
-          "start": 29.24,
-          "end": 31.57,
-          "startFrame": 1754,
-          "endFrame": 1894
-        }
-      },
-      "props": {
-        "kicker": "UJI COBA",
-        "title": "BENERAN JALAN",
         "typed": "Belajar AI",
         "addLabel": "Tambah",
         "items": [
@@ -233,22 +213,22 @@
     {
       "id": "sk_payoff",
       "component": "SketchPayoff",
-      "start": 31.57,
-      "end": 35.57,
-      "startFrame": 1894,
-      "endFrame": 2134,
+      "start": 31.55,
+      "end": 35.43,
+      "startFrame": 1893,
+      "endFrame": 2126,
       "cues": {
         "coretan": {
-          "start": 31.62,
-          "end": 33.64,
-          "startFrame": 1897,
-          "endFrame": 2018
+          "start": 31.6,
+          "end": 33.62,
+          "startFrame": 1896,
+          "endFrame": 2017
         },
         "nol": {
-          "start": 33.64,
-          "end": 35.57,
-          "startFrame": 2018,
-          "endFrame": 2134
+          "start": 33.62,
+          "end": 35.43,
+          "startFrame": 2017,
+          "endFrame": 2126
         }
       },
       "props": {
@@ -263,28 +243,28 @@
     {
       "id": "sk_cta",
       "component": "SketchCTA",
-      "start": 35.57,
-      "end": 46.162,
-      "startFrame": 2134,
-      "endFrame": 2770,
+      "start": 35.43,
+      "end": 46.382,
+      "startFrame": 2126,
+      "endFrame": 2783,
       "cues": {
         "tanya": {
-          "start": 38.06,
-          "end": 40.54,
-          "startFrame": 2284,
-          "endFrame": 2432
+          "start": 37.98,
+          "end": 40.52,
+          "startFrame": 2279,
+          "endFrame": 2431
         },
         "komentar": {
-          "start": 40.54,
-          "end": 41.56,
-          "startFrame": 2432,
-          "endFrame": 2494
+          "start": 40.52,
+          "end": 41.86,
+          "startFrame": 2431,
+          "endFrame": 2512
         },
         "subscribe": {
-          "start": 41.56,
-          "end": 46.162,
-          "startFrame": 2494,
-          "endFrame": 2770
+          "start": 41.86,
+          "end": 46.382,
+          "startFrame": 2512,
+          "endFrame": 2783
         }
       },
       "props": {
@@ -311,7 +291,7 @@
     },
     {
       "file": "card_snap_2.wav",
-      "time": 3.95,
+      "time": 3.97,
       "gain": 0.3,
       "scene": "sk_sketch"
     },
@@ -323,85 +303,85 @@
     },
     {
       "file": "ui_pop.wav",
-      "time": 9.34,
+      "time": 9.46,
       "gain": 0.3,
       "scene": "sk_upload"
     },
     {
       "file": "typing_fast.wav",
-      "time": 11.68,
+      "time": 11.86,
       "gain": 0.28,
       "scene": "sk_upload"
     },
     {
       "file": "card_snap_3.wav",
-      "time": 15.3,
+      "time": 15.4,
       "gain": 0.3,
       "scene": "sk_upload"
     },
     {
       "file": "typing_fast.wav",
-      "time": 17.17,
+      "time": 17.39,
       "gain": 0.26,
       "scene": "sk_build"
     },
     {
+      "file": "success_chime.wav",
+      "time": 17.39,
+      "gain": 0.3,
+      "scene": "sk_build"
+    },
+    {
       "file": "ui_pop.wav",
-      "time": 19.72,
+      "time": 20.0,
       "gain": 0.28,
       "scene": "sk_build"
     },
     {
       "file": "success_chime.wav",
-      "time": 25.06,
-      "gain": 0.3,
-      "scene": "sk_build"
-    },
-    {
-      "file": "success_chime.wav",
-      "time": 26.17,
+      "time": 25.69,
       "gain": 0.32,
-      "scene": "sk_preview"
+      "scene": "sk_interact"
     },
     {
       "file": "typing_fast.wav",
-      "time": 26.89,
+      "time": 25.69,
       "gain": 0.26,
       "scene": "sk_interact"
     },
     {
       "file": "ui_pop.wav",
-      "time": 28.64,
+      "time": 28.7,
       "gain": 0.3,
       "scene": "sk_interact"
     },
     {
       "file": "success_chime.wav",
-      "time": 29.24,
+      "time": 29.44,
       "gain": 0.28,
       "scene": "sk_interact"
     },
     {
       "file": "bass_impact_soft.wav",
-      "time": 31.62,
+      "time": 31.6,
       "gain": 0.3,
       "scene": "sk_payoff"
     },
     {
       "file": "brand_whoosh.wav",
-      "time": 33.64,
+      "time": 33.62,
       "gain": 0.25,
       "scene": "sk_payoff"
     },
     {
       "file": "ui_pop.wav",
-      "time": 38.06,
+      "time": 37.98,
       "gain": 0.28,
       "scene": "sk_cta"
     },
     {
       "file": "brand_whoosh.wav",
-      "time": 41.56,
+      "time": 41.86,
       "gain": 0.28,
       "scene": "sk_cta"
     }
