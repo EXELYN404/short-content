@@ -111,7 +111,8 @@ jobs:
             echo "nothing to commit"
             exit 0
           fi
-          git commit -m "chore(tts): add Google vs AI narration master"
+          git commit -m "chore(tts): add narration master"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
           git push
 
   render:
@@ -185,5 +186,6 @@ jobs:
             echo "nothing to commit"
             exit 0
           fi
-          git commit -m "chore(video): add Google vs AI render"
+          git commit -m "chore(video): add render"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
           git push
