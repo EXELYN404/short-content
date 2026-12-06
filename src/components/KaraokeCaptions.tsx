@@ -5,12 +5,12 @@ import {CaptionChunk} from '../types';
 
 type Word = {text: string; startFrame: number; endFrame: number};
 
-const MAX_WORDS_PER_LINE = 4;
+const MAX_WORDS_PER_LINE = 5;
 const LINE_GAP_FRAMES = 14;
 
 const DISPLAY_MAP: Record<string, string> = {ekselin: 'EXELYN', exelyn: 'EXELYN'};
 
-const display = (text: string) => DISPLAY_MAP[text.toLowerCase()] ?? text.toUpperCase();
+const display = (text: string) => DISPLAY_MAP[text.toLowerCase()] ?? text;
 
 const buildLines = (chunks: CaptionChunk[]): Word[][] => {
   const words: Word[] = chunks
@@ -34,9 +34,9 @@ const buildLines = (chunks: CaptionChunk[]): Word[][] => {
 };
 
 const sizeFor = (chars: number) => {
-  if (chars <= 10) return 82;
-  if (chars <= 18) return 72;
-  if (chars <= 28) return 62;
+  if (chars <= 12) return 76;
+  if (chars <= 22) return 68;
+  if (chars <= 34) return 60;
   return 54;
 };
 
@@ -55,10 +55,10 @@ const CaptionLine: React.FC<{line: Word[]; frame: number; fps: number}> = ({line
         position: 'absolute',
         left: 0,
         right: 0,
-        bottom: 236,
+        bottom: 300,
         display: 'flex',
-        justifyContent: 'center',
-        padding: '0 54px',
+        justifyContent: 'flex-start',
+        padding: '0 64px',
         opacity: Math.min(1, Math.max(0, (frame - start + 3) / 4)),
         transform: `translateY(${(1 - enter) * 16}px)`,
       }}
@@ -67,11 +67,12 @@ const CaptionLine: React.FC<{line: Word[]; frame: number; fps: number}> = ({line
         style={{
           display: 'flex',
           flexWrap: 'wrap',
-          justifyContent: 'center',
-          alignItems: 'center',
-          columnGap: fontSize * 0.24,
-          rowGap: 10,
+          justifyContent: 'flex-start',
+          alignItems: 'baseline',
+          columnGap: fontSize * 0.16,
+          rowGap: 12,
           maxWidth: 960,
+          textAlign: 'left',
         }}
       >
         {line.map((word, i) => {
@@ -85,25 +86,24 @@ const CaptionLine: React.FC<{line: Word[]; frame: number; fps: number}> = ({line
                 display: 'inline-block',
                 fontFamily: FONT_BODY,
                 fontSize,
-                fontWeight: 700,
-                lineHeight: 1.14,
-                letterSpacing: 1.2,
-                textTransform: 'uppercase',
-                color: active || spoken ? '#ffffff' : 'rgba(255,255,255,0.45)',
+                fontWeight: 800,
+                lineHeight: 1.18,
+                letterSpacing: -0.4,
+                color: active ? '#08080a' : spoken ? '#ffffff' : 'rgba(255,255,255,0.45)',
                 opacity: active || spoken ? 1 : 0.45,
-                padding: active ? `${fontSize * 0.02}px ${fontSize * 0.18}px ${fontSize * 0.06}px` : '0 2px',
-                borderRadius: fontSize * 0.28,
-                background: active ? 'rgba(255,255,255,0.12)' : 'transparent',
+                padding: active ? `${fontSize * 0.04}px ${fontSize * 0.2}px ${fontSize * 0.08}px` : '0 1px',
+                borderRadius: fontSize * 0.14,
+                background: active ? 'rgba(248,250,252,0.94)' : 'transparent',
                 backdropFilter: active ? 'blur(16px)' : undefined,
                 WebkitBackdropFilter: active ? 'blur(16px)' : undefined,
-                border: active ? '1px solid rgba(255,255,255,0.25)' : '1px solid transparent',
+                border: active ? '1px solid rgba(255,255,255,0.55)' : '1px solid transparent',
                 boxShadow: active
-                  ? 'inset 0 1px 1px rgba(255,255,255,0.3), 0 8px 24px rgba(0,0,0,0.4)'
+                  ? 'inset 0 1px 1px rgba(255,255,255,0.6), 0 8px 24px rgba(0,0,0,0.45)'
                   : 'none',
-                textShadow: '0 2px 16px rgba(0,0,0,0.6)',
+                textShadow: active ? 'none' : '0 2px 16px rgba(0,0,0,0.65)',
                 transform: active
-                  ? 'scale(1.05) translateY(-1px)'
-                  : `scale(${0.94 + Math.min(1, Math.max(0, pop)) * 0.06})`,
+                  ? 'scale(1.05)'
+                  : `scale(${0.96 + Math.min(1, Math.max(0, pop)) * 0.04})`,
               }}
             >
               {display(word.text)}
@@ -143,7 +143,7 @@ export const KaraokeCaptions: React.FC<{chunks: CaptionChunk[]}> = ({chunks}) =>
       <div
         style={{
           position: 'absolute',
-          bottom: 204,
+          bottom: 268,
           left: '50%',
           transform: 'translateX(-50%)',
           width: 96,
