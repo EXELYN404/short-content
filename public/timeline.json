@@ -1,10 +1,10 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 40.984,
-  "totalDuration": 42.184,
+  "duration": 41.048,
+  "totalDuration": 42.248,
   "fps": 60,
-  "totalFrames": 2531,
+  "totalFrames": 2535,
   "bgmVolume": 0.26,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
@@ -57,14 +57,14 @@
         },
         "noMemory": {
           "start": 6.66,
-          "end": 8.8,
+          "end": 8.82,
           "startFrame": 400,
-          "endFrame": 528
+          "endFrame": 529
         },
         "zero": {
-          "start": 8.8,
+          "start": 8.82,
           "end": 14.27,
-          "startFrame": 528,
+          "startFrame": 529,
           "endFrame": 856
         }
       },
@@ -162,21 +162,21 @@
       "id": "mem_archive",
       "component": "MemoryArchive",
       "start": 28.91,
-      "end": 33.27,
+      "end": 33.31,
       "startFrame": 1735,
-      "endFrame": 1996,
+      "endFrame": 1999,
       "cues": {
         "third": {
           "start": 28.96,
-          "end": 31.66,
+          "end": 31.82,
           "startFrame": 1738,
-          "endFrame": 1900
+          "endFrame": 1909
         },
         "type": {
-          "start": 31.66,
-          "end": 33.27,
-          "startFrame": 1900,
-          "endFrame": 1996
+          "start": 31.82,
+          "end": 33.31,
+          "startFrame": 1909,
+          "endFrame": 1999
         }
       },
       "props": {
@@ -192,34 +192,34 @@
     {
       "id": "mem_cta",
       "component": "MemoryCTA",
-      "start": 33.27,
-      "end": 42.184,
-      "startFrame": 1996,
-      "endFrame": 2531,
+      "start": 33.31,
+      "end": 42.248,
+      "startFrame": 1999,
+      "endFrame": 2535,
       "cues": {
         "three": {
-          "start": 33.32,
-          "end": 34.34,
-          "startFrame": 1999,
-          "endFrame": 2060
+          "start": 33.36,
+          "end": 34.38,
+          "startFrame": 2002,
+          "endFrame": 2063
         },
         "nocode": {
-          "start": 34.34,
-          "end": 37.02,
-          "startFrame": 2060,
-          "endFrame": 2221
+          "start": 34.38,
+          "end": 37.14,
+          "startFrame": 2063,
+          "endFrame": 2228
         },
         "save": {
-          "start": 37.02,
-          "end": 38.12,
-          "startFrame": 2221,
-          "endFrame": 2287
+          "start": 37.14,
+          "end": 38.08,
+          "startFrame": 2228,
+          "endFrame": 2285
         },
         "follow": {
-          "start": 38.12,
-          "end": 42.184,
-          "startFrame": 2287,
-          "endFrame": 2531
+          "start": 38.08,
+          "end": 42.248,
+          "startFrame": 2285,
+          "endFrame": 2535
         }
       },
       "props": {
@@ -263,7 +263,7 @@
     },
     {
       "file": "ui_pop.wav",
-      "time": 8.8,
+      "time": 8.82,
       "gain": 0.2,
       "scene": "mem_problem"
     },
@@ -329,37 +329,37 @@
     },
     {
       "file": "typing_fast.wav",
-      "time": 31.66,
+      "time": 31.82,
       "gain": 0.2,
       "scene": "mem_archive"
     },
     {
       "file": "ui_tick.wav",
-      "time": 32.38,
+      "time": 32.6,
       "gain": 0.16,
       "scene": "mem_archive"
     },
     {
       "file": "transition_whoosh.wav",
-      "time": 32.64,
+      "time": 32.9,
       "gain": 0.16,
       "scene": "mem_archive"
     },
     {
       "file": "riser_short.wav",
-      "time": 34.34,
+      "time": 34.38,
       "gain": 0.18,
       "scene": "mem_cta"
     },
     {
       "file": "brand_whoosh.wav",
-      "time": 37.02,
+      "time": 37.14,
       "gain": 0.26,
       "scene": "mem_cta"
     },
     {
       "file": "success_chime.wav",
-      "time": 38.12,
+      "time": 38.08,
       "gain": 0.22,
       "scene": "mem_cta"
     }

@@ -8,7 +8,7 @@
   "voice": "F5-TTS-INDO-FINETUNE-V2 (male casual reference)",
   "rate": "1.0x",
   "pitch": "reference",
-  "duration": 40.984,
+  "duration": 41.048,
   "words": [
     {
       "text": "AI",
@@ -97,7 +97,7 @@
     },
     {
       "text": "Dia",
-      "start": 6.28,
+      "start": 6.2,
       "end": 6.48
     },
     {
@@ -137,12 +137,12 @@
     },
     {
       "text": "dia",
-      "start": 8.72,
-      "end": 8.8
+      "start": 8.74,
+      "end": 8.82
     },
     {
       "text": "mulai",
-      "start": 8.8,
+      "start": 8.82,
       "end": 9.08
     },
     {
@@ -358,11 +358,11 @@
     {
       "text": "yang",
       "start": 25.48,
-      "end": 25.62
+      "end": 25.64
     },
     {
       "text": "kamu",
-      "start": 25.62,
+      "start": 25.64,
       "end": 25.82
     },
     {
@@ -423,11 +423,11 @@
     {
       "text": "Ketiga,",
       "start": 28.96,
-      "end": 29.98
+      "end": 29.96
     },
     {
       "text": "arsip",
-      "start": 29.98,
+      "start": 29.96,
       "end": 30.36
     },
     {
@@ -437,138 +437,138 @@
     },
     {
       "text": "Catatan",
-      "start": 31.02,
-      "end": 31.32
+      "start": 31.16,
+      "end": 31.48
     },
     {
       "text": "lama",
-      "start": 31.32,
-      "end": 31.54
+      "start": 31.48,
+      "end": 31.68
     },
     {
       "text": "yang",
-      "start": 31.54,
-      "end": 31.66
-    },
-    {
-      "text": "bisa",
-      "start": 31.66,
+      "start": 31.68,
       "end": 31.82
     },
     {
-      "text": "dia",
+      "text": "bisa",
       "start": 31.82,
-      "end": 31.98
+      "end": 32.0
     },
     {
-      "text": "cari",
-      "start": 31.98,
+      "text": "dia",
+      "start": 32.0,
       "end": 32.22
     },
     {
-      "text": "saat",
+      "text": "cari",
       "start": 32.22,
-      "end": 32.38
+      "end": 32.48
+    },
+    {
+      "text": "saat",
+      "start": 32.48,
+      "end": 32.6
     },
     {
       "text": "kamu",
-      "start": 32.38,
-      "end": 32.64
+      "start": 32.6,
+      "end": 32.9
     },
     {
       "text": "tanya.",
-      "start": 32.64,
-      "end": 32.92
+      "start": 32.9,
+      "end": 33.18
     },
     {
       "text": "Tiga",
-      "start": 33.32,
-      "end": 33.46
+      "start": 33.36,
+      "end": 33.48
     },
     {
       "text": "catatan.",
-      "start": 33.46,
+      "start": 33.48,
       "end": 33.92
     },
     {
       "text": "Tidak",
-      "start": 34.34,
-      "end": 34.62
+      "start": 34.38,
+      "end": 34.6
     },
     {
       "text": "perlu",
-      "start": 34.62,
+      "start": 34.6,
       "end": 34.84
     },
     {
       "text": "coding.",
       "start": 34.84,
-      "end": 35.2
+      "end": 35.26
     },
     {
       "text": "Cukup",
-      "start": 35.66,
+      "start": 35.74,
       "end": 36.04
     },
     {
       "text": "satu",
       "start": 36.04,
-      "end": 36.24
+      "end": 36.26
     },
     {
       "text": "file",
-      "start": 36.24,
-      "end": 36.48
+      "start": 36.26,
+      "end": 36.54
     },
     {
       "text": "teks.",
-      "start": 36.48,
-      "end": 37.02
+      "start": 36.54,
+      "end": 37.14
     },
     {
       "text": "Simpan",
-      "start": 37.02,
-      "end": 37.28
+      "start": 37.14,
+      "end": 37.48
     },
     {
       "text": "video",
-      "start": 37.28,
-      "end": 37.52
+      "start": 37.48,
+      "end": 37.68
     },
     {
       "text": "ini,",
-      "start": 37.52,
-      "end": 37.78
+      "start": 37.68,
+      "end": 37.88
     },
     {
       "text": "dan",
-      "start": 38.04,
-      "end": 38.12
+      "start": 37.88,
+      "end": 38.08
     },
     {
       "text": "ikuti",
-      "start": 38.12,
-      "end": 38.38
+      "start": 38.08,
+      "end": 38.66
     },
     {
       "text": "EXELYN",
-      "start": 38.38,
-      "end": 39.06
+      "start": 38.66,
+      "end": 39.12
     },
     {
       "text": "untuk",
-      "start": 39.06,
-      "end": 39.3
+      "start": 39.12,
+      "end": 39.28
     },
     {
       "text": "cara",
-      "start": 39.3,
+      "start": 39.28,
       "end": 39.52
     },
     {
       "text": "berikutnya.",
       "start": 39.52,
-      "end": 39.98
+      "end": 40.0
     }
   ]
 }
