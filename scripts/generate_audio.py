@@ -651,6 +651,8 @@ def main() -> None:
     meta = storyboard["meta"]
     fps = int(meta["fps"])
     out_path = Path(args.out)
+    if not out_path.is_absolute():
+        out_path = ROOT / out_path
     audio_dir = ROOT / "public" / "audio"
     audio_dir.mkdir(parents=True, exist_ok=True)
 
