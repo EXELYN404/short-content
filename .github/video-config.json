@@ -1,0 +1,7 @@
+{
+  "slug": "google_vs_ai",
+  "title": "3 Hal yang Google Masih Lebih Baik dari AI",
+  "script": "input/google_vs_ai_script.txt",
+  "storyboard": "input/google_vs_ai_storyboard.json",
+  "tts_script": "input/google_vs_ai_tts.txt"
+}
