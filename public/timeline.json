@@ -1,389 +1,374 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 45.182,
-  "totalDuration": 46.382,
+  "duration": 39.271,
+  "totalDuration": 40.471,
   "fps": 60,
-  "totalFrames": 2783,
+  "totalFrames": 2428,
   "bgmVolume": 0.3,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
     {
-      "id": "sk_hook",
-      "component": "SketchHook",
+      "id": "of_hook",
+      "component": "OfflineHook",
       "start": 0.0,
-      "end": 3.97,
+      "end": 5.89,
       "startFrame": 0,
-      "endFrame": 238,
+      "endFrame": 353,
       "cues": {
-        "coretan": {
-          "start": 0.64,
-          "end": 2.06,
-          "startFrame": 38,
-          "endFrame": 124
+        "mahal": {
+          "start": 1.2,
+          "end": 4.126,
+          "startFrame": 72,
+          "endFrame": 248
         },
-        "jadi": {
-          "start": 2.06,
-          "end": 3.97,
-          "startFrame": 124,
-          "endFrame": 238
+        "wifi": {
+          "start": 4.126,
+          "end": 5.27,
+          "startFrame": 248,
+          "endFrame": 316
+        },
+        "jalan": {
+          "start": 5.27,
+          "end": 5.89,
+          "startFrame": 316,
+          "endFrame": 353
         }
       },
       "props": {
-        "kicker": "EKSPERIMEN #01",
-        "titleTop": "CORETAN KERTAS",
-        "titleBottom": "JADI APLIKASI?",
-        "question": "BISA JADI APP?",
-        "verdict": "1 FOTO → 1 APLIKASI"
+        "kicker": "EKSPERIMEN OFFLINE",
+        "title": "AI OFFLINE",
+        "titleBottom": "DI LAPTOP KENTANG",
+        "toggleLabel": "WI-FI",
+        "offLabel": "NO INTERNET",
+        "prompt": "Bikin fungsi Python buat hapus duplikat",
+        "verdict": "TANPA INTERNET"
       }
     },
     {
-      "id": "sk_sketch",
-      "component": "SketchSketch",
-      "start": 3.97,
-      "end": 9.41,
-      "startFrame": 238,
-      "endFrame": 565,
+      "id": "of_install",
+      "component": "OfflineInstall",
+      "start": 5.89,
+      "end": 11.69,
+      "startFrame": 353,
+      "endFrame": 701,
       "cues": {
-        "sketsa": {
-          "start": 4.12,
-          "end": 7.54,
-          "startFrame": 247,
-          "endFrame": 452
+        "ollama": {
+          "start": 6.8,
+          "end": 7.98,
+          "startFrame": 408,
+          "endFrame": 479
         },
-        "spidol": {
-          "start": 7.54,
-          "end": 9.41,
-          "startFrame": 452,
-          "endFrame": 565
+        "lm": {
+          "start": 7.98,
+          "end": 11.04,
+          "startFrame": 479,
+          "endFrame": 662
+        },
+        "os": {
+          "start": 11.04,
+          "end": 11.69,
+          "startFrame": 662,
+          "endFrame": 701
         }
       },
       "props": {
-        "kicker": "SKETSA ASAL",
-        "title": "DAFTAR TUGAS",
-        "paperLabel": "1 FOTO",
-        "blocks": [
+        "kicker": "LANGKAH 1",
+        "title": "INSTALL APLIKASINYA",
+        "apps": [
           {
-            "label": "HEADER",
-            "note": "judul app"
+            "name": "Ollama",
+            "tag": "TERMINAL",
+            "size": "120 MB",
+            "note": "ringan, cepat"
           },
           {
-            "label": "LIST",
-            "note": "3 tugas"
-          },
-          {
-            "label": "TOMBOL",
-            "note": "+ tambah"
+            "name": "LM Studio",
+            "tag": "GUI",
+            "size": "350 MB",
+            "note": "tanpa terminal"
           }
         ],
-        "verdict": "SPIDOL DOANG"
+        "badges": [
+          "GRATIS",
+          "WINDOWS",
+          "MAC"
+        ],
+        "verdict": "2 PILIHAN"
       }
     },
     {
-      "id": "sk_upload",
-      "component": "SketchUpload",
-      "start": 9.41,
-      "end": 17.39,
-      "startFrame": 565,
-      "endFrame": 1043,
+      "id": "of_model",
+      "component": "OfflineModel",
+      "start": 11.69,
+      "end": 21.79,
+      "startFrame": 701,
+      "endFrame": 1307,
       "cues": {
-        "foto": {
-          "start": 9.46,
-          "end": 11.86,
-          "startFrame": 568,
-          "endFrame": 712
+        "qwen": {
+          "start": 14.653,
+          "end": 17.86,
+          "startFrame": 879,
+          "endFrame": 1072
         },
-        "perintah": {
-          "start": 11.86,
-          "end": 15.4,
-          "startFrame": 712,
-          "endFrame": 924
+        "ukuran": {
+          "start": 17.86,
+          "end": 19.66,
+          "startFrame": 1072,
+          "endFrame": 1180
         },
-        "fungsi": {
-          "start": 15.4,
-          "end": 17.39,
-          "startFrame": 924,
-          "endFrame": 1043
+        "ram": {
+          "start": 19.66,
+          "end": 20.9,
+          "startFrame": 1180,
+          "endFrame": 1254
+        },
+        "gpu": {
+          "start": 20.9,
+          "end": 21.79,
+          "startFrame": 1254,
+          "endFrame": 1307
         }
       },
       "props": {
-        "kicker": "KIRIM KE AI",
-        "title": "1 FOTO, 1 PERINTAH",
-        "prompt": "Ubah sketsa ini jadi aplikasi pencatat tugas yang tombolnya berfungsi.",
-        "attachment": "sketsa-daftar-tugas.jpg",
-        "sendLabel": "KIRIM",
-        "verdict": "MULTIMODAL"
+        "kicker": "LANGKAH 2",
+        "title": "PILIH MODEL KECIL",
+        "models": [
+          {
+            "name": "Qwen 2.5 3B",
+            "size": "1,9 GB",
+            "bar": 0.42
+          },
+          {
+            "name": "Gemma 2 2B",
+            "size": "1,6 GB",
+            "bar": 0.36
+          },
+          {
+            "name": "Llama 3.2 3B",
+            "size": "2,0 GB",
+            "bar": 0.45
+          }
+        ],
+        "ramLabel": "RAM 8 GB",
+        "ramValue": "AMAN",
+        "gpuLabel": "TANPA GPU",
+        "verdict": "RINGAN"
       }
     },
     {
-      "id": "sk_build",
-      "component": "SketchBuild",
-      "start": 17.39,
-      "end": 25.69,
-      "startFrame": 1043,
-      "endFrame": 1541,
+      "id": "of_run",
+      "component": "OfflineRun",
+      "start": 21.79,
+      "end": 29.67,
+      "startFrame": 1307,
+      "endFrame": 1780,
       "cues": {
-        "layout": {
-          "start": 17.44,
-          "end": 20.0,
-          "startFrame": 1046,
-          "endFrame": 1200
-        },
-        "rumus": {
-          "start": 20.0,
-          "end": 25.003,
-          "startFrame": 1200,
-          "endFrame": 1500
+        "offline": {
+          "start": 22.78,
+          "end": 24.66,
+          "startFrame": 1367,
+          "endFrame": 1480
         },
         "kode": {
-          "start": 25.003,
-          "end": 25.69,
-          "startFrame": 1500,
+          "start": 24.66,
+          "end": 25.68,
+          "startFrame": 1480,
           "endFrame": 1541
+        },
+        "jadi": {
+          "start": 25.68,
+          "end": 29.67,
+          "startFrame": 1541,
+          "endFrame": 1780
         }
       },
       "props": {
-        "kicker": "AI BACA LAYOUT",
-        "title": "KODE JADI",
-        "chips": [
-          "PERAN",
-          "KONTEKS",
-          "BATASAN"
-        ],
+        "kicker": "LANGKAH 3",
+        "title": "UJI COBA OFFLINE",
+        "command": "ollama run qwen2.5:3b",
+        "prompt": "buatkan fungsi python hapus duplikat",
         "lines": [
-          "<main class=\"todo\">",
-          "  <h1>Daftar Tugas</h1>",
-          "  <input placeholder=\"Tugas baru\"/>",
-          "  <button>+ Tambah</button>",
-          "  <ul id=\"list\"></ul>",
-          "</main>"
+          "def unik(data):",
+          "    hasil = []",
+          "    for x in data:",
+          "        if x not in hasil:",
+          "            hasil.append(x)",
+          "    return hasil"
         ],
-        "verdict": "0 ERROR"
+        "offLabel": "WI-FI OFF",
+        "verdict": "JALAN"
       }
     },
     {
-      "id": "sk_interact",
-      "component": "SketchInteract",
-      "start": 25.69,
-      "end": 31.55,
-      "startFrame": 1541,
-      "endFrame": 1893,
+      "id": "of_perks",
+      "component": "OfflinePerks",
+      "start": 29.67,
+      "end": 33.53,
+      "startFrame": 1780,
+      "endFrame": 2012,
       "cues": {
-        "preview": {
-          "start": 26.06,
-          "end": 27.76,
-          "startFrame": 1564,
-          "endFrame": 1666
+        "gratis": {
+          "start": 29.72,
+          "end": 30.84,
+          "startFrame": 1783,
+          "endFrame": 1850
         },
-        "ketik": {
-          "start": 27.76,
-          "end": 28.7,
-          "startFrame": 1666,
-          "endFrame": 1722
+        "kuota": {
+          "start": 30.84,
+          "end": 32.08,
+          "startFrame": 1850,
+          "endFrame": 1925
         },
-        "tambah": {
-          "start": 28.7,
-          "end": 29.44,
-          "startFrame": 1722,
-          "endFrame": 1766
-        },
-        "centang": {
-          "start": 29.44,
-          "end": 31.55,
-          "startFrame": 1766,
-          "endFrame": 1893
+        "data": {
+          "start": 32.08,
+          "end": 33.53,
+          "startFrame": 1925,
+          "endFrame": 2012
         }
       },
       "props": {
-        "kicker": "PREVIEW + UJI COBA",
-        "title": "BENERAN JALAN",
-        "url": "exelyn.local/todo",
-        "appTitle": "Daftar Tugas",
-        "placeholder": "Tugas baru",
-        "typed": "Belajar AI",
-        "addLabel": "Tambah",
-        "items": [
-          "Belajar prompt AI",
-          "Bikin video Shorts",
-          "Belajar AI"
+        "kicker": "UNTUNGNYA",
+        "title": "GRATIS SELAMANYA",
+        "perks": [
+          {
+            "label": "GRATIS",
+            "note": "tanpa langganan"
+          },
+          {
+            "label": "TANPA KUOTA",
+            "note": "offline total"
+          },
+          {
+            "label": "DATA AMAN",
+            "note": "di laptop sendiri"
+          }
         ],
-        "verdict": "KLIK → JALAN"
+        "counter": "Rp0",
+        "counterLabel": "BIAYA BULANAN",
+        "verdict": "0 RUPIAH"
       }
     },
     {
-      "id": "sk_payoff",
-      "component": "SketchPayoff",
-      "start": 31.55,
-      "end": 35.43,
-      "startFrame": 1893,
-      "endFrame": 2126,
+      "id": "of_cta",
+      "component": "OfflineCTA",
+      "start": 33.53,
+      "end": 40.471,
+      "startFrame": 2012,
+      "endFrame": 2428,
       "cues": {
-        "coretan": {
-          "start": 31.6,
-          "end": 33.62,
-          "startFrame": 1896,
-          "endFrame": 2017
+        "simpan": {
+          "start": 33.58,
+          "end": 35.92,
+          "startFrame": 2015,
+          "endFrame": 2155
         },
-        "nol": {
-          "start": 33.62,
-          "end": 35.43,
-          "startFrame": 2017,
-          "endFrame": 2126
-        }
-      },
-      "props": {
-        "kicker": "HASIL",
-        "titleTop": "CORETAN KERTAS",
-        "titleBottom": "JADI APLIKASI HIDUP",
-        "counter": "0",
-        "counterLabel": "BARIS KODE DITULIS",
-        "verdict": "1 FOTO"
-      }
-    },
-    {
-      "id": "sk_cta",
-      "component": "SketchCTA",
-      "start": 35.43,
-      "end": 46.382,
-      "startFrame": 2126,
-      "endFrame": 2783,
-      "cues": {
-        "tanya": {
-          "start": 37.98,
-          "end": 40.52,
-          "startFrame": 2279,
-          "endFrame": 2431
-        },
-        "komentar": {
-          "start": 40.52,
-          "end": 41.86,
-          "startFrame": 2431,
-          "endFrame": 2512
-        },
-        "subscribe": {
-          "start": 41.86,
-          "end": 46.382,
-          "startFrame": 2512,
-          "endFrame": 2783
+        "sub": {
+          "start": 35.92,
+          "end": 40.471,
+          "startFrame": 2155,
+          "endFrame": 2428
         }
       },
       "props": {
         "brand": "EXELYN",
         "tagline": "AI & CODING MADE SIMPLE",
-        "question": "APLIKASI APA YANG MAU KAMU BIKIN?",
-        "commentLabel": "TULIS DI KOMENTAR",
+        "headline": "SIMPAN VIDEO INI",
+        "saveLabel": "SIMPAN",
         "subscribeLabel": "SUBSCRIBE"
       }
     }
   ],
   "sfx": [
     {
-      "file": "card_snap_1.wav",
+      "file": "ui_pop.wav",
       "time": 0.0,
       "gain": 0.3,
-      "scene": "sk_hook"
+      "scene": "of_hook"
     },
     {
-      "file": "brand_whoosh.wav",
-      "time": 2.06,
-      "gain": 0.25,
-      "scene": "sk_hook"
+      "file": "ui_pop.wav",
+      "time": 4.126,
+      "gain": 0.3,
+      "scene": "of_hook"
+    },
+    {
+      "file": "glitch_error_soft.wav",
+      "time": 4.126,
+      "gain": 0.2,
+      "scene": "of_hook"
+    },
+    {
+      "file": "ui_pop.wav",
+      "time": 5.89,
+      "gain": 0.3,
+      "scene": "of_install"
+    },
+    {
+      "file": "card_snap_1.wav",
+      "time": 7.98,
+      "gain": 0.28,
+      "scene": "of_install"
     },
     {
       "file": "card_snap_2.wav",
-      "time": 3.97,
-      "gain": 0.3,
-      "scene": "sk_sketch"
-    },
-    {
-      "file": "typing_fast.wav",
-      "time": 7.54,
-      "gain": 0.2,
-      "scene": "sk_sketch"
+      "time": 14.653,
+      "gain": 0.28,
+      "scene": "of_model"
     },
     {
       "file": "ui_pop.wav",
-      "time": 9.46,
+      "time": 19.66,
       "gain": 0.3,
-      "scene": "sk_upload"
+      "scene": "of_model"
     },
     {
       "file": "typing_fast.wav",
-      "time": 11.86,
-      "gain": 0.28,
-      "scene": "sk_upload"
+      "time": 21.79,
+      "gain": 0.26,
+      "scene": "of_run"
+    },
+    {
+      "file": "typing_fast.wav",
+      "time": 24.66,
+      "gain": 0.24,
+      "scene": "of_run"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 25.68,
+      "gain": 0.3,
+      "scene": "of_run"
     },
     {
       "file": "card_snap_3.wav",
-      "time": 15.4,
-      "gain": 0.3,
-      "scene": "sk_upload"
-    },
-    {
-      "file": "typing_fast.wav",
-      "time": 17.39,
-      "gain": 0.26,
-      "scene": "sk_build"
-    },
-    {
-      "file": "success_chime.wav",
-      "time": 17.39,
-      "gain": 0.3,
-      "scene": "sk_build"
+      "time": 29.67,
+      "gain": 0.28,
+      "scene": "of_perks"
     },
     {
       "file": "ui_pop.wav",
-      "time": 20.0,
+      "time": 30.84,
       "gain": 0.28,
-      "scene": "sk_build"
+      "scene": "of_perks"
     },
     {
       "file": "success_chime.wav",
-      "time": 25.69,
-      "gain": 0.32,
-      "scene": "sk_interact"
-    },
-    {
-      "file": "typing_fast.wav",
-      "time": 25.69,
-      "gain": 0.26,
-      "scene": "sk_interact"
+      "time": 32.08,
+      "gain": 0.28,
+      "scene": "of_perks"
     },
     {
       "file": "ui_pop.wav",
-      "time": 28.7,
-      "gain": 0.3,
-      "scene": "sk_interact"
-    },
-    {
-      "file": "success_chime.wav",
-      "time": 29.44,
+      "time": 33.58,
       "gain": 0.28,
-      "scene": "sk_interact"
-    },
-    {
-      "file": "bass_impact_soft.wav",
-      "time": 31.6,
-      "gain": 0.3,
-      "scene": "sk_payoff"
+      "scene": "of_cta"
     },
     {
       "file": "brand_whoosh.wav",
-      "time": 33.62,
-      "gain": 0.25,
-      "scene": "sk_payoff"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 37.98,
+      "time": 35.92,
       "gain": 0.28,
-      "scene": "sk_cta"
-    },
-    {
-      "file": "brand_whoosh.wav",
-      "time": 41.86,
-      "gain": 0.28,
-      "scene": "sk_cta"
+      "scene": "of_cta"
     }
   ]
 }
