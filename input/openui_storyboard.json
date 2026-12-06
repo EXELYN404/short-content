@@ -183,71 +183,51 @@
     {
       "id": "repo_demo",
       "component": "RepoDemo",
-      "narration": "Artinya, chatbot kamu bisa berhenti jadi dinding teks. Kamu tanya harga, jawabannya tabel. Kamu minta jadwal, jawabannya kalender.",
+      "narration": "Di playground resminya, sebelah kiri kode ringkas. Sebelah kanan, tampilannya sudah jadi. Langsung, tanpa reload.",
       "cues": [
         {
-          "id": "wall",
-          "phrase": "dinding teks"
+          "id": "play",
+          "phrase": "playground resminya"
         },
         {
-          "id": "price",
-          "phrase": "tanya harga"
+          "id": "code",
+          "phrase": "kode ringkas"
         },
         {
-          "id": "table",
-          "phrase": "jawabannya tabel"
+          "id": "preview",
+          "phrase": "tampilannya sudah jadi"
         },
         {
-          "id": "cal",
-          "phrase": "jawabannya kalender"
+          "id": "reload",
+          "phrase": "tanpa reload"
         }
       ],
       "sfx": [
         {
           "file": "ui_pop.wav",
-          "anchor": "dinding teks",
+          "anchor": "playground resminya",
           "gain": 0.2
         },
         {
-          "file": "card_snap_2.wav",
-          "anchor": "jawabannya tabel",
-          "gain": 0.22
+          "file": "ui_tick.wav",
+          "anchor": "kode ringkas",
+          "gain": 0.16
         },
         {
-          "file": "card_snap_3.wav",
-          "anchor": "jawabannya kalender",
+          "file": "card_snap_2.wav",
+          "anchor": "tampilannya sudah jadi",
           "gain": 0.22
         },
         {
           "file": "transition_whoosh.wav",
-          "anchor": "kalender",
+          "anchor": "tanpa reload",
           "gain": 0.16
         }
       ],
       "props": {
-        "q1": "Bandingkan 3 paket",
-        "table": [
-          {
-            "name": "Basic",
-            "price": "Rp 49rb"
-          },
-          {
-            "name": "Pro",
-            "price": "Rp 149rb"
-          },
-          {
-            "name": "Team",
-            "price": "Rp 399rb"
-          }
-        ],
-        "q2": "Jadwal saya",
-        "days": [
-          "SEN",
-          "SEL",
-          "RAB",
-          "KAM",
-          "JUM"
-        ]
+        "left": "OPENUI LANG",
+        "right": "PREVIEW",
+        "note": "demo asli dari repo"
       }
     },
     {

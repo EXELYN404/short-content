@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Background} from '../components/Background';
 import {BrowserWindow} from '../components/BrowserWindow';
 import {SceneFrame} from '../components/SceneFrame';
@@ -31,6 +31,7 @@ export const RepoHook: React.FC<{scene: SceneData}> = ({scene}) => {
       <SceneFrame duration={scene.endFrame - scene.startFrame}>
         <div style={{height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 320, gap: 20}}>
           <Badge>{p.badge}</Badge>
+          <Img src={staticFile('openui/banner.png')} style={{width: 860, borderRadius: 20, opacity: card, transform: `translateY(${(1 - card) * 26}px)`}} />
           <div style={{width: 880, padding: 30, borderRadius: STYLE.radii.card, ...glassStyle, opacity: card, transform: `translateY(${(1 - card) * 26}px)`}}>
             <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
               <div style={{width: 44, height: 44, borderRadius: 12, background: 'rgba(255,255,255,0.08)', border: `1px solid ${COLORS.line}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT_MONO, fontSize: 20, color: COLORS.muted}}>GH</div>
@@ -127,34 +128,21 @@ export const RepoPipeline: React.FC<{scene: SceneData}> = ({scene}) => {
 
 export const RepoDemo: React.FC<{scene: SceneData}> = ({scene}) => {
   const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  const p = scene.props as {q1: string; table: {name: string; price: string}[]; q2: string; days: string[]};
-  const t1 = pop(frame, 10, fps, 14, 150);
-  const t2 = pop(frame, 70, fps, 14, 150);
+  const p = scene.props as {left: string; right: string; note: string};
+  const enter = interpolate(frame, [0, 18], [0, 1], CLAMP);
   return (
     <AbsoluteFill>
       <Background />
       <SceneFrame duration={scene.endFrame - scene.startFrame}>
-        <div style={{height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 320}}>
-          <BrowserWindow url="ai-chat.app" style={{width: 900}}>
-            <div style={{padding: 22, display: 'flex', flexDirection: 'column', gap: 14, minHeight: 480}}>
-              <div style={{alignSelf: 'flex-end', padding: '12px 18px', borderRadius: 16, background: `${COLORS.accent}18`, border: `1px solid ${COLORS.accent}44`, fontFamily: FONT_BODY, fontSize: 24, color: COLORS.ink}}>{p.q1}</div>
-              <div style={{opacity: t1, transform: `translateY(${(1 - t1) * 14}px)`, borderRadius: 16, border: `1px solid ${COLORS.lineStrong}`, overflow: 'hidden'}}>
-                {p.table.map((row, i) => (
-                  <div key={row.name} style={{display: 'flex', justifyContent: 'space-between', padding: '14px 18px', background: i % 2 ? 'rgba(255,255,255,0.03)' : 'transparent', fontFamily: FONT_BODY, fontSize: 24, color: COLORS.ink}}>
-                    <span>{row.name}</span>
-                    <span style={{fontFamily: FONT_MONO, color: COLORS.accent}}>{row.price}</span>
-                  </div>
-                ))}
-              </div>
-              <div style={{alignSelf: 'flex-end', padding: '12px 18px', borderRadius: 16, background: `${COLORS.accent}18`, border: `1px solid ${COLORS.accent}44`, fontFamily: FONT_BODY, fontSize: 24, color: COLORS.ink}}>{p.q2}</div>
-              <div style={{opacity: t2, transform: `translateY(${(1 - t2) * 14}px)`, display: 'flex', gap: 10}}>
-                {p.days.map((d, i) => (
-                  <div key={d} style={{flex: 1, padding: '16px 10px', borderRadius: 12, textAlign: 'center', background: i === 2 ? `${COLORS.accent}18` : 'rgba(255,255,255,0.04)', border: `1px solid ${i === 2 ? `${COLORS.accent}66` : COLORS.line}`, fontFamily: FONT_MONO, fontSize: 18, color: COLORS.ink}}>{d}</div>
-                ))}
-              </div>
-            </div>
-          </BrowserWindow>
+        <div style={{height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 320, gap: 16}}>
+          <div style={{display: 'flex', width: 900, justifyContent: 'space-between', fontFamily: FONT_MONO, fontSize: 18, letterSpacing: 2, color: COLORS.muted, opacity: enter}}>
+            <span>{p.left}</span>
+            <span style={{color: COLORS.accent}}>{p.right}</span>
+          </div>
+          <div style={{width: 900, borderRadius: 18, overflow: 'hidden', border: `1px solid ${COLORS.lineStrong}`, boxShadow: '0 24px 60px rgba(0,0,0,0.55)', opacity: enter, transform: `scale(${0.97 + enter * 0.03})`}}>
+            <OffthreadVideo src={staticFile('openui/demo.mp4')} startFrom={90} muted style={{width: '100%', display: 'block'}} />
+          </div>
+          <div style={{fontFamily: FONT_MONO, fontSize: 16, letterSpacing: 2, color: COLORS.muted, opacity: enter}}>{p.note.toUpperCase()}</div>
         </div>
       </SceneFrame>
     </AbsoluteFill>

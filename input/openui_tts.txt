@@ -1,6 +1,6 @@
 Repo ini naik seribu bintang dalam satu hari. Namanya OpenUI.
 Biasanya AI menjawab dengan teks panjang. OpenUI membalik itu. AI langsung mengirim tampilan: tombol, tabel, grafik.
 Caranya, AI menulis satu bahasa ringkas, lalu aplikasi mengubahnya jadi komponen React, Vue, Svelte, atau Angular. Token yang dipakai sampai enam puluh tujuh persen lebih hemat dibanding JSON.
-Artinya, chatbot kamu bisa berhenti jadi dinding teks. Kamu tanya harga, jawabannya tabel. Kamu minta jadwal, jawabannya kalender.
+Di playground resminya, sebelah kiri kode ringkas. Sebelah kanan, tampilannya sudah jadi. Langsung, tanpa reload.
 Lisensinya MIT, gratis. Sudah delapan belas ribu bintang.
 Simpan video ini, dan ikuti Ekselin untuk repo viral berikutnya.
