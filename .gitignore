@@ -29,3 +29,9 @@ input/ref/
 # F5-TTS model weights and local Python env
 models/
 .venv-tts/
+
+# Asset library runtime copies + test renders
+public/assets/
+out/
+build/
+assets/audio/**/*.wav.tmp
