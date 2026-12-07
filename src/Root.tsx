@@ -3,6 +3,7 @@ import {CalculateMetadataFunction, Composition} from 'remotion';
 import videoData from '../public/video-data.json';
 import {ExelynVideo} from './Video';
 import {ExelynThumbnail} from './Thumbnail';
+import {TestHarness, TestHarnessProps} from './asset-compositions/TestHarness';
 import {VideoProps} from './types';
 import './fonts';
 
@@ -26,6 +27,15 @@ export const RemotionRoot: React.FC = () => (
       height={defaultProps.height}
       defaultProps={defaultProps}
       calculateMetadata={calculateMetadata}
+    />
+    <Composition
+      id="AssetTest"
+      component={TestHarness}
+      durationInFrames={90}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{kind: 'component', name: 'glass-card'} as TestHarnessProps}
     />
     <Composition
       id="ExelynThumbnail"
