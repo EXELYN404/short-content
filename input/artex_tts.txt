@@ -1,4 +1,4 @@
-Ada AI yang kerjanya bukan menjawab pertanyaan. Kerjanya mencari celah. Namanya Arteks.
+Ada satu AI yang kerjanya bukan menjawab pertanyaan. Tugasnya mencari celah keamanan. Namanya Arteks.
 Scanner biasa cuma memberi daftar. Kamu tetap harus membuktikan sendiri mana temuan yang nyata.
 Arteks memakai planner dan worker. Planner memecah tujuan jadi tugas. Worker menjalankan alat asli, lalu hasilnya ditulis ke dua graf.
 Setiap temuan menempel ke request dan response aslinya. Ada rekamannya, ada buktinya, tinggal retest.

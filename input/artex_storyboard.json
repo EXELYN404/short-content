@@ -18,11 +18,11 @@
     {
       "id": "artex_hook",
       "component": "RepoHook",
-      "narration": "Ada AI yang kerjanya bukan menjawab pertanyaan. Kerjanya mencari celah. Namanya Arteks.",
+      "narration": "Ada satu AI yang kerjanya bukan menjawab pertanyaan. Tugasnya mencari celah keamanan. Namanya Arteks.",
       "cues": [
         {
           "id": "celah",
-          "phrase": "mencari celah"
+          "phrase": "mencari celah keamanan"
         },
         {
           "id": "name",
@@ -32,7 +32,7 @@
       "sfx": [
         {
           "file": "ui_pop.wav",
-          "anchor": "Ada AI",
+          "anchor": "Ada satu AI",
           "gain": 0.22
         },
         {
@@ -49,7 +49,8 @@
       "props": {
         "stars": "38.627",
         "sub": "BINTANG · DIBUAT OKTOBER 2026"
-      }
+      },
+      "ttsSpeed": 0.94
     },
     {
       "id": "artex_problem",
