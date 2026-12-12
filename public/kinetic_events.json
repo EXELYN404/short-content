@@ -4,243 +4,243 @@
       "name": "whoosh_01",
       "t": 0.02,
       "pan": -0.35,
-      "scene": "repo_hook"
+      "scene": "artex_hook"
     },
     {
       "name": "pop_01",
       "t": 0.28,
       "pan": 0.2,
-      "scene": "repo_hook"
+      "scene": "artex_hook"
     },
     {
       "name": "tink_01",
       "t": 0.62,
       "pan": 0.35,
-      "scene": "repo_hook"
+      "scene": "artex_hook"
     },
     {
       "name": "sweep_01",
       "t": 0.46,
       "pan": 0.0,
-      "scene": "repo_hook"
+      "scene": "artex_hook"
     },
     {
       "name": "blip_01",
       "t": 0.9,
       "pan": -0.2,
-      "scene": "repo_hook"
+      "scene": "artex_hook"
     },
     {
       "name": "whoosh_02",
-      "t": 3.87,
+      "t": 6.087,
       "pan": -0.35,
-      "scene": "repo_problem"
+      "scene": "artex_problem"
     },
     {
       "name": "pop_02",
-      "t": 4.13,
+      "t": 6.347,
       "pan": 0.2,
-      "scene": "repo_problem"
+      "scene": "artex_problem"
     },
     {
       "name": "tink_02",
-      "t": 4.47,
+      "t": 6.687,
       "pan": 0.35,
-      "scene": "repo_problem"
+      "scene": "artex_problem"
     },
     {
       "name": "sweep_01",
-      "t": 4.31,
+      "t": 6.527,
       "pan": 0.0,
-      "scene": "repo_problem"
+      "scene": "artex_problem"
     },
     {
       "name": "blip_01",
-      "t": 4.75,
+      "t": 6.967,
       "pan": -0.2,
-      "scene": "repo_problem"
+      "scene": "artex_problem"
     },
     {
       "name": "riser_02",
-      "t": 3.3,
+      "t": 5.517,
       "pan": 0.0,
-      "scene": "repo_problem"
+      "scene": "artex_problem"
     },
     {
       "name": "thud_02",
-      "t": 3.85,
+      "t": 6.067,
       "pan": 0.0,
-      "scene": "repo_problem"
+      "scene": "artex_problem"
     },
     {
       "name": "whoosh_03",
-      "t": 10.653,
+      "t": 11.77,
       "pan": -0.35,
-      "scene": "repo_pipeline"
+      "scene": "artex_engine"
     },
     {
       "name": "pop_03",
-      "t": 10.913,
+      "t": 12.03,
       "pan": 0.2,
-      "scene": "repo_pipeline"
+      "scene": "artex_engine"
     },
     {
       "name": "tink_01",
-      "t": 11.253,
+      "t": 12.37,
       "pan": 0.35,
-      "scene": "repo_pipeline"
+      "scene": "artex_engine"
     },
     {
       "name": "sweep_01",
-      "t": 11.093,
+      "t": 12.21,
       "pan": 0.0,
-      "scene": "repo_pipeline"
+      "scene": "artex_engine"
     },
     {
       "name": "blip_01",
-      "t": 11.533,
+      "t": 12.65,
       "pan": -0.2,
-      "scene": "repo_pipeline"
+      "scene": "artex_engine"
     },
     {
       "name": "riser_01",
-      "t": 10.083,
+      "t": 11.2,
       "pan": 0.0,
-      "scene": "repo_pipeline"
+      "scene": "artex_engine"
     },
     {
       "name": "thud_01",
-      "t": 10.633,
+      "t": 11.75,
       "pan": 0.0,
-      "scene": "repo_pipeline"
+      "scene": "artex_engine"
     },
     {
       "name": "whoosh_01",
-      "t": 21.753,
+      "t": 19.353,
       "pan": -0.35,
-      "scene": "repo_demo"
+      "scene": "artex_evidence"
     },
     {
       "name": "pop_01",
-      "t": 22.013,
+      "t": 19.613,
       "pan": 0.2,
-      "scene": "repo_demo"
+      "scene": "artex_evidence"
     },
     {
       "name": "tink_02",
-      "t": 22.353,
+      "t": 19.953,
       "pan": 0.35,
-      "scene": "repo_demo"
+      "scene": "artex_evidence"
     },
     {
       "name": "sweep_01",
-      "t": 22.193,
+      "t": 19.793,
       "pan": 0.0,
-      "scene": "repo_demo"
+      "scene": "artex_evidence"
     },
     {
       "name": "blip_01",
-      "t": 22.633,
+      "t": 20.233,
       "pan": -0.2,
-      "scene": "repo_demo"
+      "scene": "artex_evidence"
     },
     {
       "name": "riser_02",
-      "t": 21.183,
+      "t": 18.783,
       "pan": 0.0,
-      "scene": "repo_demo"
+      "scene": "artex_evidence"
     },
     {
       "name": "thud_02",
-      "t": 21.733,
+      "t": 19.333,
       "pan": 0.0,
-      "scene": "repo_demo"
+      "scene": "artex_evidence"
     },
     {
       "name": "whoosh_02",
-      "t": 28.103,
+      "t": 24.553,
       "pan": -0.35,
-      "scene": "repo_facts"
+      "scene": "artex_brakes"
     },
     {
       "name": "pop_02",
-      "t": 28.363,
+      "t": 24.813,
       "pan": 0.2,
-      "scene": "repo_facts"
+      "scene": "artex_brakes"
     },
     {
       "name": "tink_01",
-      "t": 28.703,
+      "t": 25.153,
       "pan": 0.35,
-      "scene": "repo_facts"
+      "scene": "artex_brakes"
     },
     {
       "name": "sweep_01",
-      "t": 28.543,
+      "t": 24.993,
       "pan": 0.0,
-      "scene": "repo_facts"
+      "scene": "artex_brakes"
     },
     {
       "name": "blip_01",
-      "t": 28.983,
+      "t": 25.433,
       "pan": -0.2,
-      "scene": "repo_facts"
+      "scene": "artex_brakes"
     },
     {
       "name": "riser_01",
-      "t": 27.533,
+      "t": 23.983,
       "pan": 0.0,
-      "scene": "repo_facts"
+      "scene": "artex_brakes"
     },
     {
       "name": "thud_01",
-      "t": 28.083,
+      "t": 24.533,
       "pan": 0.0,
-      "scene": "repo_facts"
+      "scene": "artex_brakes"
     },
     {
       "name": "whoosh_03",
-      "t": 31.387,
+      "t": 32.037,
       "pan": -0.35,
-      "scene": "repo_cta"
+      "scene": "artex_cta"
     },
     {
       "name": "pop_03",
-      "t": 31.647,
+      "t": 32.297,
       "pan": 0.2,
-      "scene": "repo_cta"
+      "scene": "artex_cta"
     },
     {
       "name": "tink_02",
-      "t": 31.987,
+      "t": 32.637,
       "pan": 0.35,
-      "scene": "repo_cta"
+      "scene": "artex_cta"
     },
     {
       "name": "sweep_01",
-      "t": 31.827,
+      "t": 32.477,
       "pan": 0.0,
-      "scene": "repo_cta"
+      "scene": "artex_cta"
     },
     {
       "name": "blip_01",
-      "t": 32.267,
+      "t": 32.917,
       "pan": -0.2,
-      "scene": "repo_cta"
+      "scene": "artex_cta"
     },
     {
       "name": "riser_02",
-      "t": 30.817,
+      "t": 31.467,
       "pan": 0.0,
-      "scene": "repo_cta"
+      "scene": "artex_cta"
     },
     {
       "name": "thud_02",
-      "t": 31.367,
+      "t": 32.017,
       "pan": 0.0,
-      "scene": "repo_cta"
+      "scene": "artex_cta"
     }
   ],
-  "gain_db": 1.56,
-  "lufs_before": -15.56
+  "gain_db": 1.6,
+  "lufs_before": -15.6
 }

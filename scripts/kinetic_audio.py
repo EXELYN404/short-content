@@ -227,6 +227,19 @@ def main():
     peak = np.abs(mix).max()
     if peak > 10 ** (-1 / 20):
         mix = np.tanh(mix * 1.05) * (10 ** (-1 / 20)) / max(np.abs(np.tanh(mix * 1.05)).max(), 1e-9)
+        # the limiter compresses peaks and lifts integrated loudness; correct it back to target
+        for _ in range(2):
+            with wave.open(tmp, 'wb') as w:
+                w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+                w.writeframes((np.clip(np.stack([mix, mix], 1), -1, 1) * 32767).astype(np.int16).tobytes())
+            out = subprocess.run(['ffmpeg', '-hide_banner', '-i', tmp, '-af', 'loudnorm=I=-14:TP=-1:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+            m = json.loads(out[out.rindex('{'):out.rindex('}') + 1])
+            delta = -14 - float(m['input_i'])
+            if abs(delta) < 0.2:
+                break
+            mix = mix * (10 ** (delta / 20))
+            if np.abs(mix).max() > 10 ** (-1 / 20):
+                mix = mix * (10 ** (-1 / 20)) / np.abs(mix).max()
     st = np.stack([mix, mix], 1)
     with wave.open(str(PUB / 'kinetic_mix.wav'), 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
