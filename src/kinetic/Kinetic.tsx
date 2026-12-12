@@ -357,7 +357,7 @@ const ShotDiagram: React.FC = () => {
     <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', paddingTop: 540}}>
       <div style={{width: 1000, opacity: enter, transform: `scale(${0.96 + enter * 0.04})`, borderRadius: 20, overflow: 'hidden', border: '1px solid rgba(255,255,255,0.2)', boxShadow: '0 30px 80px rgba(0,0,0,0.7)', position: 'relative'}}>
         <Img src={staticFile('artex/findings.png')} style={{width: '100%', display: 'block', transform: `scale(${zoom})`, transformOrigin: '50% 50%'}} />
-        <div style={{position: 'absolute', left: '26%', top: '49.5%', width: `${44 * box}%`, height: `${6 * box}%`, border: '3px solid #fff', borderRadius: 8, boxShadow: '0 0 0 3px rgba(0,0,0,0.55), 0 0 26px rgba(255,255,255,0.55)', opacity: box}} />
+        <div style={{position: 'absolute', left: '26%', top: '43.2%', width: `${44 * box}%`, height: `${5 * box}%`, border: '3px solid #fff', borderRadius: 8, boxShadow: '0 0 0 3px rgba(0,0,0,0.55), 0 0 26px rgba(255,255,255,0.55)', opacity: box}} />
       </div>
       <div style={{position: 'absolute', top: 1240, left: 0, right: 0, textAlign: 'center', fontFamily: K.font, fontSize: 19, letterSpacing: 4, color: K.soft, opacity: enter}}>TRAFFIC EVIDENCE: 2 · RETEST · DEEPEN</div>
     </div>
