@@ -376,7 +376,7 @@ const BrakesDiagram: React.FC = () => {
           <div key={c} style={{width: 700, opacity: Math.min(1, s * 1.4), transform: `scale(${0.7 + s * 0.3})`}}>
             <Glass style={{padding: '20px 26px', display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
               <span style={{fontFamily: K.font, fontSize: 26, letterSpacing: 4, color: K.ink}}>{c}</span>
-              <span style={{fontFamily: K.font, fontSize: 22, color: K.soft}}>{'■'}</span>
+              <span style={{padding: '6px 12px', borderRadius: 999, border: '1px solid rgba(255,255,255,0.22)', fontFamily: K.font, fontSize: 14, letterSpacing: 2, color: K.soft}}>AKTIF</span>
             </Glass>
           </div>
         );
