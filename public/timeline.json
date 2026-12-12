@@ -1,238 +1,171 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 36.307,
-  "totalDuration": 37.507,
+  "duration": 35.656,
+  "totalDuration": 36.856,
   "fps": 60,
-  "totalFrames": 2250,
+  "totalFrames": 2211,
   "bgmVolume": 0.26,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
     {
-      "id": "repo_hook",
+      "id": "artex_hook",
       "component": "RepoHook",
       "start": 0.0,
-      "end": 3.85,
+      "end": 5.87,
       "startFrame": 0,
-      "endFrame": 231,
+      "endFrame": 352,
       "cues": {
-        "stars": {
-          "start": 0.94,
-          "end": 2.62,
-          "startFrame": 56,
-          "endFrame": 157
+        "celah": {
+          "start": 4.02,
+          "end": 4.98,
+          "startFrame": 241,
+          "endFrame": 299
         },
         "name": {
-          "start": 2.62,
-          "end": 3.85,
-          "startFrame": 157,
-          "endFrame": 231
+          "start": 4.98,
+          "end": 5.87,
+          "startFrame": 299,
+          "endFrame": 352
         }
       },
       "props": {
-        "repo": "thesysdev / openui",
-        "desc": "Open Standard for Generative UI",
-        "stars": "bintang",
-        "today": "+1.055 hari ini",
-        "badge": "TRENDING #2 HARI INI"
+        "stars": "38.627",
+        "sub": "BINTANG · DIBUAT OKTOBER 2026"
       }
     },
     {
-      "id": "repo_problem",
+      "id": "artex_problem",
       "component": "RepoProblem",
-      "start": 3.85,
-      "end": 10.63,
-      "startFrame": 231,
-      "endFrame": 638,
+      "start": 5.87,
+      "end": 10.79,
+      "startFrame": 352,
+      "endFrame": 647,
       "cues": {
-        "text": {
-          "start": 5.52,
-          "end": 6.76,
-          "startFrame": 331,
-          "endFrame": 406
+        "scanner": {
+          "start": 5.92,
+          "end": 8.8,
+          "startFrame": 355,
+          "endFrame": 528
         },
-        "flip": {
-          "start": 6.76,
-          "end": 8.92,
-          "startFrame": 406,
-          "endFrame": 535
-        },
-        "ui": {
-          "start": 8.92,
-          "end": 10.63,
-          "startFrame": 535,
-          "endFrame": 638
+        "proof": {
+          "start": 8.8,
+          "end": 10.79,
+          "startFrame": 528,
+          "endFrame": 647
         }
       },
       "props": {
-        "leftTitle": "AI BIASA",
-        "rightTitle": "OPENUI",
-        "ui": [
-          "TOMBOL",
-          "TABEL",
-          "GRAFIK",
-          "FORM",
-          "KARTU"
-        ]
+        "left": "TANPA BUKTI",
+        "right": "TANPA RETEST"
       }
     },
     {
-      "id": "repo_pipeline",
+      "id": "artex_engine",
       "component": "RepoPipeline",
-      "start": 10.63,
-      "end": 21.73,
-      "startFrame": 638,
-      "endFrame": 1304,
+      "start": 10.79,
+      "end": 18.65,
+      "startFrame": 647,
+      "endFrame": 1119,
       "cues": {
-        "lang": {
-          "start": 11.92,
-          "end": 14.28,
-          "startFrame": 715,
-          "endFrame": 857
+        "planner": {
+          "start": 11.64,
+          "end": 17.86,
+          "startFrame": 698,
+          "endFrame": 1072
         },
-        "comp": {
-          "start": 14.28,
-          "end": 14.82,
-          "startFrame": 857,
-          "endFrame": 889
-        },
-        "fw": {
-          "start": 14.82,
-          "end": 19.9,
-          "startFrame": 889,
-          "endFrame": 1194
-        },
-        "save": {
-          "start": 19.9,
-          "end": 21.73,
-          "startFrame": 1194,
-          "endFrame": 1304
+        "graphs": {
+          "start": 17.86,
+          "end": 18.65,
+          "startFrame": 1072,
+          "endFrame": 1119
         }
       },
       "props": {
-        "steps": [
-          "AI menulis OpenUI Lang",
-          "Aplikasi mengubahnya jadi komponen",
-          "Tampil langsung di layar"
-        ],
-        "frameworks": [
-          "REACT",
-          "VUE",
-          "SVELTE",
-          "ANGULAR"
-        ],
-        "saving": "67% LEBIH HEMAT TOKEN"
+        "left": "ASSET GRAPH",
+        "right": "EXPLORATION GRAPH"
       }
     },
     {
-      "id": "repo_demo",
+      "id": "artex_evidence",
       "component": "RepoDemo",
-      "start": 21.73,
-      "end": 28.09,
-      "startFrame": 1304,
-      "endFrame": 1685,
+      "start": 18.65,
+      "end": 24.31,
+      "startFrame": 1119,
+      "endFrame": 1459,
       "cues": {
-        "play": {
-          "start": 22.0,
-          "end": 23.54,
-          "startFrame": 1320,
-          "endFrame": 1412
+        "traffic": {
+          "start": 19.94,
+          "end": 23.48,
+          "startFrame": 1196,
+          "endFrame": 1409
         },
-        "code": {
-          "start": 23.54,
-          "end": 25.82,
-          "startFrame": 1412,
-          "endFrame": 1549
-        },
-        "preview": {
-          "start": 25.82,
-          "end": 27.62,
-          "startFrame": 1549,
-          "endFrame": 1657
-        },
-        "reload": {
-          "start": 27.62,
-          "end": 28.09,
-          "startFrame": 1657,
-          "endFrame": 1685
+        "retest": {
+          "start": 23.48,
+          "end": 24.31,
+          "startFrame": 1409,
+          "endFrame": 1459
         }
       },
       "props": {
-        "left": "OPENUI LANG",
-        "right": "PREVIEW",
-        "note": "demo asli dari repo"
+        "shot": "findings.png",
+        "label": "DASHBOARD ASLI"
       }
     },
     {
-      "id": "repo_facts",
+      "id": "artex_brakes",
       "component": "RepoFacts",
-      "start": 28.09,
-      "end": 31.37,
-      "startFrame": 1685,
-      "endFrame": 1882,
+      "start": 24.31,
+      "end": 31.03,
+      "startFrame": 1459,
+      "endFrame": 1862,
       "cues": {
-        "mit": {
-          "start": 28.14,
-          "end": 29.12,
-          "startFrame": 1688,
-          "endFrame": 1747
+        "brakes": {
+          "start": 24.52,
+          "end": 30.16,
+          "startFrame": 1471,
+          "endFrame": 1810
         },
-        "free": {
-          "start": 29.12,
-          "end": 30.06,
-          "startFrame": 1747,
-          "endFrame": 1804
-        },
-        "stars": {
-          "start": 30.06,
-          "end": 31.37,
-          "startFrame": 1804,
-          "endFrame": 1882
+        "legal": {
+          "start": 30.16,
+          "end": 31.03,
+          "startFrame": 1810,
+          "endFrame": 1862
         }
       },
       "props": {
-        "facts": [
-          {
-            "k": "Lisensi",
-            "v": "MIT, gratis"
-          },
-          {
-            "k": "Bintang",
-            "v": "18.860"
-          },
-          {
-            "k": "Naik hari ini",
-            "v": "+1.055"
-          }
-        ]
+        "chips": [
+          "SCOPE",
+          "IZIN MANUSIA",
+          "BATAS TOKEN"
+        ],
+        "note": "HANYA UNTUK SISTEM YANG KAMU PUNYA IZIN UJI"
       }
     },
     {
-      "id": "repo_cta",
-      "component": "MemoryCTA",
-      "start": 31.37,
-      "end": 37.507,
-      "startFrame": 1882,
-      "endFrame": 2250,
+      "id": "artex_cta",
+      "component": "RepoCTA",
+      "start": 31.03,
+      "end": 36.856,
+      "startFrame": 1862,
+      "endFrame": 2211,
       "cues": {
         "save": {
-          "start": 31.42,
-          "end": 33.02,
-          "startFrame": 1885,
-          "endFrame": 1981
+          "start": 31.08,
+          "end": 32.52,
+          "startFrame": 1865,
+          "endFrame": 1951
         },
         "follow": {
-          "start": 33.02,
-          "end": 37.507,
-          "startFrame": 1981,
-          "endFrame": 2250
+          "start": 32.52,
+          "end": 36.856,
+          "startFrame": 1951,
+          "endFrame": 2211
         }
       },
       "props": {
         "headline": "SIMPAN VIDEO INI",
-        "sub": "INFO MENARIK LAINNYA",
-        "save": "SIMPAN",
-        "subscribe": "SUBSCRIBE"
+        "sub": "INFO MENARIK LAINNYA"
       }
     }
   ],
@@ -241,145 +174,79 @@
       "file": "ui_pop.wav",
       "time": 0.0,
       "gain": 0.22,
-      "scene": "repo_hook"
+      "scene": "artex_hook"
     },
     {
       "file": "riser_short.wav",
-      "time": 0.94,
-      "gain": 0.18,
-      "scene": "repo_hook"
+      "time": 4.02,
+      "gain": 0.2,
+      "scene": "artex_hook"
     },
     {
       "file": "success_chime.wav",
-      "time": 2.62,
+      "time": 4.98,
       "gain": 0.22,
-      "scene": "repo_hook"
-    },
-    {
-      "file": "transition_whoosh.wav",
-      "time": 2.88,
-      "gain": 0.16,
-      "scene": "repo_hook"
+      "scene": "artex_hook"
     },
     {
       "file": "ui_tick.wav",
-      "time": 5.52,
-      "gain": 0.16,
-      "scene": "repo_problem"
-    },
-    {
-      "file": "sub_drop.wav",
-      "time": 6.76,
-      "gain": 0.22,
-      "scene": "repo_problem"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 8.92,
-      "gain": 0.2,
-      "scene": "repo_problem"
-    },
-    {
-      "file": "ui_tick.wav",
-      "time": 9.56,
+      "time": 5.92,
       "gain": 0.18,
-      "scene": "repo_problem"
-    },
-    {
-      "file": "ui_tick.wav",
-      "time": 9.96,
-      "gain": 0.18,
-      "scene": "repo_problem"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 11.92,
-      "gain": 0.22,
-      "scene": "repo_pipeline"
-    },
-    {
-      "file": "card_snap_1.wav",
-      "time": 14.28,
-      "gain": 0.2,
-      "scene": "repo_pipeline"
-    },
-    {
-      "file": "ui_tick.wav",
-      "time": 14.82,
-      "gain": 0.16,
-      "scene": "repo_pipeline"
-    },
-    {
-      "file": "riser_short.wav",
-      "time": 19.9,
-      "gain": 0.2,
-      "scene": "repo_pipeline"
-    },
-    {
-      "file": "transition_whoosh.wav",
-      "time": 20.52,
-      "gain": 0.16,
-      "scene": "repo_pipeline"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 22.0,
-      "gain": 0.2,
-      "scene": "repo_demo"
-    },
-    {
-      "file": "ui_tick.wav",
-      "time": 23.54,
-      "gain": 0.16,
-      "scene": "repo_demo"
+      "scene": "artex_problem"
     },
     {
       "file": "card_snap_2.wav",
-      "time": 25.82,
-      "gain": 0.22,
-      "scene": "repo_demo"
-    },
-    {
-      "file": "transition_whoosh.wav",
-      "time": 27.62,
-      "gain": 0.16,
-      "scene": "repo_demo"
+      "time": 8.8,
+      "gain": 0.2,
+      "scene": "artex_problem"
     },
     {
       "file": "ui_pop.wav",
-      "time": 28.14,
-      "gain": 0.22,
-      "scene": "repo_facts"
+      "time": 11.64,
+      "gain": 0.2,
+      "scene": "artex_engine"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 17.86,
+      "gain": 0.2,
+      "scene": "artex_engine"
+    },
+    {
+      "file": "card_snap_1.wav",
+      "time": 19.94,
+      "gain": 0.2,
+      "scene": "artex_evidence"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 23.48,
+      "gain": 0.2,
+      "scene": "artex_evidence"
     },
     {
       "file": "ui_tick.wav",
-      "time": 29.12,
-      "gain": 0.16,
-      "scene": "repo_facts"
-    },
-    {
-      "file": "success_chime.wav",
-      "time": 30.06,
-      "gain": 0.24,
-      "scene": "repo_facts"
+      "time": 24.52,
+      "gain": 0.18,
+      "scene": "artex_brakes"
     },
     {
       "file": "transition_whoosh.wav",
-      "time": 30.92,
+      "time": 30.16,
       "gain": 0.16,
-      "scene": "repo_facts"
-    },
-    {
-      "file": "brand_whoosh.wav",
-      "time": 31.42,
-      "gain": 0.26,
-      "scene": "repo_cta"
+      "scene": "artex_brakes"
     },
     {
       "file": "success_chime.wav",
-      "time": 33.02,
-      "gain": 0.22,
-      "scene": "repo_cta"
+      "time": 31.08,
+      "gain": 0.2,
+      "scene": "artex_cta"
+    },
+    {
+      "file": "transition_whoosh.wav",
+      "time": 32.52,
+      "gain": 0.16,
+      "scene": "artex_cta"
     }
   ]
 }
