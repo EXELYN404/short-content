@@ -13,7 +13,7 @@ export const K = {
 };
 
 export type TextAnim = 'blurUp' | 'maskSlide' | 'tracking' | 'glowPop' | 'drawUnderline';
-export type DiagramKind = 'stars' | 'textWall' | 'pipeline' | 'split' | 'bars' | 'logo';
+export type DiagramKind = 'stars' | 'textWall' | 'pipeline' | 'split' | 'bars' | 'logo' | 'scan' | 'list' | 'dualgraph' | 'shot' | 'brakes';
 
 export type KineticScene = {
   chapter: string; setup: string; headline: string; keyword: string;
@@ -27,6 +27,12 @@ export const KINETIC: Record<string, KineticScene> = {
   repo_demo: {chapter: 'BUKTI', setup: 'REKAMAN PLAYGROUND ASLI', headline: 'KIRI KODE, KANAN TAMPILAN', keyword: 'TAMPILAN', textAnim: 'tracking', diagram: 'split', focus: {x: 0.5, y: 0.45}},
   repo_facts: {chapter: 'KENAPA PENTING', setup: 'DIBANDING JSON BIASA', headline: '67 PERSEN LEBIH HEMAT TOKEN', keyword: '67', textAnim: 'drawUnderline', diagram: 'bars', focus: {x: 0.5, y: 0.44}},
   repo_cta: {chapter: 'SIMPAN', setup: 'INFO MENARIK LAINNYA', headline: 'IKUTI EXELYN', keyword: 'EXELYN', textAnim: 'glowPop', diagram: 'logo', focus: {x: 0.5, y: 0.42}},
+  artex_hook: {chapter: 'CELAH', setup: 'REPO PALING CEPAT NAIK', headline: 'AI YANG KERJANYA MENCARI CELAH', keyword: 'CELAH', textAnim: 'glowPop', diagram: 'scan', focus: {x: 0.5, y: 0.5}},
+  artex_problem: {chapter: 'MASALAH', setup: 'SCANNER BIASA', headline: 'DAFTAR TANPA BUKTI', keyword: 'BUKTI', textAnim: 'blurUp', diagram: 'list', focus: {x: 0.5, y: 0.44}},
+  artex_engine: {chapter: 'CARA KERJA', setup: 'PLANNER DAN WORKER', headline: 'TUJUAN JADI TUGAS, HASIL JADI DUA GRAF', keyword: 'DUA GRAF', textAnim: 'maskSlide', diagram: 'dualgraph', focus: {x: 0.5, y: 0.5}},
+  artex_evidence: {chapter: 'BUKTI', setup: 'REKAMAN DARI DASHBOARD ASLI', headline: 'SETIAP TEMUAN PUNYA REQUEST DAN RESPONSE', keyword: 'RESPONSE', textAnim: 'tracking', diagram: 'shot', focus: {x: 0.5, y: 0.5}},
+  artex_brakes: {chapter: 'REM', setup: 'SCOPE, IZIN, BUDGET', headline: 'OTONOMI YANG PUNYA REM', keyword: 'REM', textAnim: 'drawUnderline', diagram: 'brakes', focus: {x: 0.5, y: 0.46}},
+  artex_cta: {chapter: 'SIMPAN', setup: 'INFO MENARIK LAINNYA', headline: 'IKUTI EXELYN', keyword: 'EXELYN', textAnim: 'glowPop', diagram: 'logo', focus: {x: 0.5, y: 0.42}},
 };
 
 const Blob: React.FC<{x: number; y: number; r: number; o: number; speed: number; phase: number}> = ({x, y, r, o, speed, phase}) => {
@@ -91,7 +97,7 @@ const KineticText: React.FC<{scene: KineticScene; dur: number}> = ({scene, dur})
   return (
     <div style={{position: 'absolute', left: 72, right: 72, top: 300, opacity: 1 - exit, transform: `translateY(${-exit * 16}px)`, filter: `blur(${exit * 10}px)`}}>
       <div style={{fontFamily: K.font, fontSize: 24, fontWeight: 500, letterSpacing: 5, textTransform: 'uppercase', color: K.soft, opacity: setupIn, transform: `translateY(${(1 - setupIn) * 18}px)`, filter: `blur(${(1 - setupIn) * 8}px)`}}>{scene.setup}</div>
-      <div style={{marginTop: 26, display: 'flex', flexWrap: 'wrap', columnGap: 16, rowGap: 4, fontFamily: K.font, fontSize: 84, lineHeight: 1.06, fontWeight: 800, letterSpacing: -2, color: K.ink}}>
+      <div style={{marginTop: 26, display: 'flex', flexWrap: 'wrap', columnGap: 16, rowGap: 4, fontFamily: K.font, fontSize: scene.headline.length > 34 ? 62 : scene.headline.length > 24 ? 72 : 84, lineHeight: 1.06, fontWeight: 800, letterSpacing: -2, color: K.ink}}>
         {words.map((word, i) => {
           const isKw = word.toLowerCase().replace(/[^a-z0-9.]/g, '').startsWith(kw) && kw.length > 0;
           return (
@@ -255,6 +261,131 @@ const LogoDiagram: React.FC = () => {
   );
 };
 
+const ScanDiagram: React.FC<{dur: number}> = ({dur}) => {
+  const f = useCurrentFrame();
+  const sweep = (f / 90) * 360;
+  const value = Math.round(interpolate(f, [8, Math.min(dur - 30, 130)], [0, 38627], clamp));
+  return (
+    <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+      <svg width={760} height={760} style={{position: 'absolute'}}>
+        {[140, 230, 320].map((r, i) => (
+          <circle key={r} cx={380} cy={380} r={r + Math.sin(f / 40 + i) * 4} fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth={1} />
+        ))}
+        <line x1={380} y1={380} x2={380 + Math.cos((sweep * Math.PI) / 180) * 320} y2={380 + Math.sin((sweep * Math.PI) / 180) * 320} stroke="rgba(255,255,255,0.55)" strokeWidth={2} />
+        {[0, 1, 2, 3, 4, 5].map((i) => {
+          const a = (i * 61 + f / 8) * (Math.PI / 180);
+          const r = 120 + i * 34;
+          const blink = 0.35 + 0.65 * Math.abs(Math.sin(f / 22 + i));
+          return <circle key={i} cx={380 + Math.cos(a) * r} cy={380 + Math.sin(a) * r} r={4} fill={`rgba(255,255,255,${blink})`} />;
+        })}
+      </svg>
+      <div style={{textAlign: 'center', marginTop: 420}}>
+        <div style={{fontFamily: K.font, fontSize: 120, fontWeight: 800, letterSpacing: -4, color: K.ink, textShadow: '0 0 60px rgba(255,255,255,0.3)'}}>{value.toLocaleString('id-ID')}</div>
+        <div style={{fontFamily: K.font, fontSize: 24, letterSpacing: 6, color: K.soft}}>BINTANG · DIBUAT OKTOBER 2026</div>
+      </div>
+    </div>
+  );
+};
+
+const ListDiagram: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', paddingBottom: 420}}>
+      <Glass style={{width: 820, padding: 30}}>
+        {Array.from({length: 8}).map((_, i) => {
+          const p = interpolate(f, [6 + i * 5, 24 + i * 5], [0, 1], clamp);
+          return (
+            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 14, marginTop: 16, opacity: p, transform: `translateX(${(1 - p) * -22}px)`}}>
+              <div style={{width: 60, height: 10, borderRadius: 5, background: 'rgba(255,255,255,0.35)'}} />
+              <div style={{flex: 1, height: 10, borderRadius: 5, background: `rgba(255,255,255,${0.26 - i * 0.02})`}} />
+              <div style={{fontFamily: K.font, fontSize: 18, color: K.faint}}>?</div>
+            </div>
+          );
+        })}
+        <div style={{marginTop: 26, display: 'flex', justifyContent: 'flex-end'}}>
+          <div style={{padding: '10px 18px', borderRadius: 12, border: '1px dashed rgba(255,255,255,0.3)', fontFamily: K.font, fontSize: 18, letterSpacing: 2, color: K.soft, opacity: interpolate(f, [60, 80], [0, 1], clamp)}}>TANPA BUKTI</div>
+        </div>
+      </Glass>
+    </div>
+  );
+};
+
+const GraphPanel: React.FC<{title: string; nodes: string[]; delay: number; x: number}> = ({title, nodes, delay, x}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const s = spring({frame: f - delay, fps, config: {damping: 16, stiffness: 120, mass: 0.8}});
+  return (
+    <div style={{position: 'absolute', left: x, top: 560, width: 420, opacity: Math.min(1, s * 1.4), transform: `translateY(${(1 - s) * 30}px)`}}>
+      <Glass style={{padding: 24}}>
+        <div style={{fontFamily: K.font, fontSize: 17, letterSpacing: 3, color: K.soft, marginBottom: 16}}>{title}</div>
+        {nodes.map((n, i) => {
+          const p = spring({frame: f - delay - 8 - i * 8, fps, config: {damping: 14, stiffness: 140, mass: 0.6}});
+          return (
+            <div key={n} style={{display: 'flex', alignItems: 'center', gap: 10, marginTop: 12, opacity: Math.min(1, p * 1.5), transform: `translateX(${(1 - p) * 14}px)`}}>
+              <div style={{width: 8, height: 8, borderRadius: 4, background: 'rgba(255,255,255,0.75)'}} />
+              <div style={{fontFamily: K.font, fontSize: 19, color: K.ink, letterSpacing: 0.5}}>{n}</div>
+            </div>
+          );
+        })}
+      </Glass>
+    </div>
+  );
+};
+
+const DualGraphDiagram: React.FC = () => {
+  const f = useCurrentFrame();
+  const link = interpolate(f, [80, 120], [0, 1], clamp);
+  return (
+    <div style={{position: 'absolute', inset: 0}}>
+      <GraphPanel title="ASSET GRAPH" nodes={['root domain', 'subdomain', 'service', 'endpoint']} delay={8} x={70} />
+      <GraphPanel title="EXPLORATION GRAPH" nodes={['goal', 'intent', 'fact', 'finding']} delay={26} x={590} />
+      <svg width={1080} height={1920} style={{position: 'absolute', top: 0, left: 0}}>
+        <line x1={490} y1={760} x2={590} y2={760} stroke="rgba(255,255,255,0.45)" strokeWidth={2} strokeDasharray="7 7" strokeDashoffset={100 - link * 100} />
+        {link > 0.95 ? <circle cx={540} cy={760} r={5} fill="#fff" opacity={0.4 + 0.6 * Math.abs(Math.sin(f / 20))} /> : null}
+      </svg>
+      <div style={{position: 'absolute', top: 1180, left: 0, right: 0, textAlign: 'center', fontFamily: K.font, fontSize: 20, letterSpacing: 4, color: K.soft, opacity: interpolate(f, [100, 130], [0, 1], clamp)}}>SETIAP TEMUAN PUNYA JEJAK</div>
+    </div>
+  );
+};
+
+const ShotDiagram: React.FC = () => {
+  const f = useCurrentFrame();
+  const enter = interpolate(f, [4, 26], [0, 1], {...clamp, easing: easeOut});
+  const zoom = interpolate(f, [0, 240], [1, 1.08], clamp);
+  const box = interpolate(f, [70, 100], [0, 1], clamp);
+  return (
+    <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+      <div style={{width: 980, marginTop: 200, opacity: enter, transform: `scale(${0.96 + enter * 0.04})`, borderRadius: 20, overflow: 'hidden', border: '1px solid rgba(255,255,255,0.2)', boxShadow: '0 30px 80px rgba(0,0,0,0.7)', position: 'relative'}}>
+        <Img src={staticFile('artex/findings.png')} style={{width: '100%', display: 'block', transform: `scale(${zoom})`, transformOrigin: '52% 38%'}} />
+        <div style={{position: 'absolute', left: '28%', top: '44%', width: `${42 * box}%`, height: `${16 * box}%`, border: '2px solid rgba(255,255,255,0.9)', borderRadius: 8, boxShadow: '0 0 24px rgba(255,255,255,0.35)', opacity: box}} />
+      </div>
+      <div style={{position: 'absolute', top: 1290, left: 0, right: 0, textAlign: 'center', fontFamily: K.font, fontSize: 19, letterSpacing: 4, color: K.soft, opacity: enter}}>TRAFFIC EVIDENCE · RETEST · DEEPEN</div>
+    </div>
+  );
+};
+
+const BrakesDiagram: React.FC = () => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const chips = ['SCOPE', 'IZIN MANUSIA', 'BATAS TOKEN'];
+  return (
+    <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 300, gap: 26}}>
+      {chips.map((c, i) => {
+        const s = spring({frame: f - 10 - i * 14, fps, config: {damping: 13, stiffness: 150, mass: 0.7}});
+        return (
+          <div key={c} style={{width: 700, opacity: Math.min(1, s * 1.4), transform: `scale(${0.7 + s * 0.3})`}}>
+            <Glass style={{padding: '20px 26px', display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+              <span style={{fontFamily: K.font, fontSize: 26, letterSpacing: 4, color: K.ink}}>{c}</span>
+              <span style={{fontFamily: K.font, fontSize: 22, color: K.soft}}>{'■'}</span>
+            </Glass>
+          </div>
+        );
+      })}
+      <div style={{marginTop: 20, padding: '14px 22px', borderRadius: 14, border: '1px solid rgba(255,255,255,0.28)', fontFamily: K.font, fontSize: 17, letterSpacing: 2, color: K.ink, opacity: interpolate(f, [70, 95], [0, 1], clamp)}}>HANYA UNTUK SISTEM YANG KAMU PUNYA IZIN UJI</div>
+    </div>
+  );
+};
+
 const KineticScene: React.FC<{scene: KineticScene; dur: number}> = ({scene, dur}) => {
   const f = useCurrentFrame();
   const camera = useCamera(dur, 38, scene.focus);
@@ -269,6 +400,11 @@ const KineticScene: React.FC<{scene: KineticScene; dur: number}> = ({scene, dur}
           {scene.diagram === 'split' ? <SplitDiagram /> : null}
           {scene.diagram === 'bars' ? <BarsDiagram dur={dur} /> : null}
           {scene.diagram === 'logo' ? <LogoDiagram /> : null}
+          {scene.diagram === 'scan' ? <ScanDiagram dur={dur} /> : null}
+          {scene.diagram === 'list' ? <ListDiagram /> : null}
+          {scene.diagram === 'dualgraph' ? <DualGraphDiagram /> : null}
+          {scene.diagram === 'shot' ? <ShotDiagram /> : null}
+          {scene.diagram === 'brakes' ? <BrakesDiagram /> : null}
         </div>
         <KineticText scene={scene} dur={dur} />
       </AbsoluteFill>
