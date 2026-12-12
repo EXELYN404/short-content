@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "title": "Repo viral: ARTEX",
+    "slug": "exelyn_artex",
+    "fps": 60,
+    "width": 1080,
+    "height": 1920,
+    "audioMode": "master",
+    "ttsScript": "input/artex_tts.txt",
+    "tailSeconds": 1.2,
+    "bgmVolume": 0.26,
+    "bgmFadeOutSeconds": 2.0,
+    "voice": "f5-tts:Eempostor/F5-TTS-INDO-FINETUNE-V2",
+    "rate": "1.05x",
+    "pitch": "reference"
+  },
+  "scenes": [
+    {
+      "id": "artex_hook",
+      "component": "RepoHook",
+      "narration": "Ada AI yang kerjanya bukan menjawab pertanyaan. Kerjanya mencari celah. Namanya Arteks.",
+      "cues": [
+        {
+          "id": "celah",
+          "phrase": "mencari celah"
+        },
+        {
+          "id": "name",
+          "phrase": "Namanya Arteks"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Ada AI",
+          "gain": 0.22
+        },
+        {
+          "file": "riser_short.wav",
+          "anchor": "mencari celah",
+          "gain": 0.2
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "Namanya Arteks",
+          "gain": 0.22
+        }
+      ],
+      "props": {
+        "stars": "38.627",
+        "sub": "BINTANG · DIBUAT OKTOBER 2026"
+      }
+    },
+    {
+      "id": "artex_problem",
+      "component": "RepoProblem",
+      "narration": "Scanner biasa cuma memberi daftar. Kamu tetap harus membuktikan sendiri mana temuan yang nyata.",
+      "cues": [
+        {
+          "id": "scanner",
+          "phrase": "Scanner biasa"
+        },
+        {
+          "id": "proof",
+          "phrase": "membuktikan sendiri"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_tick.wav",
+          "anchor": "Scanner biasa",
+          "gain": 0.18
+        },
+        {
+          "file": "card_snap_2.wav",
+          "anchor": "membuktikan sendiri",
+          "gain": 0.2
+        }
+      ],
+      "props": {
+        "left": "TANPA BUKTI",
+        "right": "TANPA RETEST"
+      }
+    },
+    {
+      "id": "artex_engine",
+      "component": "RepoPipeline",
+      "narration": "Arteks memakai planner dan worker. Planner memecah tujuan jadi tugas. Worker menjalankan alat asli, lalu hasilnya ditulis ke dua graf.",
+      "cues": [
+        {
+          "id": "planner",
+          "phrase": "planner dan worker"
+        },
+        {
+          "id": "graphs",
+          "phrase": "dua graf"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "planner dan worker",
+          "gain": 0.2
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "dua graf",
+          "gain": 0.2
+        }
+      ],
+      "props": {
+        "left": "ASSET GRAPH",
+        "right": "EXPLORATION GRAPH"
+      }
+    },
+    {
+      "id": "artex_evidence",
+      "component": "RepoDemo",
+      "narration": "Setiap temuan menempel ke request dan response aslinya. Ada rekamannya, ada buktinya, tinggal retest.",
+      "cues": [
+        {
+          "id": "traffic",
+          "phrase": "request dan response"
+        },
+        {
+          "id": "retest",
+          "phrase": "tinggal retest"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "card_snap_1.wav",
+          "anchor": "request dan response",
+          "gain": 0.2
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "tinggal retest",
+          "gain": 0.2
+        }
+      ],
+      "props": {
+        "shot": "findings.png",
+        "label": "DASHBOARD ASLI"
+      }
+    },
+    {
+      "id": "artex_brakes",
+      "component": "RepoFacts",
+      "narration": "Dan ada remnya. Scope, izin manusia, batas token. Aturannya jelas, hanya untuk sistem yang kamu punya izin uji.",
+      "cues": [
+        {
+          "id": "brakes",
+          "phrase": "ada remnya"
+        },
+        {
+          "id": "legal",
+          "phrase": "izin uji"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_tick.wav",
+          "anchor": "ada remnya",
+          "gain": 0.18
+        },
+        {
+          "file": "transition_whoosh.wav",
+          "anchor": "izin uji",
+          "gain": 0.16
+        }
+      ],
+      "props": {
+        "chips": [
+          "SCOPE",
+          "IZIN MANUSIA",
+          "BATAS TOKEN"
+        ],
+        "note": "HANYA UNTUK SISTEM YANG KAMU PUNYA IZIN UJI"
+      }
+    },
+    {
+      "id": "artex_cta",
+      "component": "RepoCTA",
+      "narration": "Simpan video ini, dan ikuti Ekselin untuk info menarik lainnya.",
+      "cues": [
+        {
+          "id": "save",
+          "phrase": "Simpan video ini"
+        },
+        {
+          "id": "follow",
+          "phrase": "ikuti Ekselin"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "success_chime.wav",
+          "anchor": "Simpan video ini",
+          "gain": 0.2
+        },
+        {
+          "file": "transition_whoosh.wav",
+          "anchor": "ikuti Ekselin",
+          "gain": 0.16
+        }
+      ],
+      "props": {
+        "headline": "SIMPAN VIDEO INI",
+        "sub": "INFO MENARIK LAINNYA"
+      }
+    }
+  ]
+}

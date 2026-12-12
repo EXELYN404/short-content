@@ -1,0 +1,6 @@
+Ada AI yang kerjanya bukan menjawab pertanyaan. Kerjanya mencari celah. Namanya ARTEX.
+Scanner biasa cuma memberi daftar. Kamu tetap harus membuktikan sendiri mana temuan yang nyata.
+ARTEX memakai planner dan worker. Planner memecah tujuan jadi tugas. Worker menjalankan alat asli, lalu hasilnya ditulis ke dua graf.
+Setiap temuan menempel ke request dan response aslinya. Ada rekamannya, ada buktinya, tinggal retest.
+Dan ada remnya. Scope, izin manusia, batas token. Aturannya jelas, hanya untuk sistem yang kamu punya izin uji.
+Simpan video ini, dan ikuti Ekselin untuk info menarik lainnya.
