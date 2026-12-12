@@ -315,7 +315,7 @@ const GraphPanel: React.FC<{title: string; nodes: string[]; delay: number; x: nu
   const {fps} = useVideoConfig();
   const s = spring({frame: f - delay, fps, config: {damping: 16, stiffness: 120, mass: 0.8}});
   return (
-    <div style={{position: 'absolute', left: x, top: 560, width: 420, opacity: Math.min(1, s * 1.4), transform: `translateY(${(1 - s) * 30}px)`}}>
+    <div style={{position: 'absolute', left: x, top: 640, width: 420, opacity: Math.min(1, s * 1.4), transform: `translateY(${(1 - s) * 30}px)`}}>
       <Glass style={{padding: 24}}>
         <div style={{fontFamily: K.font, fontSize: 17, letterSpacing: 3, color: K.soft, marginBottom: 16}}>{title}</div>
         {nodes.map((n, i) => {
@@ -340,10 +340,10 @@ const DualGraphDiagram: React.FC = () => {
       <GraphPanel title="ASSET GRAPH" nodes={['root domain', 'subdomain', 'service', 'endpoint']} delay={8} x={70} />
       <GraphPanel title="EXPLORATION GRAPH" nodes={['goal', 'intent', 'fact', 'finding']} delay={26} x={590} />
       <svg width={1080} height={1920} style={{position: 'absolute', top: 0, left: 0}}>
-        <line x1={490} y1={760} x2={590} y2={760} stroke="rgba(255,255,255,0.45)" strokeWidth={2} strokeDasharray="7 7" strokeDashoffset={100 - link * 100} />
-        {link > 0.95 ? <circle cx={540} cy={760} r={5} fill="#fff" opacity={0.4 + 0.6 * Math.abs(Math.sin(f / 20))} /> : null}
+        <line x1={490} y1={840} x2={590} y2={840} stroke="rgba(255,255,255,0.45)" strokeWidth={2} strokeDasharray="7 7" strokeDashoffset={100 - link * 100} />
+        {link > 0.95 ? <circle cx={540} cy={840} r={5} fill="#fff" opacity={0.4 + 0.6 * Math.abs(Math.sin(f / 20))} /> : null}
       </svg>
-      <div style={{position: 'absolute', top: 1180, left: 0, right: 0, textAlign: 'center', fontFamily: K.font, fontSize: 20, letterSpacing: 4, color: K.soft, opacity: interpolate(f, [100, 130], [0, 1], clamp)}}>SETIAP TEMUAN PUNYA JEJAK</div>
+      <div style={{position: 'absolute', top: 1000, left: 0, right: 0, textAlign: 'center', fontFamily: K.font, fontSize: 20, letterSpacing: 4, color: K.soft, opacity: interpolate(f, [100, 130], [0, 1], clamp)}}>SETIAP TEMUAN PUNYA JEJAK</div>
     </div>
   );
 };
@@ -351,15 +351,15 @@ const DualGraphDiagram: React.FC = () => {
 const ShotDiagram: React.FC = () => {
   const f = useCurrentFrame();
   const enter = interpolate(f, [4, 26], [0, 1], {...clamp, easing: easeOut});
-  const zoom = interpolate(f, [0, 240], [1, 1.08], clamp);
+  const zoom = interpolate(f, [0, 240], [1, 1.04], clamp);
   const box = interpolate(f, [70, 100], [0, 1], clamp);
   return (
-    <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-      <div style={{width: 980, marginTop: 200, opacity: enter, transform: `scale(${0.96 + enter * 0.04})`, borderRadius: 20, overflow: 'hidden', border: '1px solid rgba(255,255,255,0.2)', boxShadow: '0 30px 80px rgba(0,0,0,0.7)', position: 'relative'}}>
-        <Img src={staticFile('artex/findings.png')} style={{width: '100%', display: 'block', transform: `scale(${zoom})`, transformOrigin: '52% 38%'}} />
-        <div style={{position: 'absolute', left: '28%', top: '44%', width: `${42 * box}%`, height: `${16 * box}%`, border: '2px solid rgba(255,255,255,0.9)', borderRadius: 8, boxShadow: '0 0 24px rgba(255,255,255,0.35)', opacity: box}} />
+    <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', paddingTop: 540}}>
+      <div style={{width: 1000, opacity: enter, transform: `scale(${0.96 + enter * 0.04})`, borderRadius: 20, overflow: 'hidden', border: '1px solid rgba(255,255,255,0.2)', boxShadow: '0 30px 80px rgba(0,0,0,0.7)', position: 'relative'}}>
+        <Img src={staticFile('artex/findings.png')} style={{width: '100%', display: 'block', transform: `scale(${zoom})`, transformOrigin: '50% 50%'}} />
+        <div style={{position: 'absolute', left: '26%', top: '49.5%', width: `${44 * box}%`, height: `${6 * box}%`, border: '3px solid #fff', borderRadius: 8, boxShadow: '0 0 0 3px rgba(0,0,0,0.55), 0 0 26px rgba(255,255,255,0.55)', opacity: box}} />
       </div>
-      <div style={{position: 'absolute', top: 1290, left: 0, right: 0, textAlign: 'center', fontFamily: K.font, fontSize: 19, letterSpacing: 4, color: K.soft, opacity: enter}}>TRAFFIC EVIDENCE · RETEST · DEEPEN</div>
+      <div style={{position: 'absolute', top: 1240, left: 0, right: 0, textAlign: 'center', fontFamily: K.font, fontSize: 19, letterSpacing: 4, color: K.soft, opacity: enter}}>TRAFFIC EVIDENCE: 2 · RETEST · DEEPEN</div>
     </div>
   );
 };
