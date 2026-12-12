@@ -1,10 +1,10 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 35.656,
-  "totalDuration": 36.856,
+  "duration": 36.465,
+  "totalDuration": 37.665,
   "fps": 60,
-  "totalFrames": 2211,
+  "totalFrames": 2260,
   "bgmVolume": 0.26,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
@@ -12,21 +12,21 @@
       "id": "artex_hook",
       "component": "RepoHook",
       "start": 0.0,
-      "end": 5.87,
+      "end": 6.07,
       "startFrame": 0,
-      "endFrame": 352,
+      "endFrame": 364,
       "cues": {
         "celah": {
-          "start": 4.02,
-          "end": 4.98,
-          "startFrame": 241,
-          "endFrame": 299
+          "start": 3.82,
+          "end": 5.16,
+          "startFrame": 229,
+          "endFrame": 310
         },
         "name": {
-          "start": 4.98,
-          "end": 5.87,
-          "startFrame": 299,
-          "endFrame": 352
+          "start": 5.16,
+          "end": 6.07,
+          "startFrame": 310,
+          "endFrame": 364
         }
       },
       "props": {
@@ -37,22 +37,22 @@
     {
       "id": "artex_problem",
       "component": "RepoProblem",
-      "start": 5.87,
-      "end": 10.79,
-      "startFrame": 352,
-      "endFrame": 647,
+      "start": 6.07,
+      "end": 11.75,
+      "startFrame": 364,
+      "endFrame": 705,
       "cues": {
         "scanner": {
-          "start": 5.92,
-          "end": 8.8,
-          "startFrame": 355,
-          "endFrame": 528
+          "start": 6.12,
+          "end": 8.82,
+          "startFrame": 367,
+          "endFrame": 529
         },
         "proof": {
-          "start": 8.8,
-          "end": 10.79,
-          "startFrame": 528,
-          "endFrame": 647
+          "start": 8.82,
+          "end": 11.75,
+          "startFrame": 529,
+          "endFrame": 705
         }
       },
       "props": {
@@ -63,22 +63,22 @@
     {
       "id": "artex_engine",
       "component": "RepoPipeline",
-      "start": 10.79,
-      "end": 18.65,
-      "startFrame": 647,
-      "endFrame": 1119,
+      "start": 11.75,
+      "end": 19.33,
+      "startFrame": 705,
+      "endFrame": 1160,
       "cues": {
         "planner": {
-          "start": 11.64,
-          "end": 17.86,
-          "startFrame": 698,
-          "endFrame": 1072
+          "start": 12.54,
+          "end": 18.649,
+          "startFrame": 752,
+          "endFrame": 1119
         },
         "graphs": {
-          "start": 17.86,
-          "end": 18.65,
-          "startFrame": 1072,
-          "endFrame": 1119
+          "start": 18.649,
+          "end": 19.33,
+          "startFrame": 1119,
+          "endFrame": 1160
         }
       },
       "props": {
@@ -89,22 +89,22 @@
     {
       "id": "artex_evidence",
       "component": "RepoDemo",
-      "start": 18.65,
-      "end": 24.31,
-      "startFrame": 1119,
-      "endFrame": 1459,
+      "start": 19.33,
+      "end": 24.53,
+      "startFrame": 1160,
+      "endFrame": 1472,
       "cues": {
         "traffic": {
-          "start": 19.94,
-          "end": 23.48,
-          "startFrame": 1196,
-          "endFrame": 1409
+          "start": 20.4,
+          "end": 23.78,
+          "startFrame": 1224,
+          "endFrame": 1427
         },
         "retest": {
-          "start": 23.48,
-          "end": 24.31,
-          "startFrame": 1409,
-          "endFrame": 1459
+          "start": 23.78,
+          "end": 24.53,
+          "startFrame": 1427,
+          "endFrame": 1472
         }
       },
       "props": {
@@ -115,22 +115,22 @@
     {
       "id": "artex_brakes",
       "component": "RepoFacts",
-      "start": 24.31,
-      "end": 31.03,
-      "startFrame": 1459,
-      "endFrame": 1862,
+      "start": 24.53,
+      "end": 32.01,
+      "startFrame": 1472,
+      "endFrame": 1921,
       "cues": {
         "brakes": {
-          "start": 24.52,
-          "end": 30.16,
-          "startFrame": 1471,
-          "endFrame": 1810
+          "start": 24.84,
+          "end": 30.96,
+          "startFrame": 1490,
+          "endFrame": 1858
         },
         "legal": {
-          "start": 30.16,
-          "end": 31.03,
-          "startFrame": 1810,
-          "endFrame": 1862
+          "start": 30.96,
+          "end": 32.01,
+          "startFrame": 1858,
+          "endFrame": 1921
         }
       },
       "props": {
@@ -145,22 +145,22 @@
     {
       "id": "artex_cta",
       "component": "RepoCTA",
-      "start": 31.03,
-      "end": 36.856,
-      "startFrame": 1862,
-      "endFrame": 2211,
+      "start": 32.01,
+      "end": 37.665,
+      "startFrame": 1921,
+      "endFrame": 2260,
       "cues": {
         "save": {
-          "start": 31.08,
-          "end": 32.52,
-          "startFrame": 1865,
-          "endFrame": 1951
+          "start": 32.06,
+          "end": 33.34,
+          "startFrame": 1924,
+          "endFrame": 2000
         },
         "follow": {
-          "start": 32.52,
-          "end": 36.856,
-          "startFrame": 1951,
-          "endFrame": 2211
+          "start": 33.34,
+          "end": 37.665,
+          "startFrame": 2000,
+          "endFrame": 2260
         }
       },
       "props": {
@@ -178,73 +178,73 @@
     },
     {
       "file": "riser_short.wav",
-      "time": 4.02,
+      "time": 3.82,
       "gain": 0.2,
       "scene": "artex_hook"
     },
     {
       "file": "success_chime.wav",
-      "time": 4.98,
+      "time": 5.16,
       "gain": 0.22,
       "scene": "artex_hook"
     },
     {
       "file": "ui_tick.wav",
-      "time": 5.92,
+      "time": 6.12,
       "gain": 0.18,
       "scene": "artex_problem"
     },
     {
       "file": "card_snap_2.wav",
-      "time": 8.8,
+      "time": 8.82,
       "gain": 0.2,
       "scene": "artex_problem"
     },
     {
       "file": "ui_pop.wav",
-      "time": 11.64,
+      "time": 12.54,
       "gain": 0.2,
       "scene": "artex_engine"
     },
     {
       "file": "success_chime.wav",
-      "time": 17.86,
+      "time": 18.649,
       "gain": 0.2,
       "scene": "artex_engine"
     },
     {
       "file": "card_snap_1.wav",
-      "time": 19.94,
+      "time": 20.4,
       "gain": 0.2,
       "scene": "artex_evidence"
     },
     {
       "file": "success_chime.wav",
-      "time": 23.48,
+      "time": 23.78,
       "gain": 0.2,
       "scene": "artex_evidence"
     },
     {
       "file": "ui_tick.wav",
-      "time": 24.52,
+      "time": 24.84,
       "gain": 0.18,
       "scene": "artex_brakes"
     },
     {
       "file": "transition_whoosh.wav",
-      "time": 30.16,
+      "time": 30.96,
       "gain": 0.16,
       "scene": "artex_brakes"
     },
     {
       "file": "success_chime.wav",
-      "time": 31.08,
+      "time": 32.06,
       "gain": 0.2,
       "scene": "artex_cta"
     },
     {
       "file": "transition_whoosh.wav",
-      "time": 32.52,
+      "time": 33.34,
       "gain": 0.16,
       "scene": "artex_cta"
     }
