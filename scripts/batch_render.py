@@ -66,8 +66,20 @@ def wait_for(sha, limit=3600):
     return None, "timeout"
 
 
+def wait_idle(limit=5400):
+    start = time.time()
+    while time.time() - start < limit:
+        runs = api(f"/repos/{REPO}/actions/runs?per_page=5").get("workflow_runs", [])
+        busy = [r["id"] for r in runs if r["status"] in ("in_progress", "queued")]
+        if not busy:
+            return
+        log(f"waiting for running workflows: {busy}")
+        time.sleep(60)
+
+
 def main():
     log("batch start")
+    wait_idle()
     for key, slug in TOPICS:
         for attempt in (1, 2):
             log(f"--- {slug} attempt {attempt}")
