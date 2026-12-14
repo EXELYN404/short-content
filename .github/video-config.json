@@ -1,7 +1,7 @@
 {
-  "slug": "exelyn_artex",
-  "title": "Repo viral: ARTEX",
-  "script": "input/artex_script.txt",
-  "storyboard": "input/artex_storyboard.json",
-  "tts_script": "input/artex_tts.txt"
+  "slug": "exelyn_sculta",
+  "title": "Repo viral: Sculta",
+  "script": "input/sculta_script.txt",
+  "storyboard": "input/sculta_storyboard.json",
+  "tts_script": "input/sculta_tts.txt"
 }

@@ -13,7 +13,7 @@ export const K = {
 };
 
 export type TextAnim = 'blurUp' | 'maskSlide' | 'tracking' | 'glowPop' | 'drawUnderline';
-export type DiagramKind = 'stars' | 'textWall' | 'pipeline' | 'split' | 'bars' | 'logo' | 'scan' | 'list' | 'dualgraph' | 'shot' | 'brakes';
+export type DiagramKind = 'stars' | 'textWall' | 'pipeline' | 'split' | 'bars' | 'logo' | 'scan' | 'list' | 'dualgraph' | 'shot' | 'brakes' | 'sizebars' | 'pains' | 'flow' | 'render' | 'bench';
 
 export type KineticScene = {
   chapter: string; setup: string; headline: string; keyword: string;
@@ -33,6 +33,12 @@ export const KINETIC: Record<string, KineticScene> = {
   artex_evidence: {chapter: 'BUKTI', setup: 'REKAMAN DARI DASHBOARD ASLI', headline: 'SETIAP TEMUAN PUNYA REQUEST DAN RESPONSE', keyword: 'RESPONSE', textAnim: 'tracking', diagram: 'shot', focus: {x: 0.5, y: 0.5}},
   artex_brakes: {chapter: 'REM', setup: 'SCOPE, IZIN, BUDGET', headline: 'OTONOMI YANG PUNYA REM', keyword: 'REM', textAnim: 'drawUnderline', diagram: 'brakes', focus: {x: 0.5, y: 0.46}},
   artex_cta: {chapter: 'SIMPAN', setup: 'INFO MENARIK LAINNYA', headline: 'IKUTI EXELYN', keyword: 'EXELYN', textAnim: 'glowPop', diagram: 'logo', focus: {x: 0.5, y: 0.42}},
+  sculta_hook: {chapter: 'UKURAN', setup: 'REPO PALING CEPAT NAIK', headline: '3D ENGINE 1,7 MB PENGGANTI BLENDER', keyword: '1,7 MB', textAnim: 'glowPop', diagram: 'sizebars', focus: {x: 0.5, y: 0.5}},
+  sculta_problem: {chapter: 'MASALAH', setup: 'BLENDER TANPA LAYAR', headline: '953 MB CUMA BUAT BIKIN MESH', keyword: '953 MB', textAnim: 'blurUp', diagram: 'pains', focus: {x: 0.5, y: 0.46}},
+  sculta_engine: {chapter: 'CARA KERJA', setup: 'SATU BINARY RUST', headline: 'AGENT NULIS PERINTAH, KELUAR JADI GLB', keyword: 'GLB', textAnim: 'maskSlide', diagram: 'flow', focus: {x: 0.5, y: 0.44}},
+  sculta_proof: {chapter: 'BUKTI', setup: 'RENDER ASLI DARI REPO', headline: 'EMPAT SUDUT, TANPA GPU', keyword: 'TANPA GPU', textAnim: 'tracking', diagram: 'render', focus: {x: 0.5, y: 0.48}},
+  sculta_facts: {chapter: 'ANGKA', setup: 'DIBANDING HEADLESS BLENDER', headline: '77 KALI LEBIH CEPAT', keyword: '77', textAnim: 'drawUnderline', diagram: 'bench', focus: {x: 0.5, y: 0.46}},
+  sculta_cta: {chapter: 'SIMPAN', setup: 'INFO MENARIK LAINNYA', headline: 'IKUTI EXELYN', keyword: 'EXELYN', textAnim: 'glowPop', diagram: 'logo', focus: {x: 0.5, y: 0.42}},
 };
 
 const Blob: React.FC<{x: number; y: number; r: number; o: number; speed: number; phase: number}> = ({x, y, r, o, speed, phase}) => {
@@ -405,6 +411,11 @@ const KineticScene: React.FC<{scene: KineticScene; dur: number}> = ({scene, dur}
           {scene.diagram === 'dualgraph' ? <DualGraphDiagram /> : null}
           {scene.diagram === 'shot' ? <ShotDiagram /> : null}
           {scene.diagram === 'brakes' ? <BrakesDiagram /> : null}
+          {scene.diagram === 'sizebars' ? <SizeBarsDiagram /> : null}
+          {scene.diagram === 'pains' ? <PainsDiagram /> : null}
+          {scene.diagram === 'flow' ? <FlowDiagram /> : null}
+          {scene.diagram === 'render' ? <RenderShotDiagram /> : null}
+          {scene.diagram === 'bench' ? <BenchDiagram dur={dur} /> : null}
         </div>
         <KineticText scene={scene} dur={dur} />
       </AbsoluteFill>
@@ -450,3 +461,115 @@ export const KineticVideo: React.FC<VideoProps> = ({scenes, captions, audio, dur
     <Audio src={staticFile(audio)} />
   </AbsoluteFill>
 );
+
+const SizeBarsDiagram: React.FC = () => {
+  const f = useCurrentFrame();
+  const big = interpolate(f, [6, 42], [0, 100], {...clamp, easing: easeOut});
+  const small = interpolate(f, [30, 62], [0, 100], {...clamp, easing: easeOut});
+  const badge = interpolate(f, [66, 84], [0, 1], clamp);
+  const rows = [
+    {label: 'BLENDER 5.3', value: '953 MB', fill: big, width: 100, dim: true},
+    {label: 'SCULTA', value: '1,7 MB', fill: small, width: 2.4, glow: true},
+  ];
+  return (
+    <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 430, gap: 56}}>
+      {rows.map((r, i) => (
+        <div key={r.label} style={{width: 820}}>
+          <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', fontFamily: K.font, fontSize: 20, letterSpacing: 3, color: K.soft, marginBottom: 14}}>
+            <span>{r.label}</span>
+            <span style={{color: K.ink, fontSize: 28, fontWeight: 700, letterSpacing: 1}}>{r.value}</span>
+          </div>
+          <div style={{height: 32, borderRadius: 16, background: 'rgba(255,255,255,0.05)', border: `1px solid ${K.line}`, overflow: 'hidden'}}>
+            <div style={{height: '100%', width: `${(r.width * r.fill) / 100}%`, minWidth: r.fill > 0 ? 18 : 0, background: r.glow ? 'linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,255,255,0.6))' : 'rgba(255,255,255,0.2)', boxShadow: r.glow ? '0 0 34px rgba(255,255,255,0.55)' : 'none', opacity: r.dim ? 0.85 : 1}} />
+          </div>
+        </div>
+      ))}
+      <div style={{fontFamily: K.font, fontSize: 22, letterSpacing: 4, color: K.soft, opacity: badge, marginTop: 4}}>±530 KALI LEBIH KECIL</div>
+    </div>
+  );
+};
+
+const PainsDiagram: React.FC = () => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const items = [
+    {label: 'INSTALL', value: '953 MB'},
+    {label: 'COLD START', value: '1.307 ms'},
+    {label: 'TOKEN PER MODEL', value: '294.661'},
+  ];
+  return (
+    <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 430, gap: 26}}>
+      {items.map((it, i) => {
+        const s = spring({frame: f - (10 + i * 14), fps, config: {damping: 14, stiffness: 140, mass: 0.7}});
+        return (
+          <div key={it.label} style={{width: 760, padding: '26px 32px', borderRadius: 22, display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: K.glassFill, border: `1px solid ${K.glassBorder}`, opacity: Math.min(1, s * 1.4), transform: `translateY(${(1 - s) * 40}px)`}}>
+            <span style={{fontFamily: K.font, fontSize: 20, letterSpacing: 3, color: K.soft}}>{it.label}</span>
+            <span style={{fontFamily: K.font, fontSize: 38, fontWeight: 700, color: K.ink}}>{it.value}</span>
+          </div>
+        );
+      })}
+      <div style={{fontFamily: K.font, fontSize: 18, letterSpacing: 3, color: K.faint, marginTop: 8}}>HEADLESS BLENDER + bpy</div>
+    </div>
+  );
+};
+
+const FlowDiagram: React.FC = () => {
+  const f = useCurrentFrame();
+  const steps = ['AGENT', 'SCULTA-PIPE', 'GLB'];
+  const ys = [720, 980, 1240];
+  return (
+    <div style={{position: 'absolute', inset: 0, paddingBottom: 420}}>
+      <svg width={1080} height={1400} style={{position: 'absolute', top: 120}}>
+        {ys.slice(0, -1).map((y, i) => (
+          <DashedLine key={i} x1={540} y1={y + 62} x2={540} y2={ys[i + 1] - 62} progress={interpolate(f, [26 + i * 22, 56 + i * 22], [0, 1], clamp)} speed={70 + i * 15} />
+        ))}
+      </svg>
+      {steps.map((s, i) => <Node key={s} x={540} y={ys[i]} label={s} delay={8 + i * 22} size={i === 1 ? 180 : 150} />)}
+      <div style={{position: 'absolute', top: 1330, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 12}}>
+        {['CLI', 'WASM', 'MCP'].map((t, i) => {
+          const p = interpolate(f, [80 + i * 8, 100 + i * 8], [0, 1], clamp);
+          return <div key={t} style={{padding: '10px 20px', borderRadius: 999, border: `1px solid ${K.line}`, fontFamily: K.font, fontSize: 16, letterSpacing: 2, color: K.soft, opacity: p}}>{t}</div>;
+        })}
+      </div>
+    </div>
+  );
+};
+
+const RenderShotDiagram: React.FC = () => {
+  const f = useCurrentFrame();
+  const {durationInFrames} = useVideoConfig();
+  const zoom = interpolate(f, [0, durationInFrames], [1.0, 1.1]);
+  return (
+    <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 400, gap: 22}}>
+      <div style={{width: 940, height: 660, borderRadius: 24, overflow: 'hidden', border: `1px solid ${K.glassBorder}`, boxShadow: '0 40px 120px rgba(0,0,0,0.75)', position: 'relative'}}>
+        <Img src={staticFile('sculta/readme_quad_views.png')} style={{position: 'absolute', width: 1560, left: -20, top: -40, transform: `scale(${zoom})`, transformOrigin: '40% 40%'}} />
+      </div>
+      <div style={{fontFamily: K.font, fontSize: 18, letterSpacing: 4, color: K.soft}}>RENDER ASLI DARI REPO · ZERO GPU</div>
+    </div>
+  );
+};
+
+const BenchDiagram: React.FC<{dur: number}> = ({dur}) => {
+  const f = useCurrentFrame();
+  const rows = [
+    {label: 'COLD START', before: '1.307 ms', after: '15,3 ms', gain: '89×'},
+    {label: 'TOKEN', before: '294.661', after: '84.551', gain: '3,5×'},
+    {label: 'PASS RATE', before: '79,1%', after: '95,5%', gain: '+16,4'},
+    {label: 'RAM', before: '223 MB', after: '6-14 MB', gain: '16×'},
+  ];
+  return (
+    <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 430, gap: 18}}>
+      {rows.map((r, i) => {
+        const p = interpolate(f, [12 + i * 12, 34 + i * 12], [0, 1], clamp);
+        return (
+          <div key={r.label} style={{width: 800, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px 26px', borderRadius: 18, background: K.glassFill, border: `1px solid ${K.glassBorder}`, opacity: p, transform: `translateX(${(1 - p) * 30}px)`}}>
+            <span style={{fontFamily: K.font, fontSize: 17, letterSpacing: 3, color: K.soft, width: 190}}>{r.label}</span>
+            <span style={{fontFamily: K.font, fontSize: 26, color: K.faint, textDecoration: 'line-through'}}>{r.before}</span>
+            <span style={{fontFamily: K.font, fontSize: 30, fontWeight: 700, color: K.ink}}>{r.after}</span>
+            <span style={{fontFamily: K.font, fontSize: 20, letterSpacing: 1, color: K.soft, width: 96, textAlign: 'right'}}>{r.gain}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+};

@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "title": "Repo viral: Sculta",
+    "slug": "exelyn_sculta",
+    "fps": 60,
+    "width": 1080,
+    "height": 1920,
+    "audioMode": "master",
+    "ttsScript": "input/sculta_tts.txt",
+    "tailSeconds": 1.2,
+    "bgmVolume": 0.26,
+    "bgmFadeOutSeconds": 2.0,
+    "voice": "f5-tts:Eempostor/F5-TTS-INDO-FINETUNE-V2",
+    "rate": "1.05x",
+    "pitch": "reference"
+  },
+  "scenes": [
+    {
+      "id": "sculta_hook",
+      "component": "RepoHook",
+      "narration": "Blender butuh 953 megabyte. Ini cuma satu koma tujuh megabyte. Dan 77 kali lebih cepat.",
+      "cues": [
+        {
+          "id": "size",
+          "phrase": "satu koma tujuh megabyte"
+        },
+        {
+          "id": "speed",
+          "phrase": "77 kali lebih cepat"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Blender butuh",
+          "gain": 0.22
+        },
+        {
+          "file": "riser_short.wav",
+          "anchor": "Ini cuma",
+          "gain": 0.2
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "77 kali lebih cepat",
+          "gain": 0.22
+        }
+      ],
+      "props": {}
+    },
+    {
+      "id": "sculta_problem",
+      "component": "RepoProblem",
+      "narration": "Menjalankan Blender tanpa layar itu berat. Install besar, tiap ekspor nunggu, dan token AI-nya boros.",
+      "cues": [
+        {
+          "id": "token",
+          "phrase": "token AI-nya boros"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Menjalankan Blender",
+          "gain": 0.2
+        },
+        {
+          "file": "riser_short.wav",
+          "anchor": "tiap ekspor",
+          "gain": 0.18
+        }
+      ],
+      "props": {}
+    },
+    {
+      "id": "sculta_engine",
+      "component": "RepoPipeline",
+      "narration": "Sculta ganti semuanya dengan satu binary Rust. Agent menulis perintah, Sculta membangun mesh, hasilnya keluar jadi GLB.",
+      "cues": [
+        {
+          "id": "glb",
+          "phrase": "jadi GLB"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Sculta ganti",
+          "gain": 0.2
+        },
+        {
+          "file": "riser_short.wav",
+          "anchor": "Agent menulis",
+          "gain": 0.18
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "jadi GLB",
+          "gain": 0.2
+        }
+      ],
+      "props": {}
+    },
+    {
+      "id": "sculta_proof",
+      "component": "RepoDemo",
+      "narration": "Ini render aslinya. Empat sudut, tanpa GPU sama sekali.",
+      "cues": [
+        {
+          "id": "gpu",
+          "phrase": "tanpa GPU sama sekali"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Ini render aslinya",
+          "gain": 0.22
+        }
+      ],
+      "props": {}
+    },
+    {
+      "id": "sculta_facts",
+      "component": "RepoFacts",
+      "narration": "Cold start 15 milidetik. Token tiga koma lima kali lebih hemat. Tingkat keberhasilan 95 persen.",
+      "cues": [
+        {
+          "id": "cold",
+          "phrase": "15 milidetik"
+        },
+        {
+          "id": "pass",
+          "phrase": "95 persen"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Cold start",
+          "gain": 0.2
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "95 persen",
+          "gain": 0.22
+        }
+      ],
+      "props": {}
+    },
+    {
+      "id": "sculta_cta",
+      "component": "RepoCTA",
+      "narration": "Simpan video ini, dan ikuti Ekselin untuk info menarik lainnya.",
+      "cues": [
+        {
+          "id": "cta",
+          "phrase": "ikuti Ekselin"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "success_chime.wav",
+          "anchor": "Simpan video ini",
+          "gain": 0.22
+        }
+      ],
+      "props": {}
+    }
+  ]
+}

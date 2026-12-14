@@ -1,0 +1,6 @@
+Blender butuh 953 megabyte. Ini cuma satu koma tujuh megabyte. Dan 77 kali lebih cepat.
+Menjalankan Blender tanpa layar itu berat. Install besar, tiap ekspor nunggu, dan token AI-nya boros.
+Sculta ganti semuanya dengan satu binary Rust. Agent menulis perintah, Sculta membangun mesh, hasilnya keluar jadi GLB.
+Ini render aslinya. Empat sudut, tanpa GPU sama sekali.
+Cold start 15 milidetik. Token tiga koma lima kali lebih hemat. Tingkat keberhasilan 95 persen.
+Simpan video ini, dan ikuti Ekselin untuk info menarik lainnya.
