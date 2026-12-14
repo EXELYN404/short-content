@@ -1,123 +1,111 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 31.614,
-  "totalDuration": 32.814,
+  "duration": 30.654,
+  "totalDuration": 31.854,
   "fps": 60,
-  "totalFrames": 1969,
+  "totalFrames": 1911,
   "bgmVolume": 0.26,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
     {
-      "id": "sculta_hook",
+      "id": "idroid_hook",
       "component": "RepoHook",
       "start": 0.0,
-      "end": 5.27,
+      "end": 4.71,
       "startFrame": 0,
-      "endFrame": 316,
+      "endFrame": 283,
       "cues": {
-        "size": {
-          "start": 2.94,
-          "end": 4.4,
-          "startFrame": 176,
-          "endFrame": 264
-        },
-        "speed": {
-          "start": 4.4,
-          "end": 5.27,
-          "startFrame": 264,
-          "endFrame": 316
+        "c0": {
+          "start": 3.98,
+          "end": 4.71,
+          "startFrame": 239,
+          "endFrame": 283
         }
       },
       "props": {}
     },
     {
-      "id": "sculta_problem",
-      "component": "RepoProblem",
-      "start": 5.27,
-      "end": 10.91,
-      "startFrame": 316,
-      "endFrame": 655,
+      "id": "idroid_stat",
+      "component": "RepoHook",
+      "start": 4.71,
+      "end": 8.65,
+      "startFrame": 283,
+      "endFrame": 519,
       "cues": {
-        "token": {
-          "start": 9.86,
-          "end": 10.91,
-          "startFrame": 592,
-          "endFrame": 655
+        "c0": {
+          "start": 6.68,
+          "end": 8.65,
+          "startFrame": 401,
+          "endFrame": 519
         }
       },
       "props": {}
     },
     {
-      "id": "sculta_engine",
-      "component": "RepoPipeline",
-      "start": 10.91,
-      "end": 18.45,
-      "startFrame": 655,
-      "endFrame": 1107,
+      "id": "idroid_engine",
+      "component": "RepoHook",
+      "start": 8.65,
+      "end": 15.67,
+      "startFrame": 519,
+      "endFrame": 940,
       "cues": {
-        "glb": {
-          "start": 17.46,
-          "end": 18.45,
-          "startFrame": 1048,
-          "endFrame": 1107
+        "c0": {
+          "start": 11.3,
+          "end": 15.67,
+          "startFrame": 678,
+          "endFrame": 940
         }
       },
       "props": {}
     },
     {
-      "id": "sculta_proof",
-      "component": "RepoDemo",
-      "start": 18.45,
-      "end": 21.09,
-      "startFrame": 1107,
-      "endFrame": 1265,
+      "id": "idroid_proof",
+      "component": "RepoHook",
+      "start": 15.67,
+      "end": 21.07,
+      "startFrame": 940,
+      "endFrame": 1264,
       "cues": {
-        "gpu": {
-          "start": 19.88,
-          "end": 21.09,
-          "startFrame": 1193,
-          "endFrame": 1265
+        "c0": {
+          "start": 17.8,
+          "end": 21.07,
+          "startFrame": 1068,
+          "endFrame": 1264
         }
       },
       "props": {}
     },
     {
-      "id": "sculta_facts",
-      "component": "RepoFacts",
-      "start": 21.09,
-      "end": 26.69,
-      "startFrame": 1265,
-      "endFrame": 1601,
+      "id": "idroid_caution",
+      "component": "RepoHook",
+      "start": 21.07,
+      "end": 25.95,
+      "startFrame": 1264,
+      "endFrame": 1557,
       "cues": {
-        "cold": {
-          "start": 21.82,
-          "end": 25.68,
-          "startFrame": 1309,
-          "endFrame": 1541
-        },
-        "pass": {
-          "start": 25.68,
-          "end": 26.69,
-          "startFrame": 1541,
-          "endFrame": 1601
+        "c0": {
+          "start": 24.74,
+          "end": 25.95,
+          "startFrame": 1484,
+          "endFrame": 1557
         }
       },
       "props": {}
     },
     {
-      "id": "sculta_cta",
+      "id": "idroid_cta",
       "component": "RepoCTA",
-      "start": 26.69,
-      "end": 32.814,
-      "startFrame": 1601,
-      "endFrame": 1969,
+      "start": 25.95,
+      "end": 31.854,
+      "startFrame": 1557,
+      "endFrame": 1911,
       "cues": {
         "cta": {
-          "start": 28.26,
-          "end": 32.814,
-          "startFrame": 1696,
-          "endFrame": 1969
+          "start": 27.14,
+          "end": 31.854,
+          "startFrame": 1628,
+          "endFrame": 1911
         }
       },
       "props": {}
@@ -127,74 +115,50 @@
     {
       "file": "ui_pop.wav",
       "time": 0.0,
-      "gain": 0.22,
-      "scene": "sculta_hook"
+      "gain": 0.2,
+      "scene": "idroid_hook"
     },
     {
       "file": "riser_short.wav",
-      "time": 2.36,
+      "time": 3.98,
       "gain": 0.2,
-      "scene": "sculta_hook"
+      "scene": "idroid_hook"
     },
     {
       "file": "success_chime.wav",
-      "time": 4.4,
-      "gain": 0.22,
-      "scene": "sculta_hook"
+      "time": 4.71,
+      "gain": 0.2,
+      "scene": "idroid_stat"
     },
     {
       "file": "ui_pop.wav",
-      "time": 5.88,
+      "time": 4.76,
       "gain": 0.2,
-      "scene": "sculta_problem"
+      "scene": "idroid_stat"
     },
     {
       "file": "riser_short.wav",
-      "time": 8.72,
-      "gain": 0.18,
-      "scene": "sculta_problem"
+      "time": 11.3,
+      "gain": 0.2,
+      "scene": "idroid_engine"
     },
     {
       "file": "ui_pop.wav",
-      "time": 10.96,
+      "time": 15.67,
       "gain": 0.2,
-      "scene": "sculta_engine"
-    },
-    {
-      "file": "riser_short.wav",
-      "time": 13.96,
-      "gain": 0.18,
-      "scene": "sculta_engine"
+      "scene": "idroid_proof"
     },
     {
       "file": "success_chime.wav",
-      "time": 17.46,
+      "time": 24.74,
       "gain": 0.2,
-      "scene": "sculta_engine"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 18.5,
-      "gain": 0.22,
-      "scene": "sculta_proof"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 21.14,
-      "gain": 0.2,
-      "scene": "sculta_facts"
+      "scene": "idroid_caution"
     },
     {
       "file": "success_chime.wav",
-      "time": 25.68,
-      "gain": 0.22,
-      "scene": "sculta_facts"
-    },
-    {
-      "file": "success_chime.wav",
-      "time": 26.74,
-      "gain": 0.22,
-      "scene": "sculta_cta"
+      "time": 26.0,
+      "gain": 0.2,
+      "scene": "idroid_cta"
     }
   ]
 }
