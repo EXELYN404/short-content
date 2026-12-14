@@ -13,11 +13,11 @@ export const K = {
 };
 
 export type TextAnim = 'blurUp' | 'maskSlide' | 'tracking' | 'glowPop' | 'drawUnderline';
-export type DiagramKind = 'stars' | 'textWall' | 'pipeline' | 'split' | 'bars' | 'logo' | 'scan' | 'list' | 'dualgraph' | 'shot' | 'brakes' | 'sizebars' | 'pains' | 'flow' | 'render' | 'bench';
+export type DiagramKind = 'stars' | 'textWall' | 'pipeline' | 'split' | 'bars' | 'logo' | 'scan' | 'list' | 'dualgraph' | 'shot' | 'brakes' | 'sizebars' | 'pains' | 'flow' | 'render' | 'bench' | 'stat' | 'rows' | 'compare' | 'flow3' | 'chips' | 'shotimg';
 
 export type KineticScene = {
   chapter: string; setup: string; headline: string; keyword: string;
-  textAnim: TextAnim; diagram: DiagramKind; focus: {x: number; y: number}; headlineAt?: number;
+  textAnim: TextAnim; diagram: DiagramKind; focus: {x: number; y: number}; headlineAt?: number; data?: any;
 };
 
 export const KINETIC: Record<string, KineticScene> = {
@@ -39,6 +39,30 @@ export const KINETIC: Record<string, KineticScene> = {
   sculta_proof: {chapter: 'BUKTI', setup: 'RENDER ASLI DARI REPO', headline: 'EMPAT SUDUT, TANPA GPU', keyword: 'TANPA GPU', textAnim: 'tracking', diagram: 'render', focus: {x: 0.5, y: 0.48}},
   sculta_facts: {chapter: 'ANGKA', setup: 'DIBANDING HEADLESS BLENDER', headline: '77 KALI LEBIH CEPAT', keyword: '77', textAnim: 'drawUnderline', diagram: 'bench', focus: {x: 0.5, y: 0.46}},
   sculta_cta: {chapter: 'SIMPAN', setup: 'INFO MENARIK LAINNYA', headline: 'IKUTI EXELYN', keyword: 'EXELYN', textAnim: 'glowPop', diagram: 'logo', focus: {x: 0.5, y: 0.42}},
+  idroid_hook: {chapter: 'PLATFORM', setup: 'TANPA ROOT, TANPA FLASHING', headline: 'iOS JALAN DI HP ANDROID', keyword: 'iOS', textAnim: 'glowPop', diagram: 'chips', focus: {x: 0.5, y: 0.46}, data: {'items': [{'label': 'ROOT', 'badge': 'TIDAK PERLU'}, {'label': 'FLASHING', 'badge': 'TIDAK PERLU'}, {'label': 'EMULATOR CPU', 'badge': 'TIDAK PERLU'}]}},
+  idroid_stat: {chapter: 'ANGKA', setup: 'REPO PALING CEPAT NAIK', headline: '12.934 BINTANG DALAM 5 HARI', keyword: '12.934', textAnim: 'drawUnderline', diagram: 'stat', focus: {x: 0.5, y: 0.46}, data: {'to': 12934, 'label': 'BINTANG DALAM 5 HARI', 'sub': 'DIBUAT 9 DESEMBER 2026'}},
+  idroid_engine: {chapter: 'CARA KERJA', setup: 'SATU PROGRAM KECIL', headline: 'IKERNEL GANTIKAN KERNEL APPLE', keyword: 'IKERNEL', textAnim: 'maskSlide', diagram: 'flow3', focus: {x: 0.5, y: 0.46}, data: {'steps': ['APP ANDROID', 'ikernel', 'iOS 27.2'], 'chips': ['ARM64', 'NATIVE', 'TANPA HYPERVISOR']}},
+  idroid_proof: {chapter: 'BUKTI', setup: 'FIRMWARE DARI SERVER APPLE', headline: 'TIDAK ADA SOFTWARE APPLE DI DALAMNYA', keyword: 'APPLE', textAnim: 'tracking', diagram: 'rows', focus: {x: 0.5, y: 0.46}, data: {'rows': [{'k': 'SISTEM', 'v': 'iOS 27.2'}, {'k': 'CPU', 'v': 'arm64 native'}, {'k': 'FIRMWARE', 'v': 'SERVER APPLE'}]}},
+  idroid_caution: {chapter: 'CATATAN', setup: 'MASIH AWAL', headline: 'BELUM SIAP UNTUK PEMAKAI BIASA', keyword: 'BELUM', textAnim: 'blurUp', diagram: 'rows', focus: {x: 0.5, y: 0.46}, data: {'rows': [{'k': 'LISENSI', 'v': 'GPL-3.0'}, {'k': 'STATUS', 'v': 'WORK IN PROGRESS'}, {'k': 'RISIKO', 'v': 'KETENTUAN APPLE'}]}},
+  idroid_cta: {chapter: 'SIMPAN', setup: 'INFO MENARIK LAINNYA', headline: 'IKUTI EXELYN', keyword: 'EXELYN', textAnim: 'glowPop', diagram: 'logo', focus: {x: 0.5, y: 0.42}},
+  portwatch_hook: {chapter: 'GAMING', setup: 'SATU PERTANYAAN SAJA', headline: 'KAPAN GTA VI JALAN DI PC', keyword: 'KAPAN', textAnim: 'glowPop', diagram: 'stat', focus: {x: 0.5, y: 0.46}, data: {'to': 9225, 'label': 'BINTANG UNTUK SATU PERTANYAAN', 'sub': 'DIBUAT 21 NOVEMBER 2026'}},
+  portwatch_problem: {chapter: 'YANG DILACAK', setup: 'SEMUA UPAYA PORTING', headline: 'SATU PAPAN, SATU TANGGA', keyword: 'TANGGA', textAnim: 'blurUp', diagram: 'rows', focus: {x: 0.5, y: 0.46}, data: {'rows': [{'k': 'TARGET', 'v': 'GTA VI'}, {'k': 'SUMBER', 'v': 'BUILD XBOX'}, {'k': 'METODE', 'v': 'REKOMPILASI'}]}},
+  portwatch_engine: {chapter: 'CARA KERJA', setup: 'DIPERBARUI OTOMATIS', headline: 'SCOUT SKOR PAPAN', keyword: 'SKOR', textAnim: 'maskSlide', diagram: 'flow3', focus: {x: 0.5, y: 0.46}, data: {'steps': ['SCOUT', 'SKOR', 'PAPAN'], 'chips': ['TIAP 3 JAM', 'GITHUB PAGES', 'RSS']}},
+  portwatch_proof: {chapter: 'BUKTI', setup: 'YANG DITAMPILKAN', headline: 'PROGRES, COUNTDOWN, LEADERBOARD', keyword: 'COUNTDOWN', textAnim: 'tracking', diagram: 'rows', focus: {x: 0.5, y: 0.46}, data: {'rows': [{'k': 'PROGRES', 'v': 'PER PROYEK'}, {'k': 'COUNTDOWN', 'v': 'KE FILE EXE'}, {'k': 'MILESTONE', 'v': 'BERTAHAP'}]}},
+  portwatch_caution: {chapter: 'AMAN', setup: 'SOAL FILE BOCORAN', headline: 'TIDAK ADA YANG DI-HOST DI SANA', keyword: 'TIDAK ADA', textAnim: 'blurUp', diagram: 'chips', focus: {x: 0.5, y: 0.46}, data: {'items': [{'label': 'FILE BOCORAN', 'badge': 'TIDAK DI-HOST'}, {'label': 'DOWNLOAD PALSU', 'badge': 'DIPERINGATKAN'}], 'note': 'SITUS INI CUMA MEMANTAU'}},
+  portwatch_cta: {chapter: 'SIMPAN', setup: 'INFO MENARIK LAINNYA', headline: 'IKUTI EXELYN', keyword: 'EXELYN', textAnim: 'glowPop', diagram: 'logo', focus: {x: 0.5, y: 0.42}},
+  phonebox_hook: {chapter: 'IDE', setup: 'HP LAMA JANGAN DIJUAL', headline: 'HP BEKAS JADI PANEL KONTROL', keyword: 'PANEL KONTROL', textAnim: 'glowPop', diagram: 'rows', focus: {x: 0.5, y: 0.46}, data: {'rows': [{'k': 'HP LAMA', 'v': 'NGANGGUR'}, {'k': 'PANEL KONTROL', 'v': 'MAHAL'}]}},
+  phonebox_stat: {chapter: 'ANGKA', setup: 'LISENSI MIT', headline: '16.486 BINTANG', keyword: '16.486', textAnim: 'drawUnderline', diagram: 'stat', focus: {x: 0.5, y: 0.46}, data: {'to': 16486, 'label': 'BINTANG · LISENSI MIT', 'sub': 'DIBUAT 7 NOVEMBER 2026'}},
+  phonebox_engine: {chapter: 'CARA KERJA', setup: 'TANPA ROOT', headline: 'HP TERSAMBUNG, JADI LAYAR SENTUH', keyword: 'LAYAR SENTUH', textAnim: 'maskSlide', diagram: 'flow3', focus: {x: 0.5, y: 0.46}, data: {'steps': ['HP ANDROID', 'WIFI / USB', 'PANEL PC'], 'chips': ['TANPA ROOT', 'OPEN SOURCE']}},
+  phonebox_proof: {chapter: 'BUKTI', setup: 'INTEGRASI YANG DIDUKUNG', headline: 'OBS SAMPAI OCTOPRINT', keyword: 'OCTOPRINT', textAnim: 'tracking', diagram: 'chips', focus: {x: 0.5, y: 0.46}, data: {'items': [{'label': 'OBS'}, {'label': 'HOME ASSISTANT'}, {'label': 'JELLYFIN'}, {'label': 'MQTT'}, {'label': 'OCTOPRINT', 'badge': 'PRINTER 3D'}]}},
+  phonebox_facts: {chapter: 'KENAPA COCOK', setup: 'MODAL HP BEKAS', headline: 'GRATIS DAN OPEN SOURCE', keyword: 'GRATIS', textAnim: 'blurUp', diagram: 'rows', focus: {x: 0.5, y: 0.46}, data: {'rows': [{'k': 'LISENSI', 'v': 'MIT'}, {'k': 'SETUP', 'v': 'SATU KALI'}, {'k': 'BIAYA', 'v': 'GRATIS'}]}},
+  phonebox_cta: {chapter: 'SIMPAN', setup: 'INFO MENARIK LAINNYA', headline: 'IKUTI EXELYN', keyword: 'EXELYN', textAnim: 'glowPop', diagram: 'logo', focus: {x: 0.5, y: 0.42}},
+  kiri_hook: {chapter: 'DEV', setup: 'DOCKER DESKTOP TERLALU BERAT', headline: 'PENGGANTI YANG JAUH LEBIH RINGAN', keyword: 'RINGAN', textAnim: 'glowPop', diagram: 'rows', focus: {x: 0.5, y: 0.46}, data: {'rows': [{'k': 'DOCKER DESKTOP', 'v': 'BERAT'}, {'k': 'COLD START', 'v': 'LAMBAT'}, {'k': 'IDLE', 'v': 'BOROS RAM'}]}},
+  kiri_stat: {chapter: 'ANGKA', setup: 'DITULIS DALAM RUST', headline: '17.894 BINTANG', keyword: '17.894', textAnim: 'drawUnderline', diagram: 'stat', focus: {x: 0.5, y: 0.46}, data: {'to': 17894, 'label': 'BINTANG · DITULIS DALAM RUST', 'sub': 'DIBUAT 2 NOVEMBER 2026'}},
+  kiri_engine: {chapter: 'CARA KERJA', setup: 'KOMPATIBEL DOCKER', headline: 'CLI LAMA, RUNTIME BARU', keyword: 'RUNTIME', textAnim: 'maskSlide', diagram: 'flow3', focus: {x: 0.5, y: 0.46}, data: {'steps': ['docker CLI', 'kiri', 'IMAGE JALAN'], 'chips': ['COMPOSE', 'BUILDX', 'RUST']}},
+  kiri_proof: {chapter: 'BUKTI', setup: 'JALAN DI MANA SAJA', headline: 'MAC, WINDOWS, LINUX', keyword: 'LINUX', textAnim: 'tracking', diagram: 'chips', focus: {x: 0.5, y: 0.46}, data: {'items': [{'label': 'macOS'}, {'label': 'Windows'}, {'label': 'Linux'}, {'label': 'PUBLIC LINK', 'badge': 'GRATIS'}]}},
+  kiri_facts: {chapter: 'CATATAN', setup: 'AMAN UNTUK KANTOR', headline: 'LISENSI APACHE 2.0', keyword: 'APACHE', textAnim: 'blurUp', diagram: 'rows', focus: {x: 0.5, y: 0.46}, data: {'rows': [{'k': 'LISENSI', 'v': 'APACHE-2.0'}, {'k': 'KOMPATIBEL', 'v': 'DOCKER CLI'}, {'k': 'UMUR REPO', 'v': '6 MINGGU'}]}},
+  kiri_cta: {chapter: 'SIMPAN', setup: 'INFO MENARIK LAINNYA', headline: 'IKUTI EXELYN', keyword: 'EXELYN', textAnim: 'glowPop', diagram: 'logo', focus: {x: 0.5, y: 0.42}},
 };
 
 const Blob: React.FC<{x: number; y: number; r: number; o: number; speed: number; phase: number}> = ({x, y, r, o, speed, phase}) => {
@@ -416,6 +440,12 @@ const KineticScene: React.FC<{scene: KineticScene; dur: number}> = ({scene, dur}
           {scene.diagram === 'flow' ? <FlowDiagram /> : null}
           {scene.diagram === 'render' ? <RenderShotDiagram /> : null}
           {scene.diagram === 'bench' ? <BenchDiagram dur={dur} /> : null}
+          {scene.diagram === 'stat' ? <StatDiagram data={scene.data || {}} /> : null}
+          {scene.diagram === 'rows' ? <RowsDiagram data={scene.data || {}} /> : null}
+          {scene.diagram === 'compare' ? <CompareDiagram data={scene.data || {}} /> : null}
+          {scene.diagram === 'flow3' ? <Flow3Diagram data={scene.data || {}} /> : null}
+          {scene.diagram === 'chips' ? <ChipsDiagram data={scene.data || {}} /> : null}
+          {scene.diagram === 'shotimg' ? <ShotImgDiagram data={scene.data || {}} /> : null}
         </div>
         <KineticText scene={scene} dur={dur} />
       </AbsoluteFill>
@@ -570,6 +600,112 @@ const BenchDiagram: React.FC<{dur: number}> = ({dur}) => {
           </div>
         );
       })}
+    </div>
+  );
+};
+
+const StatDiagram: React.FC<{data: any}> = ({data}) => {
+  const f = useCurrentFrame();
+  const p = interpolate(f, [8, 60], [0, 1], {...clamp, easing: easeOut});
+  const shown = Math.round((data.to || 0) * p).toLocaleString('id-ID');
+  return (
+    <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 430, gap: 18}}>
+      <div style={{fontFamily: K.font, fontSize: 150, fontWeight: 800, letterSpacing: -4, color: K.ink, textShadow: '0 0 60px rgba(255,255,255,0.25)'}}>{shown}</div>
+      <div style={{fontFamily: K.font, fontSize: 22, letterSpacing: 5, color: K.soft, opacity: interpolate(f, [40, 70], [0, 1], clamp)}}>{data.label}</div>
+      {data.sub ? <div style={{fontFamily: K.font, fontSize: 17, letterSpacing: 3, color: K.faint, opacity: interpolate(f, [60, 85], [0, 1], clamp)}}>{data.sub}</div> : null}
+    </div>
+  );
+};
+
+const RowsDiagram: React.FC<{data: any}> = ({data}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  return (
+    <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 430, gap: 20}}>
+      {(data.rows || []).map((r: any, i: number) => {
+        const s = spring({frame: f - (8 + i * 12), fps, config: {damping: 14, stiffness: 140, mass: 0.7}});
+        return (
+          <div key={r.k} style={{width: 780, padding: '22px 30px', borderRadius: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: K.glassFill, border: `1px solid ${K.glassBorder}`, opacity: Math.min(1, s * 1.4), transform: `translateY(${(1 - s) * 34}px)`}}>
+            <span style={{fontFamily: K.font, fontSize: 18, letterSpacing: 3, color: K.soft}}>{r.k}</span>
+            <span style={{fontFamily: K.font, fontSize: 30, fontWeight: 700, color: K.ink}}>{r.v}</span>
+          </div>
+        );
+      })}
+      {data.note ? <div style={{fontFamily: K.font, fontSize: 16, letterSpacing: 3, color: K.faint, marginTop: 10}}>{data.note}</div> : null}
+    </div>
+  );
+};
+
+const CompareDiagram: React.FC<{data: any}> = ({data}) => {
+  const f = useCurrentFrame();
+  return (
+    <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 430, gap: 16}}>
+      {(data.rows || []).map((r: any, i: number) => {
+        const p = interpolate(f, [10 + i * 10, 30 + i * 10], [0, 1], clamp);
+        return (
+          <div key={r.label} style={{width: 800, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 24px', borderRadius: 18, background: K.glassFill, border: `1px solid ${K.glassBorder}`, opacity: p, transform: `translateX(${(1 - p) * 28}px)`}}>
+            <span style={{fontFamily: K.font, fontSize: 16, letterSpacing: 3, color: K.soft, width: 190}}>{r.label}</span>
+            <span style={{fontFamily: K.font, fontSize: 24, color: K.faint, textDecoration: r.before ? 'line-through' : 'none'}}>{r.before}</span>
+            <span style={{fontFamily: K.font, fontSize: 30, fontWeight: 700, color: K.ink}}>{r.after}</span>
+            <span style={{fontFamily: K.font, fontSize: 18, color: K.soft, width: 90, textAlign: 'right'}}>{r.gain}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+const Flow3Diagram: React.FC<{data: any}> = ({data}) => {
+  const f = useCurrentFrame();
+  const steps: string[] = data.steps || [];
+  const ys = steps.length >= 3 ? [700, 970, 1240] : [760, 1080];
+  return (
+    <div style={{position: 'absolute', inset: 0, paddingBottom: 420}}>
+      <svg width={1080} height={1400} style={{position: 'absolute', top: 120}}>
+        {ys.slice(0, -1).map((y, i) => (
+          <DashedLine key={i} x1={540} y1={y + 70} x2={540} y2={ys[i + 1] - 70} progress={interpolate(f, [26 + i * 22, 56 + i * 22], [0, 1], clamp)} speed={70 + i * 15} />
+        ))}
+      </svg>
+      {steps.map((s, i) => <Node key={s + i} x={540} y={ys[i]} label={s} delay={8 + i * 22} size={i === 1 ? 186 : 156} />)}
+      <div style={{position: 'absolute', top: 1330, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', padding: '0 60px'}}>
+        {(data.chips || []).map((t: string, i: number) => {
+          const p = interpolate(f, [80 + i * 8, 100 + i * 8], [0, 1], clamp);
+          return <div key={t} style={{padding: '10px 20px', borderRadius: 999, border: `1px solid ${K.line}`, fontFamily: K.font, fontSize: 16, letterSpacing: 2, color: K.soft, opacity: p}}>{t}</div>;
+        })}
+      </div>
+    </div>
+  );
+};
+
+const ChipsDiagram: React.FC<{data: any}> = ({data}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  return (
+    <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 430, gap: 26}}>
+      {(data.items || []).map((it: any, i: number) => {
+        const s = spring({frame: f - (10 + i * 14), fps, config: {damping: 13, stiffness: 150, mass: 0.6}});
+        return (
+          <div key={it.label} style={{width: 760, padding: '24px 30px', borderRadius: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: K.glassFill, border: `1px solid ${K.glassBorder}`, opacity: Math.min(1, s * 1.4), transform: `scale(${0.94 + Math.min(s, 1) * 0.06})`}}>
+            <span style={{fontFamily: K.font, fontSize: 26, fontWeight: 700, letterSpacing: 1, color: K.ink}}>{it.label}</span>
+            {it.badge ? <span style={{fontFamily: K.font, fontSize: 13, letterSpacing: 2, padding: '7px 14px', borderRadius: 999, border: `1px solid ${K.line}`, color: K.soft}}>{it.badge}</span> : null}
+          </div>
+        );
+      })}
+      {data.note ? <div style={{fontFamily: K.font, fontSize: 16, letterSpacing: 3, color: K.faint}}>{data.note}</div> : null}
+    </div>
+  );
+};
+
+const ShotImgDiagram: React.FC<{data: any}> = ({data}) => {
+  const f = useCurrentFrame();
+  const {durationInFrames} = useVideoConfig();
+  const zoom = interpolate(f, [0, durationInFrames], [1.0, 1.1]);
+  return (
+    <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 400, gap: 22}}>
+      <div style={{width: 940, height: 640, borderRadius: 24, overflow: 'hidden', border: `1px solid ${K.glassBorder}`, boxShadow: '0 40px 120px rgba(0,0,0,0.75)', position: 'relative'}}>
+        <Img src={staticFile(data.src)} style={{position: 'absolute', width: data.width || 1560, left: data.left ?? -20, top: data.top ?? -40, transform: `scale(${zoom})`, transformOrigin: '40% 40%'}} />
+      </div>
+      {data.caption ? <div style={{fontFamily: K.font, fontSize: 18, letterSpacing: 4, color: K.soft}}>{data.caption}</div> : null}
     </div>
   );
 };

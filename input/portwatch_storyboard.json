@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "title": "Repo viral: PortWatch VI",
+    "slug": "exelyn_portwatch",
+    "fps": 60,
+    "width": 1080,
+    "height": 1920,
+    "audioMode": "master",
+    "ttsScript": "input/portwatch_tts.txt",
+    "tailSeconds": 1.2,
+    "bgmVolume": 0.26,
+    "bgmFadeOutSeconds": 2.0,
+    "voice": "f5-tts:Eempostor/F5-TTS-INDO-FINETUNE-V2",
+    "rate": "1.05x",
+    "pitch": "reference"
+  },
+  "scenes": [
+    {
+      "id": "portwatch_hook",
+      "component": "RepoHook",
+      "narration": "Ada satu situs yang cuma menjawab satu pertanyaan. Kapan GTA enam bisa jalan di PC?",
+      "cues": [
+        {
+          "id": "c0",
+          "phrase": "GTA enam bisa jalan di PC"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Ada satu situs",
+          "gain": 0.2
+        },
+        {
+          "file": "riser_short.wav",
+          "anchor": "Kapan GTA",
+          "gain": 0.2
+        }
+      ],
+      "props": {}
+    },
+    {
+      "id": "portwatch_problem",
+      "component": "RepoHook",
+      "narration": "Namanya PortWatch. Repo ini dapat 9.225 bintang.",
+      "cues": [
+        {
+          "id": "c0",
+          "phrase": "9.225 bintang"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Namanya PortWatch",
+          "gain": 0.2
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "9.225 bintang",
+          "gain": 0.2
+        }
+      ],
+      "props": {}
+    },
+    {
+      "id": "portwatch_engine",
+      "component": "RepoHook",
+      "narration": "Situsnya memantau semua upaya recompile dan emulasi build Xbox, lalu menilai semuanya di satu tangga.",
+      "cues": [
+        {
+          "id": "c0",
+          "phrase": "satu tangga"
+        }
+      ],
+      "sfx": [],
+      "props": {}
+    },
+    {
+      "id": "portwatch_proof",
+      "component": "RepoHook",
+      "narration": "Scout-nya memperbarui data tiap tiga jam, lengkap dengan countdown dan leaderboard per proyek.",
+      "cues": [
+        {
+          "id": "c0",
+          "phrase": "tiap tiga jam"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "riser_short.wav",
+          "anchor": "Scout-nya",
+          "gain": 0.2
+        }
+      ],
+      "props": {}
+    },
+    {
+      "id": "portwatch_caution",
+      "component": "RepoHook",
+      "narration": "Dan tidak ada satu pun file bocoran yang di-host di sana.",
+      "cues": [
+        {
+          "id": "c0",
+          "phrase": "file bocoran"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "success_chime.wav",
+          "anchor": "file bocoran",
+          "gain": 0.2
+        }
+      ],
+      "props": {}
+    },
+    {
+      "id": "portwatch_cta",
+      "component": "RepoCTA",
+      "narration": "Simpan video ini, dan ikuti Ekselin untuk info menarik lainnya.",
+      "cues": [
+        {
+          "id": "cta",
+          "phrase": "ikuti Ekselin"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "success_chime.wav",
+          "anchor": "Simpan video ini",
+          "gain": 0.2
+        }
+      ],
+      "props": {}
+    }
+  ]
+}

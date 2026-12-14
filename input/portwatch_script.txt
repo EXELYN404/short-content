@@ -1,0 +1,6 @@
+Ada satu situs yang cuma menjawab satu pertanyaan. Kapan GTA enam bisa jalan di PC?
+Namanya PortWatch. Repo ini dapat 9.225 bintang.
+Situsnya memantau semua upaya recompile dan emulasi build Xbox, lalu menilai semuanya di satu tangga.
+Scout-nya memperbarui data tiap tiga jam, lengkap dengan countdown dan leaderboard per proyek.
+Dan tidak ada satu pun file bocoran yang di-host di sana.
+Simpan video ini, dan ikuti Ekselin untuk info menarik lainnya.

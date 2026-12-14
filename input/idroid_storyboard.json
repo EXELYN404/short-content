@@ -1,0 +1,143 @@
+{
+  "meta": {
+    "title": "Repo viral: iDroid",
+    "slug": "exelyn_idroid",
+    "fps": 60,
+    "width": 1080,
+    "height": 1920,
+    "audioMode": "master",
+    "ttsScript": "input/idroid_tts.txt",
+    "tailSeconds": 1.2,
+    "bgmVolume": 0.26,
+    "bgmFadeOutSeconds": 2.0,
+    "voice": "f5-tts:Eempostor/F5-TTS-INDO-FINETUNE-V2",
+    "rate": "1.05x",
+    "pitch": "reference"
+  },
+  "scenes": [
+    {
+      "id": "idroid_hook",
+      "component": "RepoHook",
+      "narration": "HP Android bisa membuka aplikasi iOS. Tanpa root, tanpa flashing, tanpa emulator.",
+      "cues": [
+        {
+          "id": "c0",
+          "phrase": "tanpa emulator"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "HP Android bisa",
+          "gain": 0.2
+        },
+        {
+          "file": "riser_short.wav",
+          "anchor": "tanpa emulator",
+          "gain": 0.2
+        }
+      ],
+      "props": {}
+    },
+    {
+      "id": "idroid_stat",
+      "component": "RepoHook",
+      "narration": "Namanya iDroid. Repo ini dapat 12.934 bintang dalam lima hari.",
+      "cues": [
+        {
+          "id": "c0",
+          "phrase": "12.934 bintang"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Namanya iDroid",
+          "gain": 0.2
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "12.934 bintang",
+          "gain": 0.2
+        }
+      ],
+      "props": {}
+    },
+    {
+      "id": "idroid_engine",
+      "component": "RepoHook",
+      "narration": "Caranya, satu program kecil bernama ikernel menggantikan kernel Apple, lalu aplikasi iOS jalan langsung di CPU arm64.",
+      "cues": [
+        {
+          "id": "c0",
+          "phrase": "ikernel"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "riser_short.wav",
+          "anchor": "ikernel",
+          "gain": 0.2
+        }
+      ],
+      "props": {}
+    },
+    {
+      "id": "idroid_proof",
+      "component": "RepoHook",
+      "narration": "Firmware-nya diunduh langsung dari server Apple. Tidak ada software Apple yang ikut dibundel.",
+      "cues": [
+        {
+          "id": "c0",
+          "phrase": "server Apple"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Firmware-nya",
+          "gain": 0.2
+        }
+      ],
+      "props": {}
+    },
+    {
+      "id": "idroid_caution",
+      "component": "RepoHook",
+      "narration": "Tapi statusnya masih work in progress, dan cara ini berisiko melanggar ketentuan Apple.",
+      "cues": [
+        {
+          "id": "c0",
+          "phrase": "ketentuan Apple"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "success_chime.wav",
+          "anchor": "ketentuan Apple",
+          "gain": 0.2
+        }
+      ],
+      "props": {}
+    },
+    {
+      "id": "idroid_cta",
+      "component": "RepoCTA",
+      "narration": "Simpan video ini, dan ikuti Ekselin untuk info menarik lainnya.",
+      "cues": [
+        {
+          "id": "cta",
+          "phrase": "ikuti Ekselin"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "success_chime.wav",
+          "anchor": "Simpan video ini",
+          "gain": 0.2
+        }
+      ],
+      "props": {}
+    }
+  ]
+}

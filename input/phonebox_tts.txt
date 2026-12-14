@@ -1,0 +1,6 @@
+HP Android lama kamu jangan dijual dulu. Dia bisa jadi panel kontrol di meja.
+Namanya PhoneBox. Repo ini dapat 16.486 bintang, dan lisensinya MIT.
+HP-nya tersambung lewat WiFi atau USB, lalu jadi layar sentuh untuk mengontrol PC.
+Yang didukung: OBS, Home Assistant, Jellyfin, MQTT, bahkan OctoPrint untuk printer tiga dimensi.
+Semua gratis dan open source. Cuma butuh HP bekas dan satu kali setup.
+Simpan video ini, dan ikuti Ekselin untuk info menarik lainnya.

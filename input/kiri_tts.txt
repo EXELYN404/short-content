@@ -1,0 +1,6 @@
+Docker Desktop itu berat, lambat waktu start, dan boros RAM waktu diam.
+Ada penggantinya yang jauh lebih ringan, namanya kiri, dan repo ini sudah dapat 17.894 bintang.
+Dia menjalankan image Docker biasa, dan tetap kompatibel dengan CLI, Compose, serta buildx.
+Jalan di macOS, Windows, dan Linux, dengan lisensi Apache dua titik nol.
+Semua ini ditulis dalam Rust, dan repo-nya baru berumur enam minggu.
+Simpan video ini, dan ikuti Ekselin untuk info menarik lainnya.

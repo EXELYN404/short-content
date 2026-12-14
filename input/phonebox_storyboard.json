@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "title": "Repo viral: PhoneBox",
+    "slug": "exelyn_phonebox",
+    "fps": 60,
+    "width": 1080,
+    "height": 1920,
+    "audioMode": "master",
+    "ttsScript": "input/phonebox_tts.txt",
+    "tailSeconds": 1.2,
+    "bgmVolume": 0.26,
+    "bgmFadeOutSeconds": 2.0,
+    "voice": "f5-tts:Eempostor/F5-TTS-INDO-FINETUNE-V2",
+    "rate": "1.05x",
+    "pitch": "reference"
+  },
+  "scenes": [
+    {
+      "id": "phonebox_hook",
+      "component": "RepoHook",
+      "narration": "HP Android lama kamu jangan dijual dulu. Dia bisa jadi panel kontrol di meja.",
+      "cues": [
+        {
+          "id": "c0",
+          "phrase": "panel kontrol di meja"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "HP Android lama",
+          "gain": 0.2
+        },
+        {
+          "file": "riser_short.wav",
+          "anchor": "panel kontrol",
+          "gain": 0.2
+        }
+      ],
+      "props": {}
+    },
+    {
+      "id": "phonebox_stat",
+      "component": "RepoHook",
+      "narration": "Namanya PhoneBox. Repo ini dapat 16.486 bintang, dan lisensinya MIT.",
+      "cues": [
+        {
+          "id": "c0",
+          "phrase": "16.486 bintang"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Namanya PhoneBox",
+          "gain": 0.2
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "16.486 bintang",
+          "gain": 0.2
+        }
+      ],
+      "props": {}
+    },
+    {
+      "id": "phonebox_engine",
+      "component": "RepoHook",
+      "narration": "HP-nya tersambung lewat WiFi atau USB, lalu jadi layar sentuh untuk mengontrol PC.",
+      "cues": [
+        {
+          "id": "c0",
+          "phrase": "lewat WiFi atau USB"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "riser_short.wav",
+          "anchor": "HP-nya tersambung",
+          "gain": 0.2
+        }
+      ],
+      "props": {}
+    },
+    {
+      "id": "phonebox_proof",
+      "component": "RepoHook",
+      "narration": "Yang didukung: OBS, Home Assistant, Jellyfin, MQTT, bahkan OctoPrint untuk printer tiga dimensi.",
+      "cues": [
+        {
+          "id": "c0",
+          "phrase": "OctoPrint"
+        }
+      ],
+      "sfx": [],
+      "props": {}
+    },
+    {
+      "id": "phonebox_facts",
+      "component": "RepoHook",
+      "narration": "Semua gratis dan open source. Cuma butuh HP bekas dan satu kali setup.",
+      "cues": [
+        {
+          "id": "c0",
+          "phrase": "open source"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "success_chime.wav",
+          "anchor": "open source",
+          "gain": 0.2
+        }
+      ],
+      "props": {}
+    },
+    {
+      "id": "phonebox_cta",
+      "component": "RepoCTA",
+      "narration": "Simpan video ini, dan ikuti Ekselin untuk info menarik lainnya.",
+      "cues": [
+        {
+          "id": "cta",
+          "phrase": "ikuti Ekselin"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "success_chime.wav",
+          "anchor": "Simpan video ini",
+          "gain": 0.2
+        }
+      ],
+      "props": {}
+    }
+  ]
+}

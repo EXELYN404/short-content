@@ -1,0 +1,6 @@
+HP Android bisa membuka aplikasi iOS. Tanpa root, tanpa flashing, tanpa emulator.
+Namanya iDroid. Repo ini dapat 12.934 bintang dalam lima hari.
+Caranya, satu program kecil bernama ikernel menggantikan kernel Apple, lalu aplikasi iOS jalan langsung di CPU arm64.
+Firmware-nya diunduh langsung dari server Apple. Tidak ada software Apple yang ikut dibundel.
+Tapi statusnya masih work in progress, dan cara ini berisiko melanggar ketentuan Apple.
+Simpan video ini, dan ikuti Ekselin untuk info menarik lainnya.
