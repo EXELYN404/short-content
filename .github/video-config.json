@@ -1,7 +1,7 @@
 {
-  "slug": "exelyn_idroid",
-  "title": "Repo viral: Idroid",
-  "script": "input/idroid_script.txt",
-  "storyboard": "input/idroid_storyboard.json",
-  "tts_script": "input/idroid_tts.txt"
+  "slug": "exelyn_portwatch",
+  "title": "Repo viral: Portwatch",
+  "script": "input/portwatch_script.txt",
+  "storyboard": "input/portwatch_storyboard.json",
+  "tts_script": "input/portwatch_tts.txt"
 }
