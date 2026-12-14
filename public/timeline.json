@@ -1,172 +1,126 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 36.465,
-  "totalDuration": 37.665,
+  "duration": 31.614,
+  "totalDuration": 32.814,
   "fps": 60,
-  "totalFrames": 2260,
+  "totalFrames": 1969,
   "bgmVolume": 0.26,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
     {
-      "id": "artex_hook",
+      "id": "sculta_hook",
       "component": "RepoHook",
       "start": 0.0,
-      "end": 6.07,
+      "end": 5.27,
       "startFrame": 0,
-      "endFrame": 364,
+      "endFrame": 316,
       "cues": {
-        "celah": {
-          "start": 3.82,
-          "end": 5.16,
-          "startFrame": 229,
-          "endFrame": 310
+        "size": {
+          "start": 2.94,
+          "end": 4.4,
+          "startFrame": 176,
+          "endFrame": 264
         },
-        "name": {
-          "start": 5.16,
-          "end": 6.07,
-          "startFrame": 310,
-          "endFrame": 364
+        "speed": {
+          "start": 4.4,
+          "end": 5.27,
+          "startFrame": 264,
+          "endFrame": 316
         }
       },
-      "props": {
-        "stars": "38.627",
-        "sub": "BINTANG · DIBUAT OKTOBER 2026"
-      }
+      "props": {}
     },
     {
-      "id": "artex_problem",
+      "id": "sculta_problem",
       "component": "RepoProblem",
-      "start": 6.07,
-      "end": 11.75,
-      "startFrame": 364,
-      "endFrame": 705,
+      "start": 5.27,
+      "end": 10.91,
+      "startFrame": 316,
+      "endFrame": 655,
       "cues": {
-        "scanner": {
-          "start": 6.12,
-          "end": 8.82,
-          "startFrame": 367,
-          "endFrame": 529
-        },
-        "proof": {
-          "start": 8.82,
-          "end": 11.75,
-          "startFrame": 529,
-          "endFrame": 705
+        "token": {
+          "start": 9.86,
+          "end": 10.91,
+          "startFrame": 592,
+          "endFrame": 655
         }
       },
-      "props": {
-        "left": "TANPA BUKTI",
-        "right": "TANPA RETEST"
-      }
+      "props": {}
     },
     {
-      "id": "artex_engine",
+      "id": "sculta_engine",
       "component": "RepoPipeline",
-      "start": 11.75,
-      "end": 19.33,
-      "startFrame": 705,
-      "endFrame": 1160,
+      "start": 10.91,
+      "end": 18.45,
+      "startFrame": 655,
+      "endFrame": 1107,
       "cues": {
-        "planner": {
-          "start": 12.54,
-          "end": 18.649,
-          "startFrame": 752,
-          "endFrame": 1119
-        },
-        "graphs": {
-          "start": 18.649,
-          "end": 19.33,
-          "startFrame": 1119,
-          "endFrame": 1160
+        "glb": {
+          "start": 17.46,
+          "end": 18.45,
+          "startFrame": 1048,
+          "endFrame": 1107
         }
       },
-      "props": {
-        "left": "ASSET GRAPH",
-        "right": "EXPLORATION GRAPH"
-      }
+      "props": {}
     },
     {
-      "id": "artex_evidence",
+      "id": "sculta_proof",
       "component": "RepoDemo",
-      "start": 19.33,
-      "end": 24.53,
-      "startFrame": 1160,
-      "endFrame": 1472,
+      "start": 18.45,
+      "end": 21.09,
+      "startFrame": 1107,
+      "endFrame": 1265,
       "cues": {
-        "traffic": {
-          "start": 20.4,
-          "end": 23.78,
-          "startFrame": 1224,
-          "endFrame": 1427
-        },
-        "retest": {
-          "start": 23.78,
-          "end": 24.53,
-          "startFrame": 1427,
-          "endFrame": 1472
+        "gpu": {
+          "start": 19.88,
+          "end": 21.09,
+          "startFrame": 1193,
+          "endFrame": 1265
         }
       },
-      "props": {
-        "shot": "findings.png",
-        "label": "DASHBOARD ASLI"
-      }
+      "props": {}
     },
     {
-      "id": "artex_brakes",
+      "id": "sculta_facts",
       "component": "RepoFacts",
-      "start": 24.53,
-      "end": 32.01,
-      "startFrame": 1472,
-      "endFrame": 1921,
+      "start": 21.09,
+      "end": 26.69,
+      "startFrame": 1265,
+      "endFrame": 1601,
       "cues": {
-        "brakes": {
-          "start": 24.84,
-          "end": 30.96,
-          "startFrame": 1490,
-          "endFrame": 1858
+        "cold": {
+          "start": 21.82,
+          "end": 25.68,
+          "startFrame": 1309,
+          "endFrame": 1541
         },
-        "legal": {
-          "start": 30.96,
-          "end": 32.01,
-          "startFrame": 1858,
-          "endFrame": 1921
+        "pass": {
+          "start": 25.68,
+          "end": 26.69,
+          "startFrame": 1541,
+          "endFrame": 1601
         }
       },
-      "props": {
-        "chips": [
-          "SCOPE",
-          "IZIN MANUSIA",
-          "BATAS TOKEN"
-        ],
-        "note": "HANYA UNTUK SISTEM YANG KAMU PUNYA IZIN UJI"
-      }
+      "props": {}
     },
     {
-      "id": "artex_cta",
+      "id": "sculta_cta",
       "component": "RepoCTA",
-      "start": 32.01,
-      "end": 37.665,
-      "startFrame": 1921,
-      "endFrame": 2260,
+      "start": 26.69,
+      "end": 32.814,
+      "startFrame": 1601,
+      "endFrame": 1969,
       "cues": {
-        "save": {
-          "start": 32.06,
-          "end": 33.34,
-          "startFrame": 1924,
-          "endFrame": 2000
-        },
-        "follow": {
-          "start": 33.34,
-          "end": 37.665,
-          "startFrame": 2000,
-          "endFrame": 2260
+        "cta": {
+          "start": 28.26,
+          "end": 32.814,
+          "startFrame": 1696,
+          "endFrame": 1969
         }
       },
-      "props": {
-        "headline": "SIMPAN VIDEO INI",
-        "sub": "INFO MENARIK LAINNYA"
-      }
+      "props": {}
     }
   ],
   "sfx": [
@@ -174,79 +128,73 @@
       "file": "ui_pop.wav",
       "time": 0.0,
       "gain": 0.22,
-      "scene": "artex_hook"
+      "scene": "sculta_hook"
     },
     {
       "file": "riser_short.wav",
-      "time": 3.82,
+      "time": 2.36,
       "gain": 0.2,
-      "scene": "artex_hook"
+      "scene": "sculta_hook"
     },
     {
       "file": "success_chime.wav",
-      "time": 5.16,
+      "time": 4.4,
       "gain": 0.22,
-      "scene": "artex_hook"
-    },
-    {
-      "file": "ui_tick.wav",
-      "time": 6.12,
-      "gain": 0.18,
-      "scene": "artex_problem"
-    },
-    {
-      "file": "card_snap_2.wav",
-      "time": 8.82,
-      "gain": 0.2,
-      "scene": "artex_problem"
+      "scene": "sculta_hook"
     },
     {
       "file": "ui_pop.wav",
-      "time": 12.54,
+      "time": 5.88,
       "gain": 0.2,
-      "scene": "artex_engine"
+      "scene": "sculta_problem"
     },
     {
-      "file": "success_chime.wav",
-      "time": 18.649,
-      "gain": 0.2,
-      "scene": "artex_engine"
-    },
-    {
-      "file": "card_snap_1.wav",
-      "time": 20.4,
-      "gain": 0.2,
-      "scene": "artex_evidence"
-    },
-    {
-      "file": "success_chime.wav",
-      "time": 23.78,
-      "gain": 0.2,
-      "scene": "artex_evidence"
-    },
-    {
-      "file": "ui_tick.wav",
-      "time": 24.84,
+      "file": "riser_short.wav",
+      "time": 8.72,
       "gain": 0.18,
-      "scene": "artex_brakes"
+      "scene": "sculta_problem"
     },
     {
-      "file": "transition_whoosh.wav",
-      "time": 30.96,
-      "gain": 0.16,
-      "scene": "artex_brakes"
+      "file": "ui_pop.wav",
+      "time": 10.96,
+      "gain": 0.2,
+      "scene": "sculta_engine"
+    },
+    {
+      "file": "riser_short.wav",
+      "time": 13.96,
+      "gain": 0.18,
+      "scene": "sculta_engine"
     },
     {
       "file": "success_chime.wav",
-      "time": 32.06,
+      "time": 17.46,
       "gain": 0.2,
-      "scene": "artex_cta"
+      "scene": "sculta_engine"
     },
     {
-      "file": "transition_whoosh.wav",
-      "time": 33.34,
-      "gain": 0.16,
-      "scene": "artex_cta"
+      "file": "ui_pop.wav",
+      "time": 18.5,
+      "gain": 0.22,
+      "scene": "sculta_proof"
+    },
+    {
+      "file": "ui_pop.wav",
+      "time": 21.14,
+      "gain": 0.2,
+      "scene": "sculta_facts"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 25.68,
+      "gain": 0.22,
+      "scene": "sculta_facts"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 26.74,
+      "gain": 0.22,
+      "scene": "sculta_cta"
     }
   ]
 }
