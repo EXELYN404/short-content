@@ -1,111 +1,111 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 30.654,
-  "totalDuration": 31.854,
+  "duration": 27.145,
+  "totalDuration": 28.345,
   "fps": 60,
-  "totalFrames": 1911,
+  "totalFrames": 1701,
   "bgmVolume": 0.26,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
     {
-      "id": "idroid_hook",
+      "id": "portwatch_hook",
       "component": "RepoHook",
       "start": 0.0,
-      "end": 4.71,
+      "end": 4.57,
       "startFrame": 0,
-      "endFrame": 283,
+      "endFrame": 274,
       "cues": {
         "c0": {
-          "start": 3.98,
-          "end": 4.71,
-          "startFrame": 239,
-          "endFrame": 283
+          "start": 2.66,
+          "end": 4.57,
+          "startFrame": 160,
+          "endFrame": 274
         }
       },
       "props": {}
     },
     {
-      "id": "idroid_stat",
+      "id": "portwatch_problem",
       "component": "RepoHook",
-      "start": 4.71,
-      "end": 8.65,
-      "startFrame": 283,
-      "endFrame": 519,
+      "start": 4.57,
+      "end": 8.51,
+      "startFrame": 274,
+      "endFrame": 511,
       "cues": {
         "c0": {
-          "start": 6.68,
-          "end": 8.65,
-          "startFrame": 401,
-          "endFrame": 519
+          "start": 7.361,
+          "end": 8.51,
+          "startFrame": 442,
+          "endFrame": 511
         }
       },
       "props": {}
     },
     {
-      "id": "idroid_engine",
+      "id": "portwatch_engine",
       "component": "RepoHook",
-      "start": 8.65,
-      "end": 15.67,
-      "startFrame": 519,
-      "endFrame": 940,
+      "start": 8.51,
+      "end": 13.37,
+      "startFrame": 511,
+      "endFrame": 802,
       "cues": {
         "c0": {
-          "start": 11.3,
-          "end": 15.67,
-          "startFrame": 678,
-          "endFrame": 940
+          "start": 12.88,
+          "end": 13.37,
+          "startFrame": 773,
+          "endFrame": 802
         }
       },
       "props": {}
     },
     {
-      "id": "idroid_proof",
+      "id": "portwatch_proof",
       "component": "RepoHook",
-      "start": 15.67,
-      "end": 21.07,
-      "startFrame": 940,
-      "endFrame": 1264,
+      "start": 13.37,
+      "end": 18.67,
+      "startFrame": 802,
+      "endFrame": 1120,
       "cues": {
         "c0": {
-          "start": 17.8,
-          "end": 21.07,
-          "startFrame": 1068,
-          "endFrame": 1264
+          "start": 15.62,
+          "end": 18.67,
+          "startFrame": 937,
+          "endFrame": 1120
         }
       },
       "props": {}
     },
     {
-      "id": "idroid_caution",
+      "id": "portwatch_caution",
       "component": "RepoHook",
-      "start": 21.07,
-      "end": 25.95,
-      "startFrame": 1264,
-      "endFrame": 1557,
+      "start": 18.67,
+      "end": 22.83,
+      "startFrame": 1120,
+      "endFrame": 1370,
       "cues": {
         "c0": {
-          "start": 24.74,
-          "end": 25.95,
-          "startFrame": 1484,
-          "endFrame": 1557
+          "start": 20.3,
+          "end": 22.83,
+          "startFrame": 1218,
+          "endFrame": 1370
         }
       },
       "props": {}
     },
     {
-      "id": "idroid_cta",
+      "id": "portwatch_cta",
       "component": "RepoCTA",
-      "start": 25.95,
-      "end": 31.854,
-      "startFrame": 1557,
-      "endFrame": 1911,
+      "start": 22.83,
+      "end": 28.345,
+      "startFrame": 1370,
+      "endFrame": 1701,
       "cues": {
         "cta": {
-          "start": 27.14,
-          "end": 31.854,
-          "startFrame": 1628,
-          "endFrame": 1911
+          "start": 23.96,
+          "end": 28.345,
+          "startFrame": 1438,
+          "endFrame": 1701
         }
       },
       "props": {}
@@ -116,49 +116,43 @@
       "file": "ui_pop.wav",
       "time": 0.0,
       "gain": 0.2,
-      "scene": "idroid_hook"
+      "scene": "portwatch_hook"
     },
     {
       "file": "riser_short.wav",
-      "time": 3.98,
+      "time": 2.66,
       "gain": 0.2,
-      "scene": "idroid_hook"
+      "scene": "portwatch_hook"
     },
     {
       "file": "success_chime.wav",
-      "time": 4.71,
+      "time": 4.57,
       "gain": 0.2,
-      "scene": "idroid_stat"
+      "scene": "portwatch_problem"
     },
     {
       "file": "ui_pop.wav",
-      "time": 4.76,
+      "time": 5.14,
       "gain": 0.2,
-      "scene": "idroid_stat"
+      "scene": "portwatch_problem"
     },
     {
       "file": "riser_short.wav",
-      "time": 11.3,
+      "time": 13.37,
       "gain": 0.2,
-      "scene": "idroid_engine"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 15.67,
-      "gain": 0.2,
-      "scene": "idroid_proof"
+      "scene": "portwatch_proof"
     },
     {
       "file": "success_chime.wav",
-      "time": 24.74,
+      "time": 20.3,
       "gain": 0.2,
-      "scene": "idroid_caution"
+      "scene": "portwatch_caution"
     },
     {
       "file": "success_chime.wav",
-      "time": 26.0,
+      "time": 22.88,
       "gain": 0.2,
-      "scene": "idroid_cta"
+      "scene": "portwatch_cta"
     }
   ]
 }
