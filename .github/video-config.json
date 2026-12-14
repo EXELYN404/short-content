@@ -1,7 +1,7 @@
 {
-  "slug": "exelyn_portwatch",
-  "title": "Repo viral: Portwatch",
-  "script": "input/portwatch_script.txt",
-  "storyboard": "input/portwatch_storyboard.json",
-  "tts_script": "input/portwatch_tts.txt"
+  "slug": "exelyn_phonebox",
+  "title": "Repo viral: Phonebox",
+  "script": "input/phonebox_script.txt",
+  "storyboard": "input/phonebox_storyboard.json",
+  "tts_script": "input/phonebox_tts.txt"
 }
