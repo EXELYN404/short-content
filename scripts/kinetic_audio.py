@@ -114,14 +114,16 @@ def make_bed(duration):
     bpm = 90.0
     beat = 60 / bpm
     bar = beat * 4
-    bars = int(np.ceil(duration / bar)) + 1
+    bars = int(np.ceil(duration / bar)) + 2
     total = int(bars * bar * SR)
     out = np.zeros(total)
     chords = [(110.0, [1, 1.5, 2.0]), (87.31, [1, 1.5, 2.0]), (130.81, [1, 1.5, 2.0]), (98.0, [1, 1.5, 2.0])]
     for b in range(bars):
         root, mults = chords[b % 4]
         start = int(b * bar * SR)
-        n = int(bar * SR)
+        n = min(int(bar * SR), total - start)
+        if n <= 0:
+            break
         t = np.arange(n) / SR
         pad = np.zeros(n)
         for m in mults:

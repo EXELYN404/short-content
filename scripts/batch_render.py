@@ -38,7 +38,7 @@ def set_config(slug, key):
         json.dump(cfg, f, indent=2)
         f.write("\n")
     sh("git", "add", ".github/video-config.json")
-    sh("git", "commit", "-m", f"chore(video): render {slug}\n\nCo-authored-by: openhands <openhands@all-hands.dev>")
+    sh("git", "commit", "--allow-empty", "-m", f"chore(video): render {slug}\n\nCo-authored-by: openhands <openhands@all-hands.dev>")
     for _ in range(4):
         try:
             sh("git", "pull", "-q", "--rebase", "--autostash", "origin", BRANCH)
