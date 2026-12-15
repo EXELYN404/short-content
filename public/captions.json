@@ -8,362 +8,372 @@
   "voice": "F5-TTS-INDO-FINETUNE-V2 (male casual reference)",
   "rate": "1.0x",
   "pitch": "reference",
-  "duration": 27.145,
+  "duration": 27.721,
   "words": [
     {
-      "text": "Ada",
+      "text": "HP",
       "start": 0.0,
-      "end": 0.4
+      "end": 0.52
     },
     {
-      "text": "satu",
-      "start": 0.4,
-      "end": 0.68
+      "text": "Android",
+      "start": 0.52,
+      "end": 0.88
     },
     {
-      "text": "situs",
-      "start": 0.68,
-      "end": 1.02
+      "text": "lama",
+      "start": 0.88,
+      "end": 1.14
     },
     {
-      "text": "yang",
-      "start": 1.02,
-      "end": 1.12
+      "text": "kamu",
+      "start": 1.14,
+      "end": 1.44
     },
     {
-      "text": "cuma",
-      "start": 1.12,
-      "end": 1.32
-    },
-    {
-      "text": "menjawab",
-      "start": 1.32,
+      "text": "jangan",
+      "start": 1.44,
       "end": 1.66
     },
     {
-      "text": "satu",
+      "text": "dijual",
       "start": 1.66,
-      "end": 1.86
+      "end": 2.02
     },
     {
-      "text": "pertanyaan.",
-      "start": 1.86,
-      "end": 2.42
+      "text": "dulu.",
+      "start": 2.02,
+      "end": 2.34
     },
     {
-      "text": "Kapan",
-      "start": 2.66,
-      "end": 2.92
-    },
-    {
-      "text": "GTA",
-      "start": 2.92,
-      "end": 3.306
-    },
-    {
-      "text": "enam",
-      "start": 3.306,
-      "end": 3.82
+      "text": "Dia",
+      "start": 2.46,
+      "end": 2.68
     },
     {
       "text": "bisa",
-      "start": 3.82,
-      "end": 4.12
+      "start": 2.68,
+      "end": 2.86
     },
     {
-      "text": "jalan",
-      "start": 4.12,
-      "end": 4.46
+      "text": "jadi",
+      "start": 2.86,
+      "end": 3.1
+    },
+    {
+      "text": "panel",
+      "start": 3.1,
+      "end": 3.3
+    },
+    {
+      "text": "kontrol",
+      "start": 3.3,
+      "end": 3.7
     },
     {
       "text": "di",
-      "start": 4.46,
-      "end": 4.62
+      "start": 3.7,
+      "end": 3.84
     },
     {
-      "text": "PC?",
-      "start": 4.62,
-      "end": 5.14
+      "text": "meja.",
+      "start": 3.84,
+      "end": 4.14
     },
     {
       "text": "Namanya",
-      "start": 5.14,
-      "end": 5.42
+      "start": 4.14,
+      "end": 4.42
     },
     {
-      "text": "PortWatch.",
-      "start": 5.42,
-      "end": 5.98
+      "text": "PhoneBox.",
+      "start": 4.42,
+      "end": 5.12
     },
     {
       "text": "Repo",
-      "start": 5.98,
-      "end": 6.42
+      "start": 5.12,
+      "end": 5.34
     },
     {
       "text": "ini",
-      "start": 6.42,
-      "end": 6.58
+      "start": 5.34,
+      "end": 5.46
     },
     {
       "text": "dapat",
-      "start": 6.58,
-      "end": 7.763
+      "start": 5.46,
+      "end": 6.617
     },
     {
-      "text": "9.225",
-      "start": 7.763,
-      "end": 8.0
+      "text": "16.486",
+      "start": 6.617,
+      "end": 7.08
     },
     {
-      "text": "bintang.",
-      "start": 8.0,
-      "end": 8.42
-    },
-    {
-      "text": "Situsnya",
-      "start": 8.56,
-      "end": 8.9
-    },
-    {
-      "text": "memantau",
-      "start": 8.9,
-      "end": 9.3
-    },
-    {
-      "text": "semua",
-      "start": 9.3,
-      "end": 9.44
-    },
-    {
-      "text": "upaya",
-      "start": 9.44,
-      "end": 9.761
-    },
-    {
-      "text": "recompile",
-      "start": 9.761,
-      "end": 10.34
+      "text": "bintang,",
+      "start": 7.08,
+      "end": 7.5
     },
     {
       "text": "dan",
-      "start": 10.34,
-      "end": 10.54
+      "start": 7.5,
+      "end": 7.72
     },
     {
-      "text": "emulasi",
-      "start": 10.54,
-      "end": 11.06
+      "text": "lisensinya",
+      "start": 7.72,
+      "end": 8.32
     },
     {
-      "text": "build",
-      "start": 11.06,
-      "end": 11.26
+      "text": "MIT.",
+      "start": 8.32,
+      "end": 8.66
     },
     {
-      "text": "Xbox,",
-      "start": 11.26,
-      "end": 11.62
+      "text": "HP-nya",
+      "start": 8.66,
+      "end": 9.2
+    },
+    {
+      "text": "tersambung",
+      "start": 9.2,
+      "end": 9.56
+    },
+    {
+      "text": "lewat",
+      "start": 9.56,
+      "end": 9.782
+    },
+    {
+      "text": "WiFi",
+      "start": 9.782,
+      "end": 9.96
+    },
+    {
+      "text": "atau",
+      "start": 9.96,
+      "end": 10.08
+    },
+    {
+      "text": "USB,",
+      "start": 10.08,
+      "end": 10.84
     },
     {
       "text": "lalu",
-      "start": 11.96,
-      "end": 12.1
+      "start": 10.84,
+      "end": 11.06
     },
     {
-      "text": "menilai",
-      "start": 12.1,
-      "end": 12.44
+      "text": "jadi",
+      "start": 11.06,
+      "end": 11.3
     },
     {
-      "text": "semuanya",
-      "start": 12.44,
-      "end": 12.72
+      "text": "layar",
+      "start": 11.3,
+      "end": 11.66
     },
     {
-      "text": "di",
-      "start": 12.72,
-      "end": 12.88
-    },
-    {
-      "text": "satu",
-      "start": 12.88,
-      "end": 13.04
-    },
-    {
-      "text": "tangga.",
-      "start": 13.04,
-      "end": 13.42
-    },
-    {
-      "text": "Scout-nya",
-      "start": 13.42,
-      "end": 14.44
-    },
-    {
-      "text": "memperbarui",
-      "start": 14.44,
-      "end": 15.34
-    },
-    {
-      "text": "data",
-      "start": 15.34,
-      "end": 15.62
-    },
-    {
-      "text": "tiap",
-      "start": 15.62,
-      "end": 16.1
-    },
-    {
-      "text": "tiga",
-      "start": 16.1,
-      "end": 16.34
-    },
-    {
-      "text": "jam,",
-      "start": 16.34,
-      "end": 16.62
-    },
-    {
-      "text": "lengkap",
-      "start": 16.62,
-      "end": 17.0
-    },
-    {
-      "text": "dengan",
-      "start": 17.0,
-      "end": 17.28
-    },
-    {
-      "text": "countdown",
-      "start": 17.28,
-      "end": 17.66
-    },
-    {
-      "text": "dan",
-      "start": 17.66,
-      "end": 17.92
-    },
-    {
-      "text": "leaderboard",
-      "start": 17.92,
-      "end": 18.52
-    },
-    {
-      "text": "per",
-      "start": 18.52,
-      "end": 18.72
-    },
-    {
-      "text": "proyek.",
-      "start": 18.72,
-      "end": 19.24
-    },
-    {
-      "text": "Dan",
-      "start": 19.48,
-      "end": 19.6
-    },
-    {
-      "text": "tidak",
-      "start": 19.6,
-      "end": 19.74
-    },
-    {
-      "text": "ada",
-      "start": 19.74,
-      "end": 19.94
-    },
-    {
-      "text": "satu",
-      "start": 19.94,
-      "end": 20.146
-    },
-    {
-      "text": "pun",
-      "start": 20.146,
-      "end": 20.3
-    },
-    {
-      "text": "file",
-      "start": 20.3,
-      "end": 20.66
-    },
-    {
-      "text": "bocoran",
-      "start": 20.66,
-      "end": 21.28
-    },
-    {
-      "text": "yang",
-      "start": 21.28,
-      "end": 21.68
-    },
-    {
-      "text": "di-host",
-      "start": 21.68,
-      "end": 22.12
-    },
-    {
-      "text": "di",
-      "start": 22.12,
-      "end": 22.38
-    },
-    {
-      "text": "sana.",
-      "start": 22.38,
-      "end": 22.64
-    },
-    {
-      "text": "Simpan",
-      "start": 22.88,
-      "end": 23.16
-    },
-    {
-      "text": "video",
-      "start": 23.16,
-      "end": 23.42
-    },
-    {
-      "text": "ini,",
-      "start": 23.42,
-      "end": 23.7
-    },
-    {
-      "text": "dan",
-      "start": 23.7,
-      "end": 23.96
-    },
-    {
-      "text": "ikuti",
-      "start": 23.96,
-      "end": 24.32
-    },
-    {
-      "text": "Ekselin",
-      "start": 24.32,
-      "end": 24.94
+      "text": "sentuh",
+      "start": 11.66,
+      "end": 12.0
     },
     {
       "text": "untuk",
-      "start": 24.94,
-      "end": 25.18
+      "start": 12.0,
+      "end": 12.24
+    },
+    {
+      "text": "mengontrol",
+      "start": 12.24,
+      "end": 12.7
+    },
+    {
+      "text": "PC.",
+      "start": 12.7,
+      "end": 12.98
+    },
+    {
+      "text": "Yang",
+      "start": 13.48,
+      "end": 13.78
+    },
+    {
+      "text": "didukung:",
+      "start": 13.78,
+      "end": 14.12
+    },
+    {
+      "text": "OBS,",
+      "start": 14.12,
+      "end": 14.46
+    },
+    {
+      "text": "Home",
+      "start": 14.76,
+      "end": 14.9
+    },
+    {
+      "text": "Assistant,",
+      "start": 14.9,
+      "end": 15.28
+    },
+    {
+      "text": "Jellyfin,",
+      "start": 15.7,
+      "end": 16.1
+    },
+    {
+      "text": "MQTT,",
+      "start": 16.1,
+      "end": 16.7
+    },
+    {
+      "text": "bahkan",
+      "start": 16.92,
+      "end": 17.18
+    },
+    {
+      "text": "OctoPrint",
+      "start": 17.18,
+      "end": 17.64
+    },
+    {
+      "text": "untuk",
+      "start": 17.64,
+      "end": 17.96
+    },
+    {
+      "text": "printer",
+      "start": 17.96,
+      "end": 18.278
+    },
+    {
+      "text": "tiga",
+      "start": 18.278,
+      "end": 18.46
+    },
+    {
+      "text": "dimensi.",
+      "start": 18.46,
+      "end": 19.24
+    },
+    {
+      "text": "Semua",
+      "start": 19.56,
+      "end": 19.78
+    },
+    {
+      "text": "gratis",
+      "start": 19.78,
+      "end": 20.2
+    },
+    {
+      "text": "dan",
+      "start": 20.2,
+      "end": 20.38
+    },
+    {
+      "text": "open",
+      "start": 20.38,
+      "end": 20.58
+    },
+    {
+      "text": "source.",
+      "start": 20.58,
+      "end": 20.86
+    },
+    {
+      "text": "Cuma",
+      "start": 21.24,
+      "end": 21.42
+    },
+    {
+      "text": "butuh",
+      "start": 21.42,
+      "end": 21.66
+    },
+    {
+      "text": "HP",
+      "start": 21.66,
+      "end": 21.84
+    },
+    {
+      "text": "bekas",
+      "start": 21.84,
+      "end": 22.24
+    },
+    {
+      "text": "dan",
+      "start": 22.24,
+      "end": 22.46
+    },
+    {
+      "text": "satu",
+      "start": 22.46,
+      "end": 22.69
+    },
+    {
+      "text": "kali",
+      "start": 22.69,
+      "end": 22.92
+    },
+    {
+      "text": "setup.",
+      "start": 22.92,
+      "end": 23.3
+    },
+    {
+      "text": "Simpan",
+      "start": 23.46,
+      "end": 23.7
+    },
+    {
+      "text": "video",
+      "start": 23.7,
+      "end": 23.92
+    },
+    {
+      "text": "ini,",
+      "start": 23.92,
+      "end": 24.22
+    },
+    {
+      "text": "dan",
+      "start": 24.22,
+      "end": 24.54
+    },
+    {
+      "text": "ikuti",
+      "start": 24.54,
+      "end": 24.82
+    },
+    {
+      "text": "Ekselin",
+      "start": 24.82,
+      "end": 25.28
+    },
+    {
+      "text": "untuk",
+      "start": 25.28,
+      "end": 25.48
     },
     {
       "text": "info",
-      "start": 25.18,
-      "end": 25.44
+      "start": 25.48,
+      "end": 25.88
     },
     {
       "text": "menarik",
-      "start": 25.44,
-      "end": 25.74
+      "start": 25.88,
+      "end": 26.26
     },
     {
       "text": "lainnya.",
-      "start": 25.74,
-      "end": 26.12
+      "start": 26.26,
+      "end": 26.66
     }
   ]
 }

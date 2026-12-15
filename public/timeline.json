@@ -1,111 +1,111 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 27.145,
-  "totalDuration": 28.345,
+  "duration": 27.721,
+  "totalDuration": 28.921,
   "fps": 60,
-  "totalFrames": 1701,
+  "totalFrames": 1735,
   "bgmVolume": 0.26,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
     {
-      "id": "portwatch_hook",
+      "id": "phonebox_hook",
       "component": "RepoHook",
       "start": 0.0,
-      "end": 4.57,
+      "end": 4.09,
       "startFrame": 0,
-      "endFrame": 274,
+      "endFrame": 245,
       "cues": {
         "c0": {
-          "start": 2.66,
-          "end": 4.57,
-          "startFrame": 160,
-          "endFrame": 274
+          "start": 3.1,
+          "end": 4.09,
+          "startFrame": 186,
+          "endFrame": 245
         }
       },
       "props": {}
     },
     {
-      "id": "portwatch_problem",
+      "id": "phonebox_stat",
       "component": "RepoHook",
-      "start": 4.57,
-      "end": 8.51,
-      "startFrame": 274,
-      "endFrame": 511,
+      "start": 4.09,
+      "end": 8.27,
+      "startFrame": 245,
+      "endFrame": 496,
       "cues": {
         "c0": {
-          "start": 7.361,
-          "end": 8.51,
-          "startFrame": 442,
-          "endFrame": 511
+          "start": 6.119,
+          "end": 8.27,
+          "startFrame": 367,
+          "endFrame": 496
         }
       },
       "props": {}
     },
     {
-      "id": "portwatch_engine",
+      "id": "phonebox_engine",
       "component": "RepoHook",
-      "start": 8.51,
-      "end": 13.37,
-      "startFrame": 511,
-      "endFrame": 802,
+      "start": 8.27,
+      "end": 13.43,
+      "startFrame": 496,
+      "endFrame": 806,
       "cues": {
         "c0": {
-          "start": 12.88,
-          "end": 13.37,
-          "startFrame": 773,
-          "endFrame": 802
+          "start": 9.56,
+          "end": 13.43,
+          "startFrame": 574,
+          "endFrame": 806
         }
       },
       "props": {}
     },
     {
-      "id": "portwatch_proof",
+      "id": "phonebox_proof",
       "component": "RepoHook",
-      "start": 13.37,
-      "end": 18.67,
-      "startFrame": 802,
-      "endFrame": 1120,
+      "start": 13.43,
+      "end": 19.51,
+      "startFrame": 806,
+      "endFrame": 1171,
       "cues": {
         "c0": {
-          "start": 15.62,
-          "end": 18.67,
-          "startFrame": 937,
-          "endFrame": 1120
+          "start": 17.18,
+          "end": 19.51,
+          "startFrame": 1031,
+          "endFrame": 1171
         }
       },
       "props": {}
     },
     {
-      "id": "portwatch_caution",
+      "id": "phonebox_facts",
       "component": "RepoHook",
-      "start": 18.67,
-      "end": 22.83,
-      "startFrame": 1120,
-      "endFrame": 1370,
+      "start": 19.51,
+      "end": 23.41,
+      "startFrame": 1171,
+      "endFrame": 1405,
       "cues": {
         "c0": {
-          "start": 20.3,
-          "end": 22.83,
-          "startFrame": 1218,
-          "endFrame": 1370
+          "start": 20.38,
+          "end": 23.41,
+          "startFrame": 1223,
+          "endFrame": 1405
         }
       },
       "props": {}
     },
     {
-      "id": "portwatch_cta",
+      "id": "phonebox_cta",
       "component": "RepoCTA",
-      "start": 22.83,
-      "end": 28.345,
-      "startFrame": 1370,
-      "endFrame": 1701,
+      "start": 23.41,
+      "end": 28.921,
+      "startFrame": 1405,
+      "endFrame": 1735,
       "cues": {
         "cta": {
-          "start": 23.96,
-          "end": 28.345,
-          "startFrame": 1438,
-          "endFrame": 1701
+          "start": 24.54,
+          "end": 28.921,
+          "startFrame": 1472,
+          "endFrame": 1735
         }
       },
       "props": {}
@@ -116,43 +116,43 @@
       "file": "ui_pop.wav",
       "time": 0.0,
       "gain": 0.2,
-      "scene": "portwatch_hook"
+      "scene": "phonebox_hook"
     },
     {
       "file": "riser_short.wav",
-      "time": 2.66,
+      "time": 3.1,
       "gain": 0.2,
-      "scene": "portwatch_hook"
+      "scene": "phonebox_hook"
     },
     {
       "file": "success_chime.wav",
-      "time": 4.57,
+      "time": 4.09,
       "gain": 0.2,
-      "scene": "portwatch_problem"
+      "scene": "phonebox_stat"
     },
     {
       "file": "ui_pop.wav",
-      "time": 5.14,
+      "time": 4.14,
       "gain": 0.2,
-      "scene": "portwatch_problem"
+      "scene": "phonebox_stat"
     },
     {
       "file": "riser_short.wav",
-      "time": 13.37,
+      "time": 8.32,
       "gain": 0.2,
-      "scene": "portwatch_proof"
+      "scene": "phonebox_engine"
     },
     {
       "file": "success_chime.wav",
-      "time": 20.3,
+      "time": 20.38,
       "gain": 0.2,
-      "scene": "portwatch_caution"
+      "scene": "phonebox_facts"
     },
     {
       "file": "success_chime.wav",
-      "time": 22.88,
+      "time": 23.46,
       "gain": 0.2,
-      "scene": "portwatch_cta"
+      "scene": "phonebox_cta"
     }
   ]
 }
