@@ -1,111 +1,111 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 27.721,
-  "totalDuration": 28.921,
+  "duration": 27.955,
+  "totalDuration": 29.155,
   "fps": 60,
-  "totalFrames": 1735,
+  "totalFrames": 1749,
   "bgmVolume": 0.26,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
     {
-      "id": "phonebox_hook",
+      "id": "kiri_hook",
       "component": "RepoHook",
       "start": 0.0,
-      "end": 4.09,
+      "end": 4.33,
       "startFrame": 0,
-      "endFrame": 245,
+      "endFrame": 260,
       "cues": {
         "c0": {
-          "start": 3.1,
-          "end": 4.09,
-          "startFrame": 186,
-          "endFrame": 245
+          "start": 2.74,
+          "end": 4.33,
+          "startFrame": 164,
+          "endFrame": 260
         }
       },
       "props": {}
     },
     {
-      "id": "phonebox_stat",
+      "id": "kiri_stat",
       "component": "RepoHook",
-      "start": 4.09,
-      "end": 8.27,
-      "startFrame": 245,
-      "endFrame": 496,
+      "start": 4.33,
+      "end": 9.51,
+      "startFrame": 260,
+      "endFrame": 571,
       "cues": {
         "c0": {
-          "start": 6.119,
-          "end": 8.27,
-          "startFrame": 367,
-          "endFrame": 496
+          "start": 8.692,
+          "end": 9.51,
+          "startFrame": 522,
+          "endFrame": 571
         }
       },
       "props": {}
     },
     {
-      "id": "phonebox_engine",
+      "id": "kiri_engine",
       "component": "RepoHook",
-      "start": 8.27,
-      "end": 13.43,
-      "startFrame": 496,
-      "endFrame": 806,
+      "start": 9.51,
+      "end": 15.15,
+      "startFrame": 571,
+      "endFrame": 909,
       "cues": {
         "c0": {
-          "start": 9.56,
-          "end": 13.43,
-          "startFrame": 574,
-          "endFrame": 806
+          "start": 13.42,
+          "end": 15.15,
+          "startFrame": 805,
+          "endFrame": 909
         }
       },
       "props": {}
     },
     {
-      "id": "phonebox_proof",
+      "id": "kiri_proof",
       "component": "RepoHook",
-      "start": 13.43,
-      "end": 19.51,
-      "startFrame": 806,
-      "endFrame": 1171,
+      "start": 15.15,
+      "end": 19.586,
+      "startFrame": 909,
+      "endFrame": 1175,
       "cues": {
         "c0": {
-          "start": 17.18,
-          "end": 19.51,
-          "startFrame": 1031,
-          "endFrame": 1171
+          "start": 17.86,
+          "end": 19.586,
+          "startFrame": 1072,
+          "endFrame": 1175
         }
       },
       "props": {}
     },
     {
-      "id": "phonebox_facts",
+      "id": "kiri_facts",
       "component": "RepoHook",
-      "start": 19.51,
-      "end": 23.41,
-      "startFrame": 1171,
-      "endFrame": 1405,
+      "start": 19.586,
+      "end": 23.69,
+      "startFrame": 1175,
+      "endFrame": 1421,
       "cues": {
         "c0": {
-          "start": 20.38,
-          "end": 23.41,
-          "startFrame": 1223,
-          "endFrame": 1405
+          "start": 21.0,
+          "end": 23.69,
+          "startFrame": 1260,
+          "endFrame": 1421
         }
       },
       "props": {}
     },
     {
-      "id": "phonebox_cta",
+      "id": "kiri_cta",
       "component": "RepoCTA",
-      "start": 23.41,
-      "end": 28.921,
-      "startFrame": 1405,
-      "endFrame": 1735,
+      "start": 23.69,
+      "end": 29.155,
+      "startFrame": 1421,
+      "endFrame": 1749,
       "cues": {
         "cta": {
-          "start": 24.54,
-          "end": 28.921,
-          "startFrame": 1472,
-          "endFrame": 1735
+          "start": 24.74,
+          "end": 29.155,
+          "startFrame": 1484,
+          "endFrame": 1749
         }
       },
       "props": {}
@@ -116,43 +116,43 @@
       "file": "ui_pop.wav",
       "time": 0.0,
       "gain": 0.2,
-      "scene": "phonebox_hook"
-    },
-    {
-      "file": "riser_short.wav",
-      "time": 3.1,
-      "gain": 0.2,
-      "scene": "phonebox_hook"
+      "scene": "kiri_hook"
     },
     {
       "file": "success_chime.wav",
-      "time": 4.09,
+      "time": 4.33,
       "gain": 0.2,
-      "scene": "phonebox_stat"
+      "scene": "kiri_stat"
+    },
+    {
+      "file": "riser_short.wav",
+      "time": 5.26,
+      "gain": 0.2,
+      "scene": "kiri_stat"
     },
     {
       "file": "ui_pop.wav",
-      "time": 4.14,
+      "time": 9.56,
       "gain": 0.2,
-      "scene": "phonebox_stat"
+      "scene": "kiri_engine"
     },
     {
       "file": "riser_short.wav",
-      "time": 8.32,
+      "time": 15.2,
       "gain": 0.2,
-      "scene": "phonebox_engine"
+      "scene": "kiri_proof"
     },
     {
       "file": "success_chime.wav",
-      "time": 20.38,
+      "time": 17.86,
       "gain": 0.2,
-      "scene": "phonebox_facts"
+      "scene": "kiri_proof"
     },
     {
       "file": "success_chime.wav",
-      "time": 23.46,
+      "time": 23.74,
       "gain": 0.2,
-      "scene": "phonebox_cta"
+      "scene": "kiri_cta"
     }
   ]
 }
