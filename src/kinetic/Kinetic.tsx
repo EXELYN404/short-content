@@ -570,11 +570,11 @@ const RenderShotDiagram: React.FC = () => {
   const {durationInFrames} = useVideoConfig();
   const zoom = interpolate(f, [0, durationInFrames], [1.0, 1.1]);
   return (
-    <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 400, gap: 22}}>
-      <div style={{width: 940, height: 660, borderRadius: 24, overflow: 'hidden', border: `1px solid ${K.glassBorder}`, boxShadow: '0 40px 120px rgba(0,0,0,0.75)', position: 'relative'}}>
-        <Img src={staticFile('sculta/readme_quad_views.png')} style={{position: 'absolute', width: 1560, left: -20, top: -40, transform: `scale(${zoom})`, transformOrigin: '40% 40%'}} />
+    <div style={{position: 'absolute', inset: 0}}>
+      <div style={{position: 'absolute', top: 486, left: 70, width: 940, height: 700, borderRadius: 24, overflow: 'hidden', border: `1px solid ${K.glassBorder}`, boxShadow: '0 40px 120px rgba(0,0,0,0.75)'}}>
+        <Img src={staticFile('sculta/readme_quad_views.png')} style={{position: 'absolute', width: 1500, left: -20, top: -30, transform: `scale(${zoom})`, transformOrigin: '40% 40%'}} />
       </div>
-      <div style={{fontFamily: K.font, fontSize: 18, letterSpacing: 4, color: K.soft}}>RENDER ASLI DARI REPO · ZERO GPU</div>
+      <div style={{position: 'absolute', top: 1215, left: 0, right: 0, textAlign: 'center', fontFamily: K.font, fontSize: 18, letterSpacing: 4, color: K.soft}}>RENDER ASLI DARI REPO · ZERO GPU</div>
     </div>
   );
 };
@@ -701,11 +701,11 @@ const ShotImgDiagram: React.FC<{data: any}> = ({data}) => {
   const {durationInFrames} = useVideoConfig();
   const zoom = interpolate(f, [0, durationInFrames], [1.0, 1.1]);
   return (
-    <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 400, gap: 22}}>
-      <div style={{width: 940, height: 640, borderRadius: 24, overflow: 'hidden', border: `1px solid ${K.glassBorder}`, boxShadow: '0 40px 120px rgba(0,0,0,0.75)', position: 'relative'}}>
-        <Img src={staticFile(data.src)} style={{position: 'absolute', width: data.width || 1560, left: data.left ?? -20, top: data.top ?? -40, transform: `scale(${zoom})`, transformOrigin: '40% 40%'}} />
+    <div style={{position: 'absolute', inset: 0}}>
+      <div style={{position: 'absolute', top: 486, left: 70, width: 940, height: 700, borderRadius: 24, overflow: 'hidden', border: `1px solid ${K.glassBorder}`, boxShadow: '0 40px 120px rgba(0,0,0,0.75)'}}>
+        <Img src={staticFile(data.src)} style={{position: 'absolute', width: data.width || 1500, left: data.left ?? -20, top: data.top ?? -30, transform: `scale(${zoom})`, transformOrigin: '40% 40%'}} />
       </div>
-      {data.caption ? <div style={{fontFamily: K.font, fontSize: 18, letterSpacing: 4, color: K.soft}}>{data.caption}</div> : null}
+      {data.caption ? <div style={{position: 'absolute', top: 1215, left: 0, right: 0, textAlign: 'center', fontFamily: K.font, fontSize: 18, letterSpacing: 4, color: K.soft}}>{data.caption}</div> : null}
     </div>
   );
 };
