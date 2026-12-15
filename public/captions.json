@@ -8,372 +8,412 @@
   "voice": "F5-TTS-INDO-FINETUNE-V2 (male casual reference)",
   "rate": "1.0x",
   "pitch": "reference",
-  "duration": 27.955,
+  "duration": 31.614,
   "words": [
     {
-      "text": "Docker",
+      "text": "Blender",
       "start": 0.0,
-      "end": 0.52
+      "end": 0.56
     },
     {
-      "text": "Desktop",
-      "start": 0.52,
-      "end": 0.84
+      "text": "butuh",
+      "start": 0.56,
+      "end": 0.86
     },
     {
-      "text": "itu",
-      "start": 0.84,
-      "end": 1.06
+      "text": "953",
+      "start": 0.86,
+      "end": 1.269
     },
     {
-      "text": "berat,",
-      "start": 1.06,
-      "end": 1.38
+      "text": "megabyte.",
+      "start": 1.269,
+      "end": 2.36
     },
     {
-      "text": "lambat",
-      "start": 1.54,
-      "end": 1.88
+      "text": "Ini",
+      "start": 2.36,
+      "end": 2.76
     },
     {
-      "text": "waktu",
-      "start": 1.88,
-      "end": 2.08
+      "text": "cuma",
+      "start": 2.76,
+      "end": 2.94
     },
     {
-      "text": "start,",
-      "start": 2.08,
-      "end": 2.52
+      "text": "satu",
+      "start": 2.94,
+      "end": 3.119
     },
     {
-      "text": "dan",
-      "start": 2.52,
-      "end": 2.74
+      "text": "koma",
+      "start": 3.119,
+      "end": 3.298
     },
     {
-      "text": "boros",
-      "start": 2.74,
-      "end": 3.16
+      "text": "tujuh",
+      "start": 3.298,
+      "end": 3.522
     },
     {
-      "text": "RAM",
-      "start": 3.16,
-      "end": 3.44
+      "text": "megabyte.",
+      "start": 3.522,
+      "end": 3.88
     },
     {
-      "text": "waktu",
-      "start": 3.44,
-      "end": 3.78
-    },
-    {
-      "text": "diam.",
-      "start": 3.78,
-      "end": 4.38
-    },
-    {
-      "text": "Ada",
-      "start": 4.38,
+      "text": "Dan",
+      "start": 3.88,
       "end": 4.58
     },
     {
-      "text": "penggantinya",
+      "text": "77",
       "start": 4.58,
-      "end": 5.08
+      "end": 4.98
     },
     {
-      "text": "yang",
-      "start": 5.08,
-      "end": 5.26
-    },
-    {
-      "text": "jauh",
-      "start": 5.26,
-      "end": 5.58
+      "text": "kali",
+      "start": 4.98,
+      "end": 5.14
     },
     {
       "text": "lebih",
-      "start": 5.58,
-      "end": 5.78
+      "start": 5.14,
+      "end": 5.32
     },
     {
-      "text": "ringan,",
-      "start": 5.78,
-      "end": 6.16
+      "text": "cepat.",
+      "start": 5.32,
+      "end": 5.66
     },
     {
-      "text": "namanya",
+      "text": "Menjalankan",
+      "start": 5.88,
+      "end": 6.36
+    },
+    {
+      "text": "Blender",
       "start": 6.36,
-      "end": 6.66
+      "end": 6.64
     },
     {
-      "text": "kiri,",
-      "start": 6.66,
-      "end": 7.04
+      "text": "tanpa",
+      "start": 6.64,
+      "end": 6.96
     },
     {
-      "text": "dan",
-      "start": 7.04,
-      "end": 7.42
+      "text": "layar",
+      "start": 6.96,
+      "end": 7.22
     },
     {
-      "text": "repo",
-      "start": 7.42,
-      "end": 7.66
+      "text": "itu",
+      "start": 7.22,
+      "end": 7.36
     },
     {
-      "text": "ini",
-      "start": 7.66,
-      "end": 7.82
+      "text": "berat.",
+      "start": 7.36,
+      "end": 7.64
     },
     {
-      "text": "sudah",
-      "start": 7.82,
-      "end": 8.278
+      "text": "Install",
+      "start": 7.88,
+      "end": 8.18
     },
     {
-      "text": "dapat",
-      "start": 8.278,
-      "end": 8.736
+      "text": "besar,",
+      "start": 8.18,
+      "end": 8.44
     },
     {
-      "text": "17.894",
-      "start": 8.736,
-      "end": 8.919
+      "text": "tiap",
+      "start": 8.72,
+      "end": 8.9
     },
     {
-      "text": "bintang.",
-      "start": 8.919,
-      "end": 9.56
+      "text": "ekspor",
+      "start": 8.9,
+      "end": 9.28
     },
     {
-      "text": "Dia",
-      "start": 9.56,
-      "end": 9.76
-    },
-    {
-      "text": "menjalankan",
-      "start": 9.76,
-      "end": 10.32
-    },
-    {
-      "text": "image",
-      "start": 10.32,
-      "end": 10.58
-    },
-    {
-      "text": "Docker",
-      "start": 10.58,
-      "end": 10.94
-    },
-    {
-      "text": "biasa,",
-      "start": 10.94,
-      "end": 11.4
+      "text": "nunggu,",
+      "start": 9.28,
+      "end": 9.64
     },
     {
       "text": "dan",
-      "start": 11.4,
-      "end": 11.88
+      "start": 9.64,
+      "end": 9.9
     },
     {
-      "text": "tetap",
-      "start": 11.88,
-      "end": 12.18
+      "text": "token",
+      "start": 9.9,
+      "end": 10.1
     },
     {
-      "text": "kompatibel",
-      "start": 12.18,
-      "end": 12.66
+      "text": "AI-nya",
+      "start": 10.1,
+      "end": 10.36
+    },
+    {
+      "text": "boros.",
+      "start": 10.52,
+      "end": 10.96
+    },
+    {
+      "text": "Sculta",
+      "start": 10.96,
+      "end": 11.64
+    },
+    {
+      "text": "ganti",
+      "start": 11.64,
+      "end": 11.94
+    },
+    {
+      "text": "semuanya",
+      "start": 11.94,
+      "end": 12.38
     },
     {
       "text": "dengan",
-      "start": 12.66,
-      "end": 12.9
+      "start": 12.38,
+      "end": 12.6
     },
     {
-      "text": "CLI,",
-      "start": 12.9,
-      "end": 13.42
+      "text": "satu",
+      "start": 12.6,
+      "end": 12.92
     },
     {
-      "text": "Compose,",
-      "start": 13.42,
-      "end": 14.18
+      "text": "binary",
+      "start": 12.92,
+      "end": 13.544
     },
     {
-      "text": "serta",
-      "start": 14.18,
-      "end": 14.42
+      "text": "Rust.",
+      "start": 13.544,
+      "end": 13.96
     },
     {
-      "text": "buildx.",
-      "start": 14.42,
-      "end": 15.2
+      "text": "Agent",
+      "start": 13.96,
+      "end": 14.34
     },
     {
-      "text": "Jalan",
-      "start": 15.2,
-      "end": 15.58
+      "text": "menulis",
+      "start": 14.34,
+      "end": 14.76
     },
     {
-      "text": "di",
-      "start": 15.58,
-      "end": 15.74
+      "text": "perintah,",
+      "start": 14.76,
+      "end": 15.24
     },
     {
-      "text": "macOS,",
-      "start": 15.74,
-      "end": 16.08
+      "text": "Sculta",
+      "start": 15.24,
+      "end": 15.84
     },
     {
-      "text": "Windows,",
-      "start": 16.42,
-      "end": 16.68
+      "text": "membangun",
+      "start": 15.84,
+      "end": 16.32
     },
     {
-      "text": "dan",
-      "start": 16.68,
-      "end": 16.98
+      "text": "mesh,",
+      "start": 16.32,
+      "end": 16.64
     },
     {
-      "text": "Linux,",
-      "start": 16.98,
-      "end": 17.36
+      "text": "hasilnya",
+      "start": 16.86,
+      "end": 17.26
     },
     {
-      "text": "dengan",
-      "start": 17.36,
-      "end": 17.86
+      "text": "keluar",
+      "start": 17.26,
+      "end": 17.46
     },
     {
-      "text": "lisensi",
-      "start": 17.86,
-      "end": 18.44
+      "text": "jadi",
+      "start": 17.46,
+      "end": 17.72
     },
     {
-      "text": "Apache",
-      "start": 18.44,
-      "end": 18.72
+      "text": "GLB.",
+      "start": 17.72,
+      "end": 18.32
     },
     {
-      "text": "dua",
-      "start": 18.72,
-      "end": 19.064
+      "text": "Ini",
+      "start": 18.5,
+      "end": 18.6
     },
     {
-      "text": "titik",
-      "start": 19.064,
-      "end": 19.636
+      "text": "render",
+      "start": 18.6,
+      "end": 18.84
     },
     {
-      "text": "nol.",
-      "start": 19.636,
-      "end": 19.98
+      "text": "aslinya.",
+      "start": 18.84,
+      "end": 19.32
     },
     {
-      "text": "Semua",
-      "start": 19.98,
-      "end": 20.26
+      "text": "Empat",
+      "start": 19.32,
+      "end": 19.48
     },
     {
-      "text": "ini",
-      "start": 20.26,
-      "end": 20.42
+      "text": "sudut,",
+      "start": 19.48,
+      "end": 19.88
     },
     {
-      "text": "ditulis",
-      "start": 20.42,
-      "end": 20.8
+      "text": "tanpa",
+      "start": 19.88,
+      "end": 20.14
     },
     {
-      "text": "dalam",
-      "start": 20.8,
-      "end": 21.0
+      "text": "GPU",
+      "start": 20.14,
+      "end": 20.46
     },
     {
-      "text": "Rust,",
-      "start": 21.0,
-      "end": 21.28
+      "text": "sama",
+      "start": 20.46,
+      "end": 20.74
     },
     {
-      "text": "dan",
-      "start": 21.28,
-      "end": 21.62
+      "text": "sekali.",
+      "start": 20.74,
+      "end": 21.14
     },
     {
-      "text": "repo-nya",
-      "start": 21.62,
-      "end": 21.94
+      "text": "Cold",
+      "start": 21.14,
+      "end": 21.6
     },
     {
-      "text": "baru",
-      "start": 22.1,
-      "end": 22.36
+      "text": "start",
+      "start": 21.6,
+      "end": 21.82
     },
     {
-      "text": "berumur",
-      "start": 22.36,
-      "end": 22.74
+      "text": "15",
+      "start": 21.82,
+      "end": 22.038
     },
     {
-      "text": "enam",
-      "start": 22.74,
-      "end": 22.94
+      "text": "milidetik.",
+      "start": 22.038,
+      "end": 23.02
     },
     {
-      "text": "minggu.",
-      "start": 22.94,
-      "end": 23.4
+      "text": "Token",
+      "start": 23.02,
+      "end": 23.2
+    },
+    {
+      "text": "tiga",
+      "start": 23.2,
+      "end": 23.427
+    },
+    {
+      "text": "koma",
+      "start": 23.427,
+      "end": 23.653
+    },
+    {
+      "text": "lima",
+      "start": 23.653,
+      "end": 23.88
+    },
+    {
+      "text": "kali",
+      "start": 23.88,
+      "end": 24.06
+    },
+    {
+      "text": "lebih",
+      "start": 24.06,
+      "end": 24.24
+    },
+    {
+      "text": "hemat.",
+      "start": 24.24,
+      "end": 24.54
+    },
+    {
+      "text": "Tingkat",
+      "start": 24.88,
+      "end": 25.2
+    },
+    {
+      "text": "keberhasilan",
+      "start": 25.2,
+      "end": 25.68
+    },
+    {
+      "text": "95",
+      "start": 25.68,
+      "end": 25.945
+    },
+    {
+      "text": "persen.",
+      "start": 25.945,
+      "end": 26.74
     },
     {
       "text": "Simpan",
-      "start": 23.74,
-      "end": 24.04
+      "start": 26.74,
+      "end": 27.5
     },
     {
       "text": "video",
-      "start": 24.04,
-      "end": 24.28
+      "start": 27.5,
+      "end": 27.74
     },
     {
       "text": "ini,",
-      "start": 24.28,
-      "end": 24.52
+      "start": 27.74,
+      "end": 28.02
     },
     {
       "text": "dan",
-      "start": 24.52,
-      "end": 24.74
+      "start": 28.02,
+      "end": 28.26
     },
     {
       "text": "ikuti",
-      "start": 24.74,
-      "end": 25.04
+      "start": 28.26,
+      "end": 28.56
     },
     {
       "text": "Ekselin",
-      "start": 25.04,
-      "end": 25.5
+      "start": 28.56,
+      "end": 29.0
     },
     {
       "text": "untuk",
-      "start": 25.5,
-      "end": 25.76
+      "start": 29.0,
+      "end": 29.2
     },
     {
       "text": "info",
-      "start": 25.76,
-      "end": 26.1
+      "start": 29.2,
+      "end": 29.56
     },
     {
       "text": "menarik",
-      "start": 26.1,
-      "end": 26.42
+      "start": 29.56,
+      "end": 29.9
     },
     {
       "text": "lainnya.",
-      "start": 26.42,
-      "end": 26.84
+      "start": 29.9,
+      "end": 30.32
     }
   ]
 }
