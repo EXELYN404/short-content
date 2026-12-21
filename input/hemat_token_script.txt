@@ -1,0 +1,5 @@
+Tagihan Claude Code kamu naik? Bukan karena modelnya mahal, tapi karena agent kamu baca dan tulis terlalu banyak token.
+Setiap turn, agent mengirim ulang konteks. File dibaca utuh, output terminal panjang, dan percakapan lama ikut dihitung berkali-kali. Jadi yang bikin mahal bukan satu jawaban, tapi akumulasi semua turn.
+Tiga repo buat mulai. ccusage nunjukin token kamu pergi ke mana. Caveman memangkas jawaban dan output, klaimnya sesi jadi empat puluh dua persen lebih murah. Context7 nyuntik dokumentasi terbaru, biar agent nggak nebak.
+Tapi jangan potong semuanya. Output test, error, dan diff tetap wajib dibaca. Yang aman dihemat: verbose log, file yang nggak relevan, dan penjelasan panjang. Hemat token jangan sampai menghilangkan verifikasi.
+Mulai dari satu repo, ukur seminggu, baru tambah. Simpan video ini, dan follow Exelyn buat trik AI dan coding berikutnya.

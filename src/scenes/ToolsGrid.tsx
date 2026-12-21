@@ -6,7 +6,7 @@ import {localCue, usePop} from '../lib';
 import {COLORS, FONT} from '../theme';
 import {SceneData} from '../types';
 
-type Tool = {name: string; url: string; tag: string};
+type Tool = {name: string; url: string; tag: string; cue?: string};
 type ToolsProps = {
   kicker: string;
   title: string;
@@ -35,7 +35,7 @@ const splitTitle = (title: string): string[] => {
 export const ToolsGrid: React.FC<{scene: SceneData}> = ({scene}) => {
   const props = scene.props as unknown as ToolsProps;
   const frame = useCurrentFrame();
-  const cueIds = ['openhands', 'crewai', 'autogpt'];
+  const cueIds = props.tools.map((tool, i) => tool.cue ?? ['openhands', 'crewai', 'autogpt'][i] ?? `tool${i}`);
   const accents = [COLORS.accent, COLORS.violet, COLORS.success];
   const titleIn = usePop(2);
   const titleLines = splitTitle(props.title);
