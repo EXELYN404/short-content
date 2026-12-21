@@ -1,0 +1,308 @@
+{
+  "meta": {
+    "title": "Tagihan Claude Code Kamu Bisa Turun Hampir Separuh",
+    "slug": "exelyn_hemat_token",
+    "fps": 60,
+    "width": 1080,
+    "height": 1920,
+    "tailSeconds": 0.9,
+    "bgmVolume": 0.12,
+    "bgmFadeOutSeconds": 2.0,
+    "voice": "f5-tts:Eempostor/F5-TTS-INDO-FINETUNE-V2",
+    "rate": "1.05x",
+    "pitch": "reference"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "component": "CostHook",
+      "narration": "Tagihan Claude Code kamu naik? Bukan karena modelnya mahal, tapi karena agent kamu baca dan tulis terlalu banyak token.",
+      "sfx": [
+        {
+          "file": "bass_impact_soft.wav",
+          "at": 0.0,
+          "gain": 0.55
+        },
+        {
+          "file": "glitch_error_soft.wav",
+          "anchor": "naik",
+          "gain": 0.34
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "terlalu banyak token",
+          "gain": 0.44
+        }
+      ],
+      "cues": [
+        {
+          "id": "reveal",
+          "phrase": "terlalu banyak token"
+        }
+      ],
+      "props": {
+        "kicker": "BIAYA CODING AGENT",
+        "headlineTop": "TAGIHAN",
+        "headlineBottom": "BISA TURUN",
+        "beforeLabel": "SEBELUM",
+        "beforeValue": "100%",
+        "afterLabel": "SESUDAH",
+        "afterValue": "57%",
+        "cutLabel": "43% LEBIH MURAH",
+        "badge": "KLAIM CAVEMAN • 32 TUGAS CODING & OPS"
+      }
+    },
+    {
+      "id": "breakdown",
+      "component": "CostBreakdown",
+      "narration": "Setiap turn, agent mengirim ulang konteks. File dibaca utuh, output terminal panjang, dan percakapan lama ikut dihitung berkali-kali. Jadi yang bikin mahal bukan satu jawaban, tapi akumulasi semua turn.",
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "at": 0.0,
+          "gain": 0.4
+        },
+        {
+          "file": "typing_fast.wav",
+          "anchor": "File dibaca utuh",
+          "gain": 0.34
+        },
+        {
+          "file": "card_snap_2.wav",
+          "anchor": "output terminal panjang",
+          "gain": 0.4
+        },
+        {
+          "file": "card_snap_3.wav",
+          "anchor": "percakapan lama",
+          "gain": 0.4
+        },
+        {
+          "file": "brand_whoosh.wav",
+          "anchor": "akumulasi semua turn",
+          "gain": 0.36
+        }
+      ],
+      "cues": [
+        {
+          "id": "read",
+          "phrase": "File dibaca utuh"
+        },
+        {
+          "id": "output",
+          "phrase": "output terminal panjang"
+        },
+        {
+          "id": "repeat",
+          "phrase": "percakapan lama"
+        },
+        {
+          "id": "formula",
+          "phrase": "akumulasi semua turn"
+        }
+      ],
+      "props": {
+        "kicker": "SUMBER BOROSNYA",
+        "title": "KONTEKS MEMBENGKAK",
+        "subtitle": "Biaya naik karena volume, bukan harga per token.",
+        "bars": [
+          {
+            "label": "BACA FILE UTUH",
+            "percent": 46,
+            "note": "seluruh file masuk konteks",
+            "cue": "read"
+          },
+          {
+            "label": "OUTPUT TERMINAL",
+            "percent": 33,
+            "note": "log panjang ikut terkirim",
+            "cue": "output"
+          },
+          {
+            "label": "KONTEKS DIULANG",
+            "percent": 21,
+            "note": "dikirim ulang tiap turn",
+            "cue": "repeat"
+          }
+        ],
+        "formulaLabel": "TOKEN MASUK + KELUAR",
+        "formulaValue": "JUMLAH TURN",
+        "footer": "Persentase ilustrasi, bukan benchmark resmi"
+      }
+    },
+    {
+      "id": "tools",
+      "component": "ToolsGrid",
+      "narration": "Tiga repo buat mulai. ccusage nunjukin token kamu pergi ke mana. Caveman memangkas jawaban dan output, klaimnya sesi jadi empat puluh dua persen lebih murah. Context7 nyuntik dokumentasi terbaru, biar agent nggak nebak.",
+      "sfx": [
+        {
+          "file": "ui_pop.wav",
+          "at": 0.0,
+          "gain": 0.42
+        },
+        {
+          "file": "card_snap_1.wav",
+          "anchor": "ccusage",
+          "gain": 0.42
+        },
+        {
+          "file": "card_snap_2.wav",
+          "anchor": "Caveman",
+          "gain": 0.42
+        },
+        {
+          "file": "card_snap_3.wav",
+          "anchor": "Context7",
+          "gain": 0.42
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "lebih murah",
+          "gain": 0.36
+        }
+      ],
+      "cues": [
+        {
+          "id": "ccusage",
+          "phrase": "ccusage"
+        },
+        {
+          "id": "caveman",
+          "phrase": "Caveman"
+        },
+        {
+          "id": "context7",
+          "phrase": "Context7"
+        }
+      ],
+      "props": {
+        "kicker": "3 REPO UNTUK MULAI",
+        "title": "HEMAT TOKEN",
+        "tools": [
+          {
+            "name": "ccusage",
+            "url": "github.com/ccusage/ccusage",
+            "tag": "TRACK COST",
+            "cue": "ccusage"
+          },
+          {
+            "name": "Caveman",
+            "url": "github.com/JuliusBrussee/caveman",
+            "tag": "TOKEN DIET",
+            "cue": "caveman"
+          },
+          {
+            "name": "Context7",
+            "url": "github.com/upstash/context7",
+            "tag": "DOCS",
+            "cue": "context7"
+          }
+        ],
+        "source": "Sumber: README resmi ccusage, Caveman & Context7"
+      }
+    },
+    {
+      "id": "guard",
+      "component": "CostGuard",
+      "narration": "Tapi jangan potong semuanya. Output test, error, dan diff tetap wajib dibaca. Yang aman dihemat: verbose log, file yang nggak relevan, dan penjelasan panjang. Hemat token jangan sampai menghilangkan verifikasi.",
+      "sfx": [
+        {
+          "file": "glitch_error_soft.wav",
+          "anchor": "jangan potong",
+          "gain": 0.32
+        },
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Output test",
+          "gain": 0.36
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "Yang aman dihemat",
+          "gain": 0.4
+        },
+        {
+          "file": "bass_impact_soft.wav",
+          "anchor": "Hemat token jangan sampai",
+          "gain": 0.4
+        }
+      ],
+      "cues": [
+        {
+          "id": "must",
+          "phrase": "Output test"
+        },
+        {
+          "id": "safe",
+          "phrase": "Yang aman dihemat"
+        },
+        {
+          "id": "warn",
+          "phrase": "Hemat token jangan sampai"
+        }
+      ],
+      "props": {
+        "kicker": "BATASNYA",
+        "title": "HEMAT, BUKAN BUTA",
+        "subtitle": "Yang dipotong dan yang wajib tetap dibaca.",
+        "leftTitle": "WAJIB DIBACA",
+        "leftSub": "JANGAN DIPOTONG",
+        "leftItems": [
+          "OUTPUT TEST",
+          "ERROR & STACK TRACE",
+          "DIFF SEBELUM COMMIT"
+        ],
+        "rightTitle": "BOLEH DIPOTONG",
+        "rightSub": "AMAN",
+        "rightItems": [
+          "VERBOSE LOG",
+          "FILE TIDAK RELEVAN",
+          "PENJELASAN PANJANG"
+        ],
+        "warning": "Hemat token jangan sampai menghilangkan verifikasi."
+      }
+    },
+    {
+      "id": "outro",
+      "component": "OutroCTA",
+      "narration": "Mulai dari satu repo, ukur seminggu, baru tambah. Simpan video ini, dan follow Exelyn buat trik AI dan coding berikutnya.",
+      "tts": "Mulai dari satu repo, ukur seminggu, baru tambah. Simpan video ini, dan follow Ekselin buat trik AI dan coding berikutnya.",
+      "sfx": [
+        {
+          "file": "brand_whoosh.wav",
+          "anchor": "Mulai dari satu repo",
+          "gain": 0.4
+        },
+        {
+          "file": "ui_pop.wav",
+          "anchor": "Simpan video ini",
+          "gain": 0.38
+        },
+        {
+          "file": "success_chime.wav",
+          "anchor": "follow Exelyn",
+          "gain": 0.42
+        }
+      ],
+      "cues": [
+        {
+          "id": "save",
+          "phrase": "Simpan video ini"
+        },
+        {
+          "id": "follow",
+          "phrase": "follow Exelyn"
+        }
+      ],
+      "props": {
+        "brand": "EXELYN",
+        "tagline": "AI & CODING MADE SIMPLE",
+        "headline": "SIMPAN & FOLLOW EXELYN",
+        "saveLabel": "SIMPAN",
+        "followLabel": "FOLLOW",
+        "savedLabel": "TERSIMPAN",
+        "followingLabel": "DIIKUTI"
+      }
+    }
+  ]
+}

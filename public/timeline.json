@@ -1,325 +1,232 @@
 {
   "engine": "f5-tts",
   "model": "Eempostor/F5-TTS-INDO-FINETUNE-V2",
-  "duration": 46.2,
-  "totalDuration": 47.1,
+  "duration": 44.424,
+  "totalDuration": 45.324,
   "fps": 60,
-  "totalFrames": 2826,
+  "totalFrames": 2719,
   "bgmVolume": 0.12,
   "bgmFadeOutSeconds": 2.0,
   "scenes": [
     {
-      "id": "versus_hook",
-      "component": "VersusHook",
+      "id": "hook",
+      "component": "CostHook",
       "start": 0.15,
-      "end": 8.219,
+      "end": 6.22,
       "startFrame": 9,
-      "endFrame": 493,
+      "endFrame": 373,
       "cues": {
-        "openclaw": {
-          "start": 0.15,
-          "end": 3.37,
-          "startFrame": 9,
-          "endFrame": 202
-        },
-        "hermes": {
-          "start": 3.37,
-          "end": 6.79,
-          "startFrame": 202,
-          "endFrame": 407
-        },
-        "answer": {
-          "start": 6.79,
-          "end": 8.219,
-          "startFrame": 407,
-          "endFrame": 493
+        "reveal": {
+          "start": 4.87,
+          "end": 6.22,
+          "startFrame": 292,
+          "endFrame": 373
         }
       },
       "props": {
-        "kicker": "OPENCLAW vs HERMES AGENT",
-        "titleTop": "STARS",
-        "titleMid": "BUKAN",
-        "titleBottom": "JAWABAN",
-        "leftName": "OPENCLAW",
-        "leftStars": "390K",
-        "leftLabel": "EKOSISTEM",
-        "rightName": "HERMES",
-        "rightStars": "260K",
-        "rightLabel": "BELAJAR",
-        "badge": "OPEN-SOURCE • SELF-HOSTED • 2026"
+        "kicker": "BIAYA CODING AGENT",
+        "headlineTop": "TAGIHAN",
+        "headlineBottom": "BISA TURUN",
+        "beforeLabel": "SEBELUM",
+        "beforeValue": "100%",
+        "afterLabel": "SESUDAH",
+        "afterValue": "57%",
+        "cutLabel": "43% LEBIH MURAH",
+        "badge": "KLAIM CAVEMAN • 32 TUGAS CODING & OPS"
       }
     },
     {
-      "id": "versus_position",
-      "component": "VersusPosition",
-      "start": 8.219,
-      "end": 14.486,
-      "startFrame": 493,
-      "endFrame": 869,
+      "id": "breakdown",
+      "component": "CostBreakdown",
+      "start": 6.22,
+      "end": 16.351,
+      "startFrame": 373,
+      "endFrame": 981,
       "cues": {
-        "split": {
-          "start": 8.219,
-          "end": 10.839,
-          "startFrame": 493,
+        "read": {
+          "start": 8.58,
+          "end": 9.74,
+          "startFrame": 515,
+          "endFrame": 584
+        },
+        "output": {
+          "start": 9.74,
+          "end": 10.84,
+          "startFrame": 584,
           "endFrame": 650
         },
-        "ecosystem": {
-          "start": 10.839,
-          "end": 12.879,
+        "repeat": {
+          "start": 10.84,
+          "end": 15.14,
           "startFrame": 650,
-          "endFrame": 773
+          "endFrame": 908
         },
-        "learn": {
-          "start": 12.879,
-          "end": 14.486,
-          "startFrame": 773,
-          "endFrame": 869
+        "formula": {
+          "start": 15.14,
+          "end": 16.351,
+          "startFrame": 908,
+          "endFrame": 981
         }
       },
       "props": {
-        "kicker": "BEDA PALING GEDE",
-        "title": "EKOSISTEM vs BELAJAR",
-        "subtitle": "Dua filosofi agent yang beda.",
-        "leftTitle": "OPENCLAW",
-        "leftSub": "LEBIH LUAS",
+        "kicker": "SUMBER BOROSNYA",
+        "title": "KONTEKS MEMBENGKAK",
+        "subtitle": "Biaya naik karena volume, bukan harga per token.",
+        "bars": [
+          {
+            "label": "BACA FILE UTUH",
+            "percent": 46,
+            "note": "seluruh file masuk konteks",
+            "cue": "read"
+          },
+          {
+            "label": "OUTPUT TERMINAL",
+            "percent": 33,
+            "note": "log panjang ikut terkirim",
+            "cue": "output"
+          },
+          {
+            "label": "KONTEKS DIULANG",
+            "percent": 21,
+            "note": "dikirim ulang tiap turn",
+            "cue": "repeat"
+          }
+        ],
+        "formulaLabel": "TOKEN MASUK + KELUAR",
+        "formulaValue": "JUMLAH TURN",
+        "footer": "Persentase ilustrasi, bukan benchmark resmi"
+      }
+    },
+    {
+      "id": "tools",
+      "component": "ToolsGrid",
+      "start": 16.351,
+      "end": 27.21,
+      "startFrame": 981,
+      "endFrame": 1633,
+      "cues": {
+        "ccusage": {
+          "start": 17.511,
+          "end": 19.429,
+          "startFrame": 1051,
+          "endFrame": 1166
+        },
+        "caveman": {
+          "start": 19.429,
+          "end": 23.771,
+          "startFrame": 1166,
+          "endFrame": 1426
+        },
+        "context7": {
+          "start": 23.771,
+          "end": 27.21,
+          "startFrame": 1426,
+          "endFrame": 1633
+        }
+      },
+      "props": {
+        "kicker": "3 REPO UNTUK MULAI",
+        "title": "HEMAT TOKEN",
+        "tools": [
+          {
+            "name": "ccusage",
+            "url": "github.com/ccusage/ccusage",
+            "tag": "TRACK COST",
+            "cue": "ccusage"
+          },
+          {
+            "name": "Caveman",
+            "url": "github.com/JuliusBrussee/caveman",
+            "tag": "TOKEN DIET",
+            "cue": "caveman"
+          },
+          {
+            "name": "Context7",
+            "url": "github.com/upstash/context7",
+            "tag": "DOCS",
+            "cue": "context7"
+          }
+        ],
+        "source": "Sumber: README resmi ccusage, Caveman & Context7"
+      }
+    },
+    {
+      "id": "guard",
+      "component": "CostGuard",
+      "start": 27.21,
+      "end": 37.738,
+      "startFrame": 1633,
+      "endFrame": 2264,
+      "cues": {
+        "must": {
+          "start": 28.57,
+          "end": 31.35,
+          "startFrame": 1714,
+          "endFrame": 1881
+        },
+        "safe": {
+          "start": 31.35,
+          "end": 35.17,
+          "startFrame": 1881,
+          "endFrame": 2110
+        },
+        "warn": {
+          "start": 35.17,
+          "end": 37.738,
+          "startFrame": 2110,
+          "endFrame": 2264
+        }
+      },
+      "props": {
+        "kicker": "BATASNYA",
+        "title": "HEMAT, BUKAN BUTA",
+        "subtitle": "Yang dipotong dan yang wajib tetap dibaca.",
+        "leftTitle": "WAJIB DIBACA",
+        "leftSub": "JANGAN DIPOTONG",
         "leftItems": [
-          "26+ CHANNEL CHAT",
-          "SKILL REGISTRY",
-          "INTEGRASI"
+          "OUTPUT TEST",
+          "ERROR & STACK TRACE",
+          "DIFF SEBELUM COMMIT"
         ],
-        "rightTitle": "HERMES",
-        "rightSub": "LEBIH PINTAR",
+        "rightTitle": "BOLEH DIPOTONG",
+        "rightSub": "AMAN",
         "rightItems": [
-          "PERSISTENT MEMORY",
-          "SELF-GENERATED SKILLS",
-          "WORKFLOW BERULANG"
-        ]
+          "VERBOSE LOG",
+          "FILE TIDAK RELEVAN",
+          "PENJELASAN PANJANG"
+        ],
+        "warning": "Hemat token jangan sampai menghilangkan verifikasi."
       }
     },
     {
-      "id": "versus_features",
-      "component": "VersusFeatures",
-      "start": 14.486,
-      "end": 21.933,
-      "startFrame": 869,
-      "endFrame": 1316,
+      "id": "outro",
+      "component": "OutroCTA",
+      "start": 37.738,
+      "end": 45.324,
+      "startFrame": 2264,
+      "endFrame": 2719,
       "cues": {
-        "channels": {
-          "start": 15.406,
-          "end": 16.646,
-          "startFrame": 924,
-          "endFrame": 999
+        "save": {
+          "start": 40.618,
+          "end": 41.698,
+          "startFrame": 2437,
+          "endFrame": 2502
         },
-        "skills": {
-          "start": 16.646,
-          "end": 17.646,
-          "startFrame": 999,
-          "endFrame": 1059
-        },
-        "memory": {
-          "start": 17.646,
-          "end": 19.226,
-          "startFrame": 1059,
-          "endFrame": 1154
-        },
-        "selfskill": {
-          "start": 19.226,
-          "end": 21.933,
-          "startFrame": 1154,
-          "endFrame": 1316
+        "follow": {
+          "start": 41.698,
+          "end": 45.324,
+          "startFrame": 2502,
+          "endFrame": 2719
         }
       },
       "props": {
-        "kicker": "FITUR",
-        "title": "BANYAK CHANNEL vs BISA BELAJAR",
-        "subtitle": "Yang satu luas. Yang satu tumbuh.",
-        "openclawTitle": "OPENCLAW",
-        "openclawSub": "CHANNEL + SKILL",
-        "channels": [
-          "WhatsApp",
-          "Telegram",
-          "Slack",
-          "Discord",
-          "iMessage",
-          "Signal",
-          "Teams",
-          "Matrix",
-          "Email",
-          "SMS"
-        ],
-        "hermesTitle": "HERMES",
-        "hermesSub": "TASK → SKILL",
-        "terminalTitle": "hermes — skill loop",
-        "terminalLines": [
-          "$ hermes",
-          "task complete",
-          "skill saved: weekly-ai-brief",
-          "memory updated"
-        ],
-        "badge": "SKILL BARU • TANPA NULIS ULANG"
-      }
-    },
-    {
-      "id": "versus_security",
-      "component": "VersusSecurity",
-      "start": 21.933,
-      "end": 31.218,
-      "startFrame": 1316,
-      "endFrame": 1873,
-      "cues": {
-        "tradeoff": {
-          "start": 21.933,
-          "end": 24.493,
-          "startFrame": 1316,
-          "endFrame": 1470
-        },
-        "host": {
-          "start": 24.493,
-          "end": 25.853,
-          "startFrame": 1470,
-          "endFrame": 1551
-        },
-        "sandbox": {
-          "start": 25.853,
-          "end": 27.593,
-          "startFrame": 1551,
-          "endFrame": 1656
-        },
-        "strict": {
-          "start": 27.593,
-          "end": 28.513,
-          "startFrame": 1656,
-          "endFrame": 1711
-        },
-        "approval": {
-          "start": 28.513,
-          "end": 31.218,
-          "startFrame": 1711,
-          "endFrame": 1873
-        }
-      },
-      "props": {
-        "kicker": "TRADE-OFF",
-        "title": "AKSES vs KONTROL",
-        "subtitle": "Default-nya beda. Cek sebelum kasih akses.",
-        "leftTitle": "OPENCLAW",
-        "leftSub": "DEFAULT: HOST ACCESS",
-        "leftItems": [
-          "sandbox: opt-in",
-          "skill registry: terbuka",
-          "setup: lebih berat"
-        ],
-        "rightTitle": "HERMES",
-        "rightSub": "DEFAULT: APPROVAL",
-        "rightItems": [
-          "manual approvals",
-          "allowlist",
-          "container backend"
-        ],
-        "warning": "Jangan kasih akses penuh sebelum paham risikonya."
-      }
-    },
-    {
-      "id": "versus_verdict",
-      "component": "VersusVerdict",
-      "start": 31.218,
-      "end": 37.592,
-      "startFrame": 1873,
-      "endFrame": 2256,
-      "cues": {
-        "chat": {
-          "start": 31.918,
-          "end": 33.158,
-          "startFrame": 1915,
-          "endFrame": 1989
-        },
-        "openclaw": {
-          "start": 33.158,
-          "end": 34.558,
-          "startFrame": 1989,
-          "endFrame": 2073
-        },
-        "workflow": {
-          "start": 34.558,
-          "end": 36.878,
-          "startFrame": 2073,
-          "endFrame": 2213
-        },
-        "hermes": {
-          "start": 36.878,
-          "end": 37.592,
-          "startFrame": 2213,
-          "endFrame": 2256
-        }
-      },
-      "props": {
-        "kicker": "VERDICT",
-        "title": "PILIH SESUAI WORKFLOW",
-        "subtitle": "Bukan sesuai jumlah stars.",
-        "leftTitle": "BUTUH BANYAK INTEGRASI?",
-        "leftPick": "OPENCLAW",
-        "leftItems": [
-          "WhatsApp / iMessage / Slack",
-          "ekosistem besar",
-          "siap tinkering"
-        ],
-        "rightTitle": "PUNYA WORKFLOW BERULANG?",
-        "rightPick": "HERMES",
-        "rightItems": [
-          "ingat konteks",
-          "bikin skill sendiri",
-          "lebih ketat"
-        ],
-        "footer": "STARS BUKAN JAWABAN"
-      }
-    },
-    {
-      "id": "versus_outro",
-      "component": "VersusOutro",
-      "start": 37.592,
-      "end": 47.1,
-      "startFrame": 2256,
-      "endFrame": 2826,
-      "cues": {
-        "stars": {
-          "start": 37.592,
-          "end": 39.192,
-          "startFrame": 2256,
-          "endFrame": 2352
-        },
-        "workflow": {
-          "start": 39.192,
-          "end": 40.272,
-          "startFrame": 2352,
-          "endFrame": 2416
-        },
-        "next": {
-          "start": 40.272,
-          "end": 42.612,
-          "startFrame": 2416,
-          "endFrame": 2557
-        },
-        "brand": {
-          "start": 42.612,
-          "end": 43.532,
-          "startFrame": 2557,
-          "endFrame": 2612
-        },
-        "tagline": {
-          "start": 43.532,
-          "end": 47.1,
-          "startFrame": 2612,
-          "endFrame": 2826
-        }
-      },
-      "props": {
-        "kicker": "NEXT",
-        "headlineTop": "MAU BEDAH",
-        "headlineBottom": "KEAMANAN OPENCLAW?",
-        "sub": "Komentar OPENCLAW.",
         "brand": "EXELYN",
         "tagline": "AI & CODING MADE SIMPLE",
-        "cta": "OPENCLAW"
+        "headline": "SIMPAN & FOLLOW EXELYN",
+        "saveLabel": "SIMPAN",
+        "followLabel": "FOLLOW",
+        "savedLabel": "TERSIMPAN",
+        "followingLabel": "DIIKUTI"
       }
     }
   ],
@@ -328,115 +235,121 @@
       "file": "bass_impact_soft.wav",
       "time": 0.15,
       "gain": 0.55,
-      "scene": "versus_hook"
-    },
-    {
-      "file": "card_snap_1.wav",
-      "time": 0.15,
-      "gain": 0.42,
-      "scene": "versus_hook"
-    },
-    {
-      "file": "card_snap_2.wav",
-      "time": 3.37,
-      "gain": 0.42,
-      "scene": "versus_hook"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 6.79,
-      "gain": 0.38,
-      "scene": "versus_hook"
-    },
-    {
-      "file": "brand_whoosh.wav",
-      "time": 8.219,
-      "gain": 0.45,
-      "scene": "versus_position"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 12.119,
-      "gain": 0.4,
-      "scene": "versus_position"
-    },
-    {
-      "file": "card_snap_1.wav",
-      "time": 13.419,
-      "gain": 0.45,
-      "scene": "versus_position"
-    },
-    {
-      "file": "typing_fast.wav",
-      "time": 15.406,
-      "gain": 0.4,
-      "scene": "versus_features"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 16.646,
-      "gain": 0.35,
-      "scene": "versus_features"
-    },
-    {
-      "file": "success_chime.wav",
-      "time": 19.226,
-      "gain": 0.42,
-      "scene": "versus_features"
+      "scene": "hook"
     },
     {
       "file": "glitch_error_soft.wav",
-      "time": 21.933,
-      "gain": 0.35,
-      "scene": "versus_security"
+      "time": 1.23,
+      "gain": 0.34,
+      "scene": "hook"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 4.87,
+      "gain": 0.44,
+      "scene": "hook"
     },
     {
       "file": "ui_pop.wav",
-      "time": 25.853,
-      "gain": 0.38,
-      "scene": "versus_security"
+      "time": 6.22,
+      "gain": 0.4,
+      "scene": "breakdown"
+    },
+    {
+      "file": "typing_fast.wav",
+      "time": 8.58,
+      "gain": 0.34,
+      "scene": "breakdown"
     },
     {
       "file": "card_snap_2.wav",
-      "time": 27.593,
-      "gain": 0.45,
-      "scene": "versus_security"
-    },
-    {
-      "file": "card_snap_1.wav",
-      "time": 31.918,
-      "gain": 0.45,
-      "scene": "versus_verdict"
-    },
-    {
-      "file": "ui_pop.wav",
-      "time": 33.158,
-      "gain": 0.38,
-      "scene": "versus_verdict"
-    },
-    {
-      "file": "success_chime.wav",
-      "time": 34.558,
-      "gain": 0.42,
-      "scene": "versus_verdict"
-    },
-    {
-      "file": "brand_whoosh.wav",
-      "time": 39.192,
-      "gain": 0.45,
-      "scene": "versus_outro"
+      "time": 9.74,
+      "gain": 0.4,
+      "scene": "breakdown"
     },
     {
       "file": "card_snap_3.wav",
-      "time": 41.772,
+      "time": 10.84,
       "gain": 0.4,
-      "scene": "versus_outro"
+      "scene": "breakdown"
+    },
+    {
+      "file": "brand_whoosh.wav",
+      "time": 15.14,
+      "gain": 0.36,
+      "scene": "breakdown"
+    },
+    {
+      "file": "ui_pop.wav",
+      "time": 16.351,
+      "gain": 0.42,
+      "scene": "tools"
+    },
+    {
+      "file": "card_snap_1.wav",
+      "time": 17.511,
+      "gain": 0.42,
+      "scene": "tools"
+    },
+    {
+      "file": "card_snap_2.wav",
+      "time": 19.429,
+      "gain": 0.42,
+      "scene": "tools"
     },
     {
       "file": "success_chime.wav",
-      "time": 42.612,
+      "time": 23.131,
+      "gain": 0.36,
+      "scene": "tools"
+    },
+    {
+      "file": "card_snap_3.wav",
+      "time": 23.771,
       "gain": 0.42,
-      "scene": "versus_outro"
+      "scene": "tools"
+    },
+    {
+      "file": "glitch_error_soft.wav",
+      "time": 27.45,
+      "gain": 0.32,
+      "scene": "guard"
+    },
+    {
+      "file": "ui_pop.wav",
+      "time": 28.57,
+      "gain": 0.36,
+      "scene": "guard"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 31.35,
+      "gain": 0.4,
+      "scene": "guard"
+    },
+    {
+      "file": "bass_impact_soft.wav",
+      "time": 35.17,
+      "gain": 0.4,
+      "scene": "guard"
+    },
+    {
+      "file": "brand_whoosh.wav",
+      "time": 37.738,
+      "gain": 0.4,
+      "scene": "outro"
+    },
+    {
+      "file": "ui_pop.wav",
+      "time": 40.618,
+      "gain": 0.38,
+      "scene": "outro"
+    },
+    {
+      "file": "success_chime.wav",
+      "time": 41.698,
+      "gain": 0.42,
+      "scene": "outro"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "fps": 60,
   "width": 1080,
   "height": 1920,
-  "durationInFrames": 2826,
+  "durationInFrames": 2719,
   "audio": "audio/mix.wav",
   "hasLogo": true,
   "captions": {
@@ -10,1264 +10,1300 @@
       {
         "words": [
           {
-            "text": "OpenClaw",
+            "text": "Tagihan",
             "startFrame": 9,
-            "endFrame": 31
+            "endFrame": 35
           },
           {
-            "text": "tiga",
-            "startFrame": 31,
-            "endFrame": 39
+            "text": "Claude",
+            "startFrame": 35,
+            "endFrame": 46
           },
           {
-            "text": "ratus",
-            "startFrame": 39,
-            "endFrame": 48
+            "text": "Code",
+            "startFrame": 46,
+            "endFrame": 59
           }
         ],
         "start": 0.15,
-        "end": 0.799,
+        "end": 0.99,
         "startFrame": 9,
-        "endFrame": 48
+        "endFrame": 59
       },
       {
         "words": [
           {
-            "text": "sembilan",
-            "startFrame": 48,
-            "endFrame": 60
+            "text": "kamu",
+            "startFrame": 59,
+            "endFrame": 74
           },
           {
-            "text": "puluh",
-            "startFrame": 60,
-            "endFrame": 92
-          },
-          {
-            "text": "ribu",
-            "startFrame": 92,
-            "endFrame": 152
+            "text": "naik?",
+            "startFrame": 74,
+            "endFrame": 100
           }
         ],
-        "start": 0.799,
-        "end": 2.53,
-        "startFrame": 48,
-        "endFrame": 152
+        "start": 0.99,
+        "end": 1.67,
+        "startFrame": 59,
+        "endFrame": 100
       },
       {
         "words": [
           {
-            "text": "stars.",
-            "startFrame": 152,
-            "endFrame": 202
+            "text": "Bukan",
+            "startFrame": 100,
+            "endFrame": 111
+          },
+          {
+            "text": "karena",
+            "startFrame": 111,
+            "endFrame": 123
           }
         ],
-        "start": 2.53,
-        "end": 3.37,
-        "startFrame": 152,
-        "endFrame": 202
+        "start": 1.67,
+        "end": 2.05,
+        "startFrame": 100,
+        "endFrame": 123
       },
       {
         "words": [
           {
-            "text": "Hermes",
-            "startFrame": 202,
-            "endFrame": 232
+            "text": "modelnya",
+            "startFrame": 123,
+            "endFrame": 145
           },
           {
-            "text": "dua",
-            "startFrame": 232,
-            "endFrame": 239
+            "text": "mahal,",
+            "startFrame": 145,
+            "endFrame": 188
           },
           {
-            "text": "ratus",
-            "startFrame": 239,
+            "text": "tapi",
+            "startFrame": 188,
+            "endFrame": 211
+          }
+        ],
+        "start": 2.05,
+        "end": 3.51,
+        "startFrame": 123,
+        "endFrame": 211
+      },
+      {
+        "words": [
+          {
+            "text": "karena",
+            "startFrame": 211,
+            "endFrame": 223
+          },
+          {
+            "text": "agent",
+            "startFrame": 223,
+            "endFrame": 241
+          },
+          {
+            "text": "kamu",
+            "startFrame": 241,
             "endFrame": 251
           }
         ],
-        "start": 3.37,
-        "end": 4.181,
-        "startFrame": 202,
+        "start": 3.51,
+        "end": 4.19,
+        "startFrame": 211,
         "endFrame": 251
       },
       {
         "words": [
           {
-            "text": "enam",
+            "text": "baca",
             "startFrame": 251,
-            "endFrame": 260
+            "endFrame": 267
           },
           {
-            "text": "puluh",
-            "startFrame": 260,
-            "endFrame": 272
+            "text": "dan",
+            "startFrame": 267,
+            "endFrame": 277
           },
           {
-            "text": "ribu.",
-            "startFrame": 272,
-            "endFrame": 335
+            "text": "tulis",
+            "startFrame": 277,
+            "endFrame": 292
           }
         ],
-        "start": 4.181,
-        "end": 5.59,
+        "start": 4.19,
+        "end": 4.87,
         "startFrame": 251,
-        "endFrame": 335
+        "endFrame": 292
       },
       {
         "words": [
           {
-            "text": "Tapi",
-            "startFrame": 335,
-            "endFrame": 347
+            "text": "terlalu",
+            "startFrame": 292,
+            "endFrame": 313
           },
           {
-            "text": "yang",
-            "startFrame": 347,
-            "endFrame": 353
-          },
-          {
-            "text": "paling",
-            "startFrame": 353,
-            "endFrame": 363
+            "text": "banyak",
+            "startFrame": 313,
+            "endFrame": 326
           }
         ],
-        "start": 5.59,
-        "end": 6.05,
-        "startFrame": 335,
-        "endFrame": 363
+        "start": 4.87,
+        "end": 5.43,
+        "startFrame": 292,
+        "endFrame": 326
       },
       {
         "words": [
           {
-            "text": "cocok",
-            "startFrame": 363,
-            "endFrame": 385
-          },
-          {
-            "text": "buat",
-            "startFrame": 385,
-            "endFrame": 391
-          },
-          {
-            "text": "kamu",
-            "startFrame": 391,
-            "endFrame": 407
+            "text": "token.",
+            "startFrame": 326,
+            "endFrame": 373
           }
         ],
-        "start": 6.05,
-        "end": 6.79,
-        "startFrame": 363,
-        "endFrame": 407
+        "start": 5.43,
+        "end": 6.22,
+        "startFrame": 326,
+        "endFrame": 373
       },
       {
         "words": [
           {
-            "text": "belum",
-            "startFrame": 407,
-            "endFrame": 419
+            "text": "Setiap",
+            "startFrame": 373,
+            "endFrame": 402
           },
           {
-            "text": "tentu",
-            "startFrame": 419,
-            "endFrame": 441
-          },
-          {
-            "text": "yang",
-            "startFrame": 441,
-            "endFrame": 447
-          }
-        ],
-        "start": 6.79,
-        "end": 7.45,
-        "startFrame": 407,
-        "endFrame": 447
-      },
-      {
-        "words": [
-          {
-            "text": "paling",
-            "startFrame": 447,
-            "endFrame": 457
-          },
-          {
-            "text": "rame.",
-            "startFrame": 457,
-            "endFrame": 493
-          }
-        ],
-        "start": 7.45,
-        "end": 8.219,
-        "startFrame": 447,
-        "endFrame": 493
-      },
-      {
-        "words": [
-          {
-            "text": "Dua-duanya",
-            "startFrame": 493,
-            "endFrame": 512
+            "text": "turn,",
+            "startFrame": 402,
+            "endFrame": 421
           },
           {
             "text": "agent",
-            "startFrame": 512,
-            "endFrame": 546
+            "startFrame": 421,
+            "endFrame": 436
           }
         ],
-        "start": 8.219,
-        "end": 9.099,
-        "startFrame": 493,
-        "endFrame": 546
+        "start": 6.22,
+        "end": 7.26,
+        "startFrame": 373,
+        "endFrame": 436
       },
       {
         "words": [
           {
-            "text": "open-source.",
-            "startFrame": 546,
-            "endFrame": 604
+            "text": "mengirim",
+            "startFrame": 436,
+            "endFrame": 460
+          },
+          {
+            "text": "ulang",
+            "startFrame": 460,
+            "endFrame": 478
           }
         ],
-        "start": 9.099,
-        "end": 10.059,
-        "startFrame": 546,
-        "endFrame": 604
+        "start": 7.26,
+        "end": 7.96,
+        "startFrame": 436,
+        "endFrame": 478
       },
       {
         "words": [
           {
-            "text": "Beda",
-            "startFrame": 604,
-            "endFrame": 620
+            "text": "konteks.",
+            "startFrame": 478,
+            "endFrame": 515
+          }
+        ],
+        "start": 7.96,
+        "end": 8.58,
+        "startFrame": 478,
+        "endFrame": 515
+      },
+      {
+        "words": [
+          {
+            "text": "File",
+            "startFrame": 515,
+            "endFrame": 535
           },
           {
-            "text": "paling",
-            "startFrame": 620,
-            "endFrame": 631
+            "text": "dibaca",
+            "startFrame": 535,
+            "endFrame": 553
           },
           {
-            "text": "gede:",
-            "startFrame": 631,
+            "text": "utuh,",
+            "startFrame": 553,
+            "endFrame": 584
+          }
+        ],
+        "start": 8.58,
+        "end": 9.74,
+        "startFrame": 515,
+        "endFrame": 584
+      },
+      {
+        "words": [
+          {
+            "text": "output",
+            "startFrame": 584,
+            "endFrame": 601
+          },
+          {
+            "text": "terminal",
+            "startFrame": 601,
+            "endFrame": 619
+          }
+        ],
+        "start": 9.74,
+        "end": 10.32,
+        "startFrame": 584,
+        "endFrame": 619
+      },
+      {
+        "words": [
+          {
+            "text": "panjang,",
+            "startFrame": 619,
+            "endFrame": 643
+          },
+          {
+            "text": "dan",
+            "startFrame": 643,
             "endFrame": 650
           }
         ],
-        "start": 10.059,
-        "end": 10.839,
-        "startFrame": 604,
+        "start": 10.32,
+        "end": 10.84,
+        "startFrame": 619,
         "endFrame": 650
       },
       {
         "words": [
           {
-            "text": "OpenClaw",
+            "text": "percakapan",
             "startFrame": 650,
-            "endFrame": 686
+            "endFrame": 679
           },
           {
-            "text": "juara",
-            "startFrame": 686,
-            "endFrame": 712
+            "text": "lama",
+            "startFrame": 679,
+            "endFrame": 694
           },
           {
-            "text": "di",
-            "startFrame": 712,
-            "endFrame": 727
+            "text": "ikut",
+            "startFrame": 694,
+            "endFrame": 719
           }
         ],
-        "start": 10.839,
-        "end": 12.119,
+        "start": 10.84,
+        "end": 11.98,
         "startFrame": 650,
-        "endFrame": 727
+        "endFrame": 719
       },
       {
         "words": [
           {
-            "text": "ekosistem.",
-            "startFrame": 727,
-            "endFrame": 773
+            "text": "dihitung",
+            "startFrame": 719,
+            "endFrame": 737
           }
         ],
-        "start": 12.119,
-        "end": 12.879,
-        "startFrame": 727,
-        "endFrame": 773
+        "start": 11.98,
+        "end": 12.28,
+        "startFrame": 719,
+        "endFrame": 737
       },
       {
         "words": [
           {
-            "text": "Hermes",
-            "startFrame": 773,
-            "endFrame": 787
-          },
-          {
-            "text": "juara",
-            "startFrame": 787,
-            "endFrame": 799
-          },
-          {
-            "text": "di",
-            "startFrame": 799,
-            "endFrame": 805
+            "text": "berkali-kali.",
+            "startFrame": 737,
+            "endFrame": 792
           }
         ],
-        "start": 12.879,
-        "end": 13.419,
-        "startFrame": 773,
-        "endFrame": 805
+        "start": 12.28,
+        "end": 13.2,
+        "startFrame": 737,
+        "endFrame": 792
       },
       {
         "words": [
           {
-            "text": "cara",
-            "startFrame": 805,
-            "endFrame": 816
-          },
-          {
-            "text": "dia",
-            "startFrame": 816,
-            "endFrame": 824
-          },
-          {
-            "text": "belajar.",
-            "startFrame": 824,
-            "endFrame": 869
-          }
-        ],
-        "start": 13.419,
-        "end": 14.486,
-        "startFrame": 805,
-        "endFrame": 869
-      },
-      {
-        "words": [
-          {
-            "text": "OpenClaw",
-            "startFrame": 869,
-            "endFrame": 902
-          },
-          {
-            "text": "punya",
-            "startFrame": 902,
-            "endFrame": 924
-          }
-        ],
-        "start": 14.486,
-        "end": 15.406,
-        "startFrame": 869,
-        "endFrame": 924
-      },
-      {
-        "words": [
-          {
-            "text": "puluhan",
-            "startFrame": 924,
-            "endFrame": 947
-          },
-          {
-            "text": "channel",
-            "startFrame": 947,
-            "endFrame": 965
-          },
-          {
-            "text": "chat",
-            "startFrame": 965,
-            "endFrame": 983
-          }
-        ],
-        "start": 15.406,
-        "end": 16.386,
-        "startFrame": 924,
-        "endFrame": 983
-      },
-      {
-        "words": [
-          {
-            "text": "dan",
-            "startFrame": 983,
-            "endFrame": 999
-          },
-          {
-            "text": "ribuan",
-            "startFrame": 999,
-            "endFrame": 1031
-          },
-          {
-            "text": "skill.",
-            "startFrame": 1031,
-            "endFrame": 1059
-          }
-        ],
-        "start": 16.386,
-        "end": 17.646,
-        "startFrame": 983,
-        "endFrame": 1059
-      },
-      {
-        "words": [
-          {
-            "text": "Hermes",
-            "startFrame": 1059,
-            "endFrame": 1086
-          },
-          {
-            "text": "punya",
-            "startFrame": 1086,
-            "endFrame": 1100
-          },
-          {
-            "text": "memori,",
-            "startFrame": 1100,
-            "endFrame": 1124
-          }
-        ],
-        "start": 17.646,
-        "end": 18.726,
-        "startFrame": 1059,
-        "endFrame": 1124
-      },
-      {
-        "words": [
-          {
-            "text": "dan",
-            "startFrame": 1124,
-            "endFrame": 1143
-          },
-          {
-            "text": "bisa",
-            "startFrame": 1143,
-            "endFrame": 1154
-          },
-          {
-            "text": "bikin",
-            "startFrame": 1154,
-            "endFrame": 1172
-          }
-        ],
-        "start": 18.726,
-        "end": 19.526,
-        "startFrame": 1124,
-        "endFrame": 1172
-      },
-      {
-        "words": [
-          {
-            "text": "skill",
-            "startFrame": 1172,
-            "endFrame": 1182
-          },
-          {
-            "text": "sendiri",
-            "startFrame": 1182,
-            "endFrame": 1202
-          },
-          {
-            "text": "dari",
-            "startFrame": 1202,
-            "endFrame": 1214
-          }
-        ],
-        "start": 19.526,
-        "end": 20.226,
-        "startFrame": 1172,
-        "endFrame": 1214
-      },
-      {
-        "words": [
-          {
-            "text": "tugas",
-            "startFrame": 1214,
-            "endFrame": 1246
+            "text": "Jadi",
+            "startFrame": 792,
+            "endFrame": 803
           },
           {
             "text": "yang",
-            "startFrame": 1246,
-            "endFrame": 1259
+            "startFrame": 803,
+            "endFrame": 809
           },
           {
-            "text": "dia",
-            "startFrame": 1259,
+            "text": "bikin",
+            "startFrame": 809,
+            "endFrame": 820
+          }
+        ],
+        "start": 13.2,
+        "end": 13.66,
+        "startFrame": 792,
+        "endFrame": 820
+      },
+      {
+        "words": [
+          {
+            "text": "mahal",
+            "startFrame": 820,
+            "endFrame": 833
+          },
+          {
+            "text": "bukan",
+            "startFrame": 833,
+            "endFrame": 842
+          },
+          {
+            "text": "satu",
+            "startFrame": 842,
+            "endFrame": 859
+          }
+        ],
+        "start": 13.66,
+        "end": 14.32,
+        "startFrame": 820,
+        "endFrame": 859
+      },
+      {
+        "words": [
+          {
+            "text": "jawaban,",
+            "startFrame": 859,
+            "endFrame": 900
+          },
+          {
+            "text": "tapi",
+            "startFrame": 900,
+            "endFrame": 908
+          }
+        ],
+        "start": 14.32,
+        "end": 15.14,
+        "startFrame": 859,
+        "endFrame": 908
+      },
+      {
+        "words": [
+          {
+            "text": "akumulasi",
+            "startFrame": 908,
+            "endFrame": 937
+          },
+          {
+            "text": "semua",
+            "startFrame": 937,
+            "endFrame": 950
+          }
+        ],
+        "start": 15.14,
+        "end": 15.84,
+        "startFrame": 908,
+        "endFrame": 950
+      },
+      {
+        "words": [
+          {
+            "text": "turn.",
+            "startFrame": 950,
+            "endFrame": 981
+          }
+        ],
+        "start": 15.84,
+        "end": 16.351,
+        "startFrame": 950,
+        "endFrame": 981
+      },
+      {
+        "words": [
+          {
+            "text": "Tiga",
+            "startFrame": 981,
+            "endFrame": 1003
+          },
+          {
+            "text": "repo",
+            "startFrame": 1003,
+            "endFrame": 1016
+          },
+          {
+            "text": "buat",
+            "startFrame": 1016,
+            "endFrame": 1028
+          }
+        ],
+        "start": 16.351,
+        "end": 17.131,
+        "startFrame": 981,
+        "endFrame": 1028
+      },
+      {
+        "words": [
+          {
+            "text": "mulai.",
+            "startFrame": 1028,
+            "endFrame": 1051
+          }
+        ],
+        "start": 17.131,
+        "end": 17.511,
+        "startFrame": 1028,
+        "endFrame": 1051
+      },
+      {
+        "words": [
+          {
+            "text": "ccusage",
+            "startFrame": 1051,
+            "endFrame": 1076
+          },
+          {
+            "text": "nunjukin",
+            "startFrame": 1076,
+            "endFrame": 1105
+          }
+        ],
+        "start": 17.511,
+        "end": 18.411,
+        "startFrame": 1051,
+        "endFrame": 1105
+      },
+      {
+        "words": [
+          {
+            "text": "token",
+            "startFrame": 1105,
+            "endFrame": 1117
+          },
+          {
+            "text": "kamu",
+            "startFrame": 1117,
+            "endFrame": 1131
+          },
+          {
+            "text": "pergi",
+            "startFrame": 1131,
+            "endFrame": 1143
+          }
+        ],
+        "start": 18.411,
+        "end": 19.051,
+        "startFrame": 1105,
+        "endFrame": 1143
+      },
+      {
+        "words": [
+          {
+            "text": "ke",
+            "startFrame": 1143,
+            "endFrame": 1151
+          },
+          {
+            "text": "mana.",
+            "startFrame": 1151,
+            "endFrame": 1166
+          }
+        ],
+        "start": 19.051,
+        "end": 19.429,
+        "startFrame": 1143,
+        "endFrame": 1166
+      },
+      {
+        "words": [
+          {
+            "text": "Caveman",
+            "startFrame": 1166,
+            "endFrame": 1192
+          },
+          {
+            "text": "memangkas",
+            "startFrame": 1192,
+            "endFrame": 1217
+          }
+        ],
+        "start": 19.429,
+        "end": 20.291,
+        "startFrame": 1166,
+        "endFrame": 1217
+      },
+      {
+        "words": [
+          {
+            "text": "jawaban",
+            "startFrame": 1217,
+            "endFrame": 1241
+          },
+          {
+            "text": "dan",
+            "startFrame": 1241,
+            "endFrame": 1251
+          },
+          {
+            "text": "output,",
+            "startFrame": 1251,
             "endFrame": 1270
           }
         ],
-        "start": 20.226,
-        "end": 21.166,
-        "startFrame": 1214,
+        "start": 20.291,
+        "end": 21.171,
+        "startFrame": 1217,
         "endFrame": 1270
       },
       {
         "words": [
           {
-            "text": "selesaikan.",
+            "text": "klaimnya",
             "startFrame": 1270,
-            "endFrame": 1316
+            "endFrame": 1300
+          },
+          {
+            "text": "sesi",
+            "startFrame": 1300,
+            "endFrame": 1315
+          },
+          {
+            "text": "jadi",
+            "startFrame": 1315,
+            "endFrame": 1323
           }
         ],
-        "start": 21.166,
-        "end": 21.933,
+        "start": 21.171,
+        "end": 22.051,
         "startFrame": 1270,
-        "endFrame": 1316
+        "endFrame": 1323
+      },
+      {
+        "words": [
+          {
+            "text": "empat",
+            "startFrame": 1323,
+            "endFrame": 1340
+          },
+          {
+            "text": "puluh",
+            "startFrame": 1340,
+            "endFrame": 1357
+          },
+          {
+            "text": "dua",
+            "startFrame": 1357,
+            "endFrame": 1367
+          }
+        ],
+        "start": 22.051,
+        "end": 22.79,
+        "startFrame": 1323,
+        "endFrame": 1367
+      },
+      {
+        "words": [
+          {
+            "text": "persen",
+            "startFrame": 1367,
+            "endFrame": 1388
+          },
+          {
+            "text": "lebih",
+            "startFrame": 1388,
+            "endFrame": 1400
+          },
+          {
+            "text": "murah.",
+            "startFrame": 1400,
+            "endFrame": 1426
+          }
+        ],
+        "start": 22.79,
+        "end": 23.771,
+        "startFrame": 1367,
+        "endFrame": 1426
+      },
+      {
+        "words": [
+          {
+            "text": "Context7",
+            "startFrame": 1426,
+            "endFrame": 1463
+          },
+          {
+            "text": "nyuntik",
+            "startFrame": 1463,
+            "endFrame": 1485
+          }
+        ],
+        "start": 23.771,
+        "end": 24.751,
+        "startFrame": 1426,
+        "endFrame": 1485
+      },
+      {
+        "words": [
+          {
+            "text": "dokumentasi",
+            "startFrame": 1485,
+            "endFrame": 1519
+          },
+          {
+            "text": "terbaru,",
+            "startFrame": 1519,
+            "endFrame": 1547
+          }
+        ],
+        "start": 24.751,
+        "end": 25.791,
+        "startFrame": 1485,
+        "endFrame": 1547
+      },
+      {
+        "words": [
+          {
+            "text": "biar",
+            "startFrame": 1547,
+            "endFrame": 1567
+          },
+          {
+            "text": "agent",
+            "startFrame": 1567,
+            "endFrame": 1591
+          },
+          {
+            "text": "nggak",
+            "startFrame": 1591,
+            "endFrame": 1603
+          }
+        ],
+        "start": 25.791,
+        "end": 26.721,
+        "startFrame": 1547,
+        "endFrame": 1603
+      },
+      {
+        "words": [
+          {
+            "text": "nebak.",
+            "startFrame": 1603,
+            "endFrame": 1633
+          }
+        ],
+        "start": 26.721,
+        "end": 27.21,
+        "startFrame": 1603,
+        "endFrame": 1633
       },
       {
         "words": [
           {
             "text": "Tapi",
-            "startFrame": 1316,
-            "endFrame": 1335
+            "startFrame": 1633,
+            "endFrame": 1647
           },
           {
-            "text": "ada",
-            "startFrame": 1335,
-            "endFrame": 1346
+            "text": "jangan",
+            "startFrame": 1647,
+            "endFrame": 1659
           },
           {
-            "text": "trade-off.",
-            "startFrame": 1346,
-            "endFrame": 1357
+            "text": "potong",
+            "startFrame": 1659,
+            "endFrame": 1681
           }
         ],
-        "start": 21.933,
-        "end": 22.613,
-        "startFrame": 1316,
-        "endFrame": 1357
+        "start": 27.21,
+        "end": 28.01,
+        "startFrame": 1633,
+        "endFrame": 1681
       },
       {
         "words": [
           {
-            "text": "OpenClaw",
-            "startFrame": 1357,
-            "endFrame": 1411
-          },
-          {
-            "text": "default-nya",
-            "startFrame": 1411,
-            "endFrame": 1458
+            "text": "semuanya.",
+            "startFrame": 1681,
+            "endFrame": 1714
           }
         ],
-        "start": 22.613,
-        "end": 24.293,
-        "startFrame": 1357,
-        "endFrame": 1458
+        "start": 28.01,
+        "end": 28.57,
+        "startFrame": 1681,
+        "endFrame": 1714
       },
       {
         "words": [
           {
-            "text": "kasih",
-            "startFrame": 1458,
-            "endFrame": 1470
+            "text": "Output",
+            "startFrame": 1714,
+            "endFrame": 1744
           },
           {
-            "text": "akses",
-            "startFrame": 1470,
-            "endFrame": 1503
+            "text": "test,",
+            "startFrame": 1744,
+            "endFrame": 1762
           },
           {
-            "text": "host",
-            "startFrame": 1503,
-            "endFrame": 1513
+            "text": "error,",
+            "startFrame": 1762,
+            "endFrame": 1785
           }
         ],
-        "start": 24.293,
-        "end": 25.213,
-        "startFrame": 1458,
-        "endFrame": 1513
+        "start": 28.57,
+        "end": 29.75,
+        "startFrame": 1714,
+        "endFrame": 1785
       },
       {
         "words": [
-          {
-            "text": "penuh",
-            "startFrame": 1513,
-            "endFrame": 1543
-          },
-          {
-            "text": "kalau",
-            "startFrame": 1543,
-            "endFrame": 1551
-          },
-          {
-            "text": "sandbox",
-            "startFrame": 1551,
-            "endFrame": 1574
-          }
-        ],
-        "start": 25.213,
-        "end": 26.233,
-        "startFrame": 1513,
-        "endFrame": 1574
-      },
-      {
-        "words": [
-          {
-            "text": "nggak",
-            "startFrame": 1574,
-            "endFrame": 1591
-          },
-          {
-            "text": "dinyalain.",
-            "startFrame": 1591,
-            "endFrame": 1656
-          }
-        ],
-        "start": 26.233,
-        "end": 27.593,
-        "startFrame": 1574,
-        "endFrame": 1656
-      },
-      {
-        "words": [
-          {
-            "text": "Hermes",
-            "startFrame": 1656,
-            "endFrame": 1682
-          },
-          {
-            "text": "lebih",
-            "startFrame": 1682,
-            "endFrame": 1694
-          },
-          {
-            "text": "ketat:",
-            "startFrame": 1694,
-            "endFrame": 1711
-          }
-        ],
-        "start": 27.593,
-        "end": 28.513,
-        "startFrame": 1656,
-        "endFrame": 1711
-      },
-      {
-        "words": [
-          {
-            "text": "approval",
-            "startFrame": 1711,
-            "endFrame": 1734
-          },
-          {
-            "text": "manual,",
-            "startFrame": 1734,
-            "endFrame": 1760
-          }
-        ],
-        "start": 28.513,
-        "end": 29.333,
-        "startFrame": 1711,
-        "endFrame": 1760
-      },
-      {
-        "words": [
-          {
-            "text": "allowlist,",
-            "startFrame": 1760,
-            "endFrame": 1810
-          },
           {
             "text": "dan",
-            "startFrame": 1810,
-            "endFrame": 1815
-          }
-        ],
-        "start": 29.333,
-        "end": 30.253,
-        "startFrame": 1760,
-        "endFrame": 1815
-      },
-      {
-        "words": [
-          {
-            "text": "backend",
-            "startFrame": 1815,
-            "endFrame": 1830
+            "startFrame": 1785,
+            "endFrame": 1802
           },
           {
-            "text": "container.",
-            "startFrame": 1830,
-            "endFrame": 1873
-          }
-        ],
-        "start": 30.253,
-        "end": 31.218,
-        "startFrame": 1815,
-        "endFrame": 1873
-      },
-      {
-        "words": [
-          {
-            "text": "Jadi:",
-            "startFrame": 1873,
-            "endFrame": 1892
+            "text": "diff",
+            "startFrame": 1802,
+            "endFrame": 1812
           },
           {
-            "text": "butuh",
-            "startFrame": 1892,
-            "endFrame": 1915
+            "text": "tetap",
+            "startFrame": 1812,
+            "endFrame": 1826
           }
         ],
-        "start": 31.218,
-        "end": 31.918,
-        "startFrame": 1873,
-        "endFrame": 1915
+        "start": 29.75,
+        "end": 30.429,
+        "startFrame": 1785,
+        "endFrame": 1826
       },
       {
         "words": [
           {
-            "text": "integrasi",
-            "startFrame": 1915,
-            "endFrame": 1950
+            "text": "wajib",
+            "startFrame": 1826,
+            "endFrame": 1839
           },
           {
-            "text": "chat",
-            "startFrame": 1950,
-            "endFrame": 1964
+            "text": "dibaca.",
+            "startFrame": 1839,
+            "endFrame": 1881
           }
         ],
-        "start": 31.918,
-        "end": 32.738,
-        "startFrame": 1915,
-        "endFrame": 1964
+        "start": 30.429,
+        "end": 31.35,
+        "startFrame": 1826,
+        "endFrame": 1881
       },
       {
         "words": [
           {
-            "text": "terbanyak?",
-            "startFrame": 1964,
-            "endFrame": 1989
-          }
-        ],
-        "start": 32.738,
-        "end": 33.158,
-        "startFrame": 1964,
-        "endFrame": 1989
-      },
-      {
-        "words": [
-          {
-            "text": "OpenClaw.",
-            "startFrame": 1989,
-            "endFrame": 2039
-          }
-        ],
-        "start": 33.158,
-        "end": 33.978,
-        "startFrame": 1989,
-        "endFrame": 2039
-      },
-      {
-        "words": [
-          {
-            "text": "Punya",
-            "startFrame": 2039,
-            "endFrame": 2073
+            "text": "Yang",
+            "startFrame": 1881,
+            "endFrame": 1891
           },
           {
-            "text": "workflow",
-            "startFrame": 2073,
-            "endFrame": 2094
+            "text": "aman",
+            "startFrame": 1891,
+            "endFrame": 1906
+          },
+          {
+            "text": "dihemat:",
+            "startFrame": 1906,
+            "endFrame": 1933
           }
         ],
-        "start": 33.978,
-        "end": 34.898,
-        "startFrame": 2039,
-        "endFrame": 2094
+        "start": 31.35,
+        "end": 32.22,
+        "startFrame": 1881,
+        "endFrame": 1933
       },
       {
         "words": [
           {
-            "text": "berulang",
-            "startFrame": 2094,
-            "endFrame": 2127
+            "text": "verbose",
+            "startFrame": 1933,
+            "endFrame": 1960
           },
           {
-            "text": "dan",
-            "startFrame": 2127,
-            "endFrame": 2139
+            "text": "log,",
+            "startFrame": 1960,
+            "endFrame": 1988
           },
           {
-            "text": "mau",
-            "startFrame": 2139,
-            "endFrame": 2149
+            "text": "file",
+            "startFrame": 1988,
+            "endFrame": 2003
           }
         ],
-        "start": 34.898,
-        "end": 35.818,
-        "startFrame": 2094,
-        "endFrame": 2149
+        "start": 32.22,
+        "end": 33.39,
+        "startFrame": 1933,
+        "endFrame": 2003
       },
       {
         "words": [
-          {
-            "text": "agent",
-            "startFrame": 2149,
-            "endFrame": 2168
-          },
           {
             "text": "yang",
-            "startFrame": 2168,
-            "endFrame": 2174
+            "startFrame": 2003,
+            "endFrame": 2013
           },
           {
-            "text": "makin",
-            "startFrame": 2174,
-            "endFrame": 2189
+            "text": "nggak",
+            "startFrame": 2013,
+            "endFrame": 2018
+          },
+          {
+            "text": "relevan,",
+            "startFrame": 2018,
+            "endFrame": 2044
           }
         ],
-        "start": 35.818,
-        "end": 36.478,
-        "startFrame": 2149,
-        "endFrame": 2189
+        "start": 33.39,
+        "end": 34.07,
+        "startFrame": 2003,
+        "endFrame": 2044
       },
       {
         "words": [
           {
-            "text": "pinter?",
-            "startFrame": 2189,
-            "endFrame": 2213
+            "text": "dan",
+            "startFrame": 2044,
+            "endFrame": 2055
+          },
+          {
+            "text": "penjelasan",
+            "startFrame": 2055,
+            "endFrame": 2079
           }
         ],
-        "start": 36.478,
-        "end": 36.878,
-        "startFrame": 2189,
-        "endFrame": 2213
+        "start": 34.07,
+        "end": 34.65,
+        "startFrame": 2044,
+        "endFrame": 2079
       },
       {
         "words": [
           {
-            "text": "Hermes.",
-            "startFrame": 2213,
-            "endFrame": 2256
+            "text": "panjang.",
+            "startFrame": 2079,
+            "endFrame": 2110
           }
         ],
-        "start": 36.878,
-        "end": 37.592,
-        "startFrame": 2213,
-        "endFrame": 2256
+        "start": 34.65,
+        "end": 35.17,
+        "startFrame": 2079,
+        "endFrame": 2110
       },
       {
         "words": [
           {
-            "text": "Jangan",
-            "startFrame": 2256,
-            "endFrame": 2281
+            "text": "Hemat",
+            "startFrame": 2110,
+            "endFrame": 2131
           },
           {
-            "text": "pilih",
-            "startFrame": 2281,
-            "endFrame": 2300
+            "text": "token",
+            "startFrame": 2131,
+            "endFrame": 2145
           },
           {
-            "text": "karena",
-            "startFrame": 2300,
+            "text": "jangan",
+            "startFrame": 2145,
+            "endFrame": 2161
+          }
+        ],
+        "start": 35.17,
+        "end": 36.01,
+        "startFrame": 2110,
+        "endFrame": 2161
+      },
+      {
+        "words": [
+          {
+            "text": "sampai",
+            "startFrame": 2161,
+            "endFrame": 2182
+          },
+          {
+            "text": "menghilangkan",
+            "startFrame": 2182,
+            "endFrame": 2215
+          }
+        ],
+        "start": 36.01,
+        "end": 36.91,
+        "startFrame": 2161,
+        "endFrame": 2215
+      },
+      {
+        "words": [
+          {
+            "text": "verifikasi.",
+            "startFrame": 2215,
+            "endFrame": 2264
+          }
+        ],
+        "start": 36.91,
+        "end": 37.738,
+        "startFrame": 2215,
+        "endFrame": 2264
+      },
+      {
+        "words": [
+          {
+            "text": "Mulai",
+            "startFrame": 2264,
+            "endFrame": 2283
+          },
+          {
+            "text": "dari",
+            "startFrame": 2283,
+            "endFrame": 2292
+          },
+          {
+            "text": "satu",
+            "startFrame": 2292,
             "endFrame": 2305
           }
         ],
-        "start": 37.592,
-        "end": 38.412,
-        "startFrame": 2256,
+        "start": 37.738,
+        "end": 38.418,
+        "startFrame": 2264,
         "endFrame": 2305
       },
       {
         "words": [
           {
-            "text": "stars.",
+            "text": "repo,",
             "startFrame": 2305,
-            "endFrame": 2352
+            "endFrame": 2341
+          },
+          {
+            "text": "ukur",
+            "startFrame": 2341,
+            "endFrame": 2359
+          },
+          {
+            "text": "seminggu,",
+            "startFrame": 2359,
+            "endFrame": 2383
           }
         ],
-        "start": 38.412,
-        "end": 39.192,
+        "start": 38.418,
+        "end": 39.718,
         "startFrame": 2305,
-        "endFrame": 2352
+        "endFrame": 2383
       },
       {
         "words": [
           {
-            "text": "Pilih",
-            "startFrame": 2352,
-            "endFrame": 2366
+            "text": "baru",
+            "startFrame": 2383,
+            "endFrame": 2394
           },
           {
-            "text": "karena",
-            "startFrame": 2366,
-            "endFrame": 2373
+            "text": "tambah.",
+            "startFrame": 2394,
+            "endFrame": 2437
           }
         ],
-        "start": 39.192,
-        "end": 39.552,
-        "startFrame": 2352,
-        "endFrame": 2373
+        "start": 39.718,
+        "end": 40.618,
+        "startFrame": 2383,
+        "endFrame": 2437
       },
       {
         "words": [
           {
-            "text": "workflow.",
-            "startFrame": 2373,
-            "endFrame": 2416
-          }
-        ],
-        "start": 39.552,
-        "end": 40.272,
-        "startFrame": 2373,
-        "endFrame": 2416
-      },
-      {
-        "words": [
-          {
-            "text": "Mau",
-            "startFrame": 2416,
-            "endFrame": 2452
+            "text": "Simpan",
+            "startFrame": 2437,
+            "endFrame": 2457
           },
           {
-            "text": "aku",
-            "startFrame": 2452,
-            "endFrame": 2463
+            "text": "video",
+            "startFrame": 2457,
+            "endFrame": 2471
           },
           {
-            "text": "bedah",
-            "startFrame": 2463,
-            "endFrame": 2480
+            "text": "ini,",
+            "startFrame": 2471,
+            "endFrame": 2484
           }
         ],
-        "start": 40.272,
-        "end": 41.332,
-        "startFrame": 2416,
-        "endFrame": 2480
+        "start": 40.618,
+        "end": 41.398,
+        "startFrame": 2437,
+        "endFrame": 2484
       },
       {
         "words": [
-          {
-            "text": "keamanan",
-            "startFrame": 2480,
-            "endFrame": 2506
-          },
-          {
-            "text": "OpenClaw",
-            "startFrame": 2506,
-            "endFrame": 2530
-          }
-        ],
-        "start": 41.332,
-        "end": 42.172,
-        "startFrame": 2480,
-        "endFrame": 2530
-      },
-      {
-        "words": [
-          {
-            "text": "berikutnya?",
-            "startFrame": 2530,
-            "endFrame": 2557
-          }
-        ],
-        "start": 42.172,
-        "end": 42.612,
-        "startFrame": 2530,
-        "endFrame": 2557
-      },
-      {
-        "words": [
-          {
-            "text": "EXELYN.",
-            "startFrame": 2557,
-            "endFrame": 2612
-          }
-        ],
-        "start": 42.612,
-        "end": 43.532,
-        "startFrame": 2557,
-        "endFrame": 2612
-      },
-      {
-        "words": [
-          {
-            "text": "AI",
-            "startFrame": 2612,
-            "endFrame": 2635
-          },
           {
             "text": "dan",
-            "startFrame": 2635,
-            "endFrame": 2649
+            "startFrame": 2484,
+            "endFrame": 2502
           },
           {
-            "text": "coding,",
-            "startFrame": 2649,
-            "endFrame": 2667
+            "text": "follow",
+            "startFrame": 2502,
+            "endFrame": 2514
+          },
+          {
+            "text": "Exelyn",
+            "startFrame": 2514,
+            "endFrame": 2532
           }
         ],
-        "start": 43.532,
-        "end": 44.452,
-        "startFrame": 2612,
-        "endFrame": 2667
+        "start": 41.398,
+        "end": 42.198,
+        "startFrame": 2484,
+        "endFrame": 2532
       },
       {
         "words": [
           {
-            "text": "dibuat",
-            "startFrame": 2667,
-            "endFrame": 2701
+            "text": "buat",
+            "startFrame": 2532,
+            "endFrame": 2543
           },
           {
-            "text": "simpel.",
-            "startFrame": 2701,
-            "endFrame": 2772
+            "text": "trik",
+            "startFrame": 2543,
+            "endFrame": 2552
+          },
+          {
+            "text": "AI",
+            "startFrame": 2552,
+            "endFrame": 2565
           }
         ],
-        "start": 44.452,
-        "end": 46.2,
-        "startFrame": 2667,
-        "endFrame": 2772
+        "start": 42.198,
+        "end": 42.758,
+        "startFrame": 2532,
+        "endFrame": 2565
+      },
+      {
+        "words": [
+          {
+            "text": "dan",
+            "startFrame": 2565,
+            "endFrame": 2579
+          },
+          {
+            "text": "coding",
+            "startFrame": 2579,
+            "endFrame": 2593
+          }
+        ],
+        "start": 42.758,
+        "end": 43.218,
+        "startFrame": 2565,
+        "endFrame": 2593
+      },
+      {
+        "words": [
+          {
+            "text": "berikutnya.",
+            "startFrame": 2593,
+            "endFrame": 2665
+          }
+        ],
+        "start": 43.218,
+        "end": 44.424,
+        "startFrame": 2593,
+        "endFrame": 2665
       }
     ]
   },
   "scenes": [
     {
-      "id": "versus_hook",
-      "component": "VersusHook",
+      "id": "hook",
+      "component": "CostHook",
       "startFrame": 9,
-      "endFrame": 493,
+      "endFrame": 373,
       "cues": {
-        "openclaw": {
-          "startFrame": 9,
-          "endFrame": 202
-        },
-        "hermes": {
-          "startFrame": 202,
-          "endFrame": 407
-        },
-        "answer": {
-          "startFrame": 407,
-          "endFrame": 493
+        "reveal": {
+          "startFrame": 292,
+          "endFrame": 373
         }
       },
       "props": {
-        "kicker": "OPENCLAW vs HERMES AGENT",
-        "titleTop": "STARS",
-        "titleMid": "BUKAN",
-        "titleBottom": "JAWABAN",
-        "leftName": "OPENCLAW",
-        "leftStars": "390K",
-        "leftLabel": "EKOSISTEM",
-        "rightName": "HERMES",
-        "rightStars": "260K",
-        "rightLabel": "BELAJAR",
-        "badge": "OPEN-SOURCE • SELF-HOSTED • 2026"
+        "kicker": "BIAYA CODING AGENT",
+        "headlineTop": "TAGIHAN",
+        "headlineBottom": "BISA TURUN",
+        "beforeLabel": "SEBELUM",
+        "beforeValue": "100%",
+        "afterLabel": "SESUDAH",
+        "afterValue": "57%",
+        "cutLabel": "43% LEBIH MURAH",
+        "badge": "KLAIM CAVEMAN • 32 TUGAS CODING & OPS"
       }
     },
     {
-      "id": "versus_position",
-      "component": "VersusPosition",
-      "startFrame": 493,
-      "endFrame": 869,
+      "id": "breakdown",
+      "component": "CostBreakdown",
+      "startFrame": 373,
+      "endFrame": 981,
       "cues": {
-        "split": {
-          "startFrame": 493,
+        "read": {
+          "startFrame": 515,
+          "endFrame": 584
+        },
+        "output": {
+          "startFrame": 584,
           "endFrame": 650
         },
-        "ecosystem": {
+        "repeat": {
           "startFrame": 650,
-          "endFrame": 773
+          "endFrame": 908
         },
-        "learn": {
-          "startFrame": 773,
-          "endFrame": 869
+        "formula": {
+          "startFrame": 908,
+          "endFrame": 981
         }
       },
       "props": {
-        "kicker": "BEDA PALING GEDE",
-        "title": "EKOSISTEM vs BELAJAR",
-        "subtitle": "Dua filosofi agent yang beda.",
-        "leftTitle": "OPENCLAW",
-        "leftSub": "LEBIH LUAS",
+        "kicker": "SUMBER BOROSNYA",
+        "title": "KONTEKS MEMBENGKAK",
+        "subtitle": "Biaya naik karena volume, bukan harga per token.",
+        "bars": [
+          {
+            "label": "BACA FILE UTUH",
+            "percent": 46,
+            "note": "seluruh file masuk konteks",
+            "cue": "read"
+          },
+          {
+            "label": "OUTPUT TERMINAL",
+            "percent": 33,
+            "note": "log panjang ikut terkirim",
+            "cue": "output"
+          },
+          {
+            "label": "KONTEKS DIULANG",
+            "percent": 21,
+            "note": "dikirim ulang tiap turn",
+            "cue": "repeat"
+          }
+        ],
+        "formulaLabel": "TOKEN MASUK + KELUAR",
+        "formulaValue": "JUMLAH TURN",
+        "footer": "Persentase ilustrasi, bukan benchmark resmi"
+      }
+    },
+    {
+      "id": "tools",
+      "component": "ToolsGrid",
+      "startFrame": 981,
+      "endFrame": 1633,
+      "cues": {
+        "ccusage": {
+          "startFrame": 1051,
+          "endFrame": 1166
+        },
+        "caveman": {
+          "startFrame": 1166,
+          "endFrame": 1426
+        },
+        "context7": {
+          "startFrame": 1426,
+          "endFrame": 1633
+        }
+      },
+      "props": {
+        "kicker": "3 REPO UNTUK MULAI",
+        "title": "HEMAT TOKEN",
+        "tools": [
+          {
+            "name": "ccusage",
+            "url": "github.com/ccusage/ccusage",
+            "tag": "TRACK COST",
+            "cue": "ccusage"
+          },
+          {
+            "name": "Caveman",
+            "url": "github.com/JuliusBrussee/caveman",
+            "tag": "TOKEN DIET",
+            "cue": "caveman"
+          },
+          {
+            "name": "Context7",
+            "url": "github.com/upstash/context7",
+            "tag": "DOCS",
+            "cue": "context7"
+          }
+        ],
+        "source": "Sumber: README resmi ccusage, Caveman & Context7"
+      }
+    },
+    {
+      "id": "guard",
+      "component": "CostGuard",
+      "startFrame": 1633,
+      "endFrame": 2264,
+      "cues": {
+        "must": {
+          "startFrame": 1714,
+          "endFrame": 1881
+        },
+        "safe": {
+          "startFrame": 1881,
+          "endFrame": 2110
+        },
+        "warn": {
+          "startFrame": 2110,
+          "endFrame": 2264
+        }
+      },
+      "props": {
+        "kicker": "BATASNYA",
+        "title": "HEMAT, BUKAN BUTA",
+        "subtitle": "Yang dipotong dan yang wajib tetap dibaca.",
+        "leftTitle": "WAJIB DIBACA",
+        "leftSub": "JANGAN DIPOTONG",
         "leftItems": [
-          "26+ CHANNEL CHAT",
-          "SKILL REGISTRY",
-          "INTEGRASI"
+          "OUTPUT TEST",
+          "ERROR & STACK TRACE",
+          "DIFF SEBELUM COMMIT"
         ],
-        "rightTitle": "HERMES",
-        "rightSub": "LEBIH PINTAR",
+        "rightTitle": "BOLEH DIPOTONG",
+        "rightSub": "AMAN",
         "rightItems": [
-          "PERSISTENT MEMORY",
-          "SELF-GENERATED SKILLS",
-          "WORKFLOW BERULANG"
-        ]
+          "VERBOSE LOG",
+          "FILE TIDAK RELEVAN",
+          "PENJELASAN PANJANG"
+        ],
+        "warning": "Hemat token jangan sampai menghilangkan verifikasi."
       }
     },
     {
-      "id": "versus_features",
-      "component": "VersusFeatures",
-      "startFrame": 869,
-      "endFrame": 1316,
+      "id": "outro",
+      "component": "OutroCTA",
+      "startFrame": 2264,
+      "endFrame": 2719,
       "cues": {
-        "channels": {
-          "startFrame": 924,
-          "endFrame": 999
+        "save": {
+          "startFrame": 2437,
+          "endFrame": 2502
         },
-        "skills": {
-          "startFrame": 999,
-          "endFrame": 1059
-        },
-        "memory": {
-          "startFrame": 1059,
-          "endFrame": 1154
-        },
-        "selfskill": {
-          "startFrame": 1154,
-          "endFrame": 1316
+        "follow": {
+          "startFrame": 2502,
+          "endFrame": 2719
         }
       },
       "props": {
-        "kicker": "FITUR",
-        "title": "BANYAK CHANNEL vs BISA BELAJAR",
-        "subtitle": "Yang satu luas. Yang satu tumbuh.",
-        "openclawTitle": "OPENCLAW",
-        "openclawSub": "CHANNEL + SKILL",
-        "channels": [
-          "WhatsApp",
-          "Telegram",
-          "Slack",
-          "Discord",
-          "iMessage",
-          "Signal",
-          "Teams",
-          "Matrix",
-          "Email",
-          "SMS"
-        ],
-        "hermesTitle": "HERMES",
-        "hermesSub": "TASK → SKILL",
-        "terminalTitle": "hermes — skill loop",
-        "terminalLines": [
-          "$ hermes",
-          "task complete",
-          "skill saved: weekly-ai-brief",
-          "memory updated"
-        ],
-        "badge": "SKILL BARU • TANPA NULIS ULANG"
-      }
-    },
-    {
-      "id": "versus_security",
-      "component": "VersusSecurity",
-      "startFrame": 1316,
-      "endFrame": 1873,
-      "cues": {
-        "tradeoff": {
-          "startFrame": 1316,
-          "endFrame": 1470
-        },
-        "host": {
-          "startFrame": 1470,
-          "endFrame": 1551
-        },
-        "sandbox": {
-          "startFrame": 1551,
-          "endFrame": 1656
-        },
-        "strict": {
-          "startFrame": 1656,
-          "endFrame": 1711
-        },
-        "approval": {
-          "startFrame": 1711,
-          "endFrame": 1873
-        }
-      },
-      "props": {
-        "kicker": "TRADE-OFF",
-        "title": "AKSES vs KONTROL",
-        "subtitle": "Default-nya beda. Cek sebelum kasih akses.",
-        "leftTitle": "OPENCLAW",
-        "leftSub": "DEFAULT: HOST ACCESS",
-        "leftItems": [
-          "sandbox: opt-in",
-          "skill registry: terbuka",
-          "setup: lebih berat"
-        ],
-        "rightTitle": "HERMES",
-        "rightSub": "DEFAULT: APPROVAL",
-        "rightItems": [
-          "manual approvals",
-          "allowlist",
-          "container backend"
-        ],
-        "warning": "Jangan kasih akses penuh sebelum paham risikonya."
-      }
-    },
-    {
-      "id": "versus_verdict",
-      "component": "VersusVerdict",
-      "startFrame": 1873,
-      "endFrame": 2256,
-      "cues": {
-        "chat": {
-          "startFrame": 1915,
-          "endFrame": 1989
-        },
-        "openclaw": {
-          "startFrame": 1989,
-          "endFrame": 2073
-        },
-        "workflow": {
-          "startFrame": 2073,
-          "endFrame": 2213
-        },
-        "hermes": {
-          "startFrame": 2213,
-          "endFrame": 2256
-        }
-      },
-      "props": {
-        "kicker": "VERDICT",
-        "title": "PILIH SESUAI WORKFLOW",
-        "subtitle": "Bukan sesuai jumlah stars.",
-        "leftTitle": "BUTUH BANYAK INTEGRASI?",
-        "leftPick": "OPENCLAW",
-        "leftItems": [
-          "WhatsApp / iMessage / Slack",
-          "ekosistem besar",
-          "siap tinkering"
-        ],
-        "rightTitle": "PUNYA WORKFLOW BERULANG?",
-        "rightPick": "HERMES",
-        "rightItems": [
-          "ingat konteks",
-          "bikin skill sendiri",
-          "lebih ketat"
-        ],
-        "footer": "STARS BUKAN JAWABAN"
-      }
-    },
-    {
-      "id": "versus_outro",
-      "component": "VersusOutro",
-      "startFrame": 2256,
-      "endFrame": 2826,
-      "cues": {
-        "stars": {
-          "startFrame": 2256,
-          "endFrame": 2352
-        },
-        "workflow": {
-          "startFrame": 2352,
-          "endFrame": 2416
-        },
-        "next": {
-          "startFrame": 2416,
-          "endFrame": 2557
-        },
-        "brand": {
-          "startFrame": 2557,
-          "endFrame": 2612
-        },
-        "tagline": {
-          "startFrame": 2612,
-          "endFrame": 2826
-        }
-      },
-      "props": {
-        "kicker": "NEXT",
-        "headlineTop": "MAU BEDAH",
-        "headlineBottom": "KEAMANAN OPENCLAW?",
-        "sub": "Komentar OPENCLAW.",
         "brand": "EXELYN",
         "tagline": "AI & CODING MADE SIMPLE",
-        "cta": "OPENCLAW"
+        "headline": "SIMPAN & FOLLOW EXELYN",
+        "saveLabel": "SIMPAN",
+        "followLabel": "FOLLOW",
+        "savedLabel": "TERSIMPAN",
+        "followingLabel": "DIIKUTI"
       }
     }
   ]
