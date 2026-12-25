@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Batch 25 Des 2026 — EXELYN Content Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #050506; --ink: #f4f4f5; --muted: rgba(244,244,245,.62); --dim: rgba(244,244,245,.34);
+    --line: rgba(255,255,255,.1); --glass: rgba(255,255,255,.035); --glow: #67e8f9;
+    --mono: "JetBrains Mono", ui-monospace, monospace; --body: Inter, system-ui, sans-serif;
+    --display: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(900px 600px at 82% -10%, rgba(103,232,249,.12), transparent 62%),
+      radial-gradient(700px 500px at 0% 100%, rgba(255,255,255,.05), transparent 60%);
+  }
+  .wrap { position: relative; max-width: 1240px; margin: 0 auto; padding: 64px 32px 96px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 14px; font-family: var(--mono); letter-spacing: .18em; text-transform: uppercase; font-size: 14px; color: var(--muted); }
+  .mark { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 10px; display: grid; place-items: center; color: var(--ink); background: var(--glass); }
+  .badge { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(103,232,249,.35); color: #bdf4ff; background: rgba(103,232,249,.08); }
+  h1 { font-family: var(--display); font-weight: 800; font-size: clamp(38px, 6vw, 68px); letter-spacing: -.035em; line-height: 1.02; margin: 48px 0 16px; }
+  h1 span { color: var(--muted); }
+  .lead { margin: 0 0 40px; max-width: 720px; font-size: 18px; line-height: 1.6; color: var(--muted); }
+  .meta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 48px; }
+  .chip { font-family: var(--mono); font-size: 13px; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line); color: var(--muted); background: var(--glass); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; }
+  .card { position: relative; display: block; text-decoration: none; color: inherit; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); transition: transform .25s ease, border-color .25s ease; }
+  .card:hover { transform: translateY(-4px); border-color: rgba(103,232,249,.4); }
+  .poster { position: relative; aspect-ratio: 9 / 13; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; background: radial-gradient(circle at 30% 8%, rgba(103,232,249,.16), transparent 55%), #08080a; }
+  .poster .num { font-family: var(--mono); font-size: 13px; color: var(--dim); letter-spacing: .16em; }
+  .poster .title { font-family: var(--display); font-weight: 800; font-size: 27px; line-height: 1.1; letter-spacing: -.02em; }
+  .poster .title small { display: block; font-weight: 600; font-size: 15px; color: var(--muted); margin-top: 8px; letter-spacing: 0; }
+  .poster .foot { display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--dim); }
+  .poster .play { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(103,232,249,.45); display: grid; place-items: center; color: var(--glow); background: rgba(103,232,249,.08); }
+  .card .body { padding: 18px 20px 20px; border-top: 1px solid var(--line); }
+  .card .body p { margin: 0 0 12px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+  .card .body .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .card .body .row span { font-family: var(--mono); font-size: 11px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); color: var(--dim); }
+  .guide { margin-top: 56px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 26px 28px; border: 1px solid var(--line); border-radius: 18px; background: var(--glass); }
+  .guide p { margin: 0; color: var(--muted); font-size: 15px; }
+  .guide a { font-family: var(--mono); font-size: 14px; color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(103,232,249,.5); padding-bottom: 3px; }
+  .foot { margin-top: 40px; font-family: var(--mono); font-size: 12px; color: var(--dim); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="mark">EX</span> EXELYN · content preview</div>
+    <div class="badge">Batch baru · 25 Des 2026</div>
+  </div>
+
+  <h1>Empat short, satu batch.<br /><span>Open source yang sedang naik.</span></h1>
+  <p class="lead">Semua preview berjalan di browser pada kanvas 1080×1920. Tekan spasi untuk pause, tombol replay untuk mengulang. Naskah narasi dan panduan upload ada di README tiap folder.</p>
+
+  <div class="meta">
+    <span class="chip">4 video · 9:16</span>
+    <span class="chip">total 2 m 12 s</span>
+    <span class="chip">tanpa audio · preview motion</span>
+    <span class="chip">style: dark glass mono</span>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="00_immich/index.html">
+      <div class="poster">
+        <span class="num">00 / 03</span>
+        <div class="title">Foto kamu nggak perlu nyewa cloud.<small>Immich · self-hosted photo</small></div>
+        <div class="foot"><span>32 detik</span><span class="play">▶</span></div>
+      </div>
+      <div class="body">
+        <p>Pengganti Google Photos yang jalan di server sendiri. Backup otomatis, cari wajah, satu Docker Compose.</p>
+        <div class="row"><span>123.9k ★</span><span>AGPL-3.0</span><span>self-host</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="01_noca/index.html">
+      <div class="poster">
+        <span class="num">01 / 03</span>
+        <div class="title">Satu terminal. Delapan desktop.<small>NVIDIA NOCA · computer use</small></div>
+        <div class="foot"><span>34 detik</span><span class="play">▶</span></div>
+      </div>
+      <div class="body">
+        <p>Agent AI menjalankan tugas di target machine terisolasi, dengan sandbox dan approval per tool.</p>
+        <div class="row"><span>12.4k ★</span><span>Apache-2.0</span><span>arXiv</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="02_uix/index.html">
+      <div class="poster">
+        <span class="num">02 / 03</span>
+        <div class="title">State yang sama, di dua device.<small>UIX · full-stack framework</small></div>
+        <div class="foot"><span>32 detik</span><span class="play">▶</span></div>
+      </div>
+      <div class="body">
+        <p>Framework Deno dengan state restorable dan shared, tanpa virtual DOM. Cocok untuk demo teknis.</p>
+        <div class="row"><span>MIT</span><span>Deno</span><span>DATEX</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="03_openhands/index.html">
+      <div class="poster">
+        <span class="num">03 / 03</span>
+        <div class="title">Semua agent kamu, satu dashboard.<small>OpenHands Agent Canvas</small></div>
+        <div class="foot"><span>34 detik</span><span class="play">▶</span></div>
+      </div>
+      <div class="body">
+        <p>OpenHands, Claude Code, Codex, Gemini, OpenCode — satu pusat kendali self-hosted plus automasi.</p>
+        <div class="row"><span>96.3k ★</span><span>MIT</span><span>ACP</span></div>
+      </div>
+    </a>
+  </div>
+
+  <div class="guide">
+    <p><strong>Panduan upload:</strong> judul, caption, hashtag, jadwal, dan naskah narasi per video.</p>
+    <a href="README.md">buka README batch →</a>
+  </div>
+
+  <div class="foot">
+    <span>EXELYN · dark glassmorphism × monochrome tech minimalism</span>
+    <span>preview build · 25 Des 2026</span>
+  </div>
+</div>
+</body>
+</html>

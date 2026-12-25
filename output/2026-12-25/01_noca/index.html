@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NOCA — delapan desktop, satu terminal | EXELYN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../_shared/short.css" />
+<style>
+  .terminal { font-family: var(--mono); font-size: 23px; line-height: 1.85; padding: 26px 30px; color: var(--muted); }
+  .terminal .prompt { color: var(--glow); }
+  .terminal .ok { color: var(--success); }
+  .terminal .warn { color: var(--warning); }
+  .terminal .dim { color: var(--dim); }
+  .vm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 24px; }
+  .vm { border: 1px solid var(--line); border-radius: 14px; padding: 16px 14px; background: rgba(255,255,255,.025); display: flex; flex-direction: column; gap: 10px; }
+  .vm .name { font-family: var(--mono); font-size: 17px; color: var(--muted); }
+  .vm .bar { height: 5px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; }
+  .vm .bar span { display: block; height: 100%; background: var(--glow); width: 0; animation: fill 3.2s ease-out forwards; animation-delay: var(--d, 0ms); }
+  .vm:nth-child(3n) .bar span { background: var(--success); }
+  .vm:nth-child(4n) .bar span { background: #e4e4e7; }
+  @keyframes fill { to { width: 100%; } }
+  .vm .state { font-family: var(--mono); font-size: 15px; color: var(--dim); display: flex; align-items: center; gap: 8px; }
+  .sandbox { position: relative; height: 300px; display: grid; place-items: center; }
+  .ring { position: absolute; border: 1px dashed rgba(103,232,249,.35); border-radius: 50%; }
+  .ring.r1 { width: 260px; height: 260px; animation: spin 22s linear infinite; }
+  .ring.r2 { width: 400px; height: 400px; border-color: rgba(255,255,255,.12); animation: spin 34s linear infinite reverse; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .ring::after { content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 16px var(--glow); }
+  .shield { width: 150px; height: 150px; border-radius: 34px; display: grid; place-items: center; background: linear-gradient(180deg, rgba(103,232,249,.16), rgba(255,255,255,.03)); border: 1px solid rgba(103,232,249,.35); box-shadow: 0 0 60px rgba(103,232,249,.18); font-size: 62px; }
+  .approval { display: flex; flex-direction: column; gap: 18px; }
+  .approval .q { font-size: 30px; color: var(--ink); }
+  .approval .btns { display: flex; gap: 14px; }
+  .btn { font-family: var(--mono); font-size: 22px; padding: 14px 22px; border-radius: 12px; border: 1px solid var(--line-strong); background: rgba(255,255,255,.06); color: var(--ink); }
+  .btn.ghost { background: transparent; color: var(--muted); }
+  .btn.allow { border-color: rgba(74,222,128,.45); background: rgba(74,222,128,.12); color: #c6f6d5; }
+  .stat { display: flex; gap: 16px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="stage" data-total="34">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="bg-glow second"></div>
+
+  <div class="topbar">
+    <div class="brand"><span class="brand-mark">EX</span> EXELYN</div>
+    <div class="episode">BATCH 25 DES · 01/03</div>
+  </div>
+
+  <!-- 1 hook -->
+  <section class="scene" data-start="0" data-dur="6">
+    <div class="kicker rise" style="--d:60">computer use · nvidia</div>
+    <h1 class="rise" style="--d:180">Satu terminal.<br /><span class="cyan">Delapan desktop.</span></h1>
+    <p class="lead rise" style="--d:320">Bukan remote desktop. Ini AI yang benar-benar mengeksekusi tugas di komputer terpisah.</p>
+    <div class="stat rise" style="--d:440">
+      <span class="chip"><b>8 VM</b> paralel</span>
+      <span class="chip"><b>12.4k</b> ★ GitHub</span>
+      <span class="chip"><b>Apache-2.0</b></span>
+    </div>
+  </section>
+
+  <!-- 2 problem -->
+  <section class="scene" data-start="6" data-dur="6">
+    <div class="kicker rise" style="--d:40">risikonya</div>
+    <h2 class="rise" style="--d:140">Kasih AI akses<br />penuh ke laptop?<br /><span class="cyan">Berani?</span></h2>
+    <div class="glass card rise" style="--d:280">
+      <div class="approval">
+        <span class="label">agent meminta izin</span>
+        <span class="q">Menghapus folder Documents dan mengirim file ke server luar.</span>
+        <div class="btns">
+          <span class="btn allow">Setujui</span>
+          <span class="btn ghost">Tolak</span>
+        </div>
+      </div>
+    </div>
+    <p class="lead rise" style="--d:420">Satu klik salah, file kerja kamu bisa hilang. Di sinilah NOCA masuk.</p>
+  </section>
+
+  <!-- 3 reveal -->
+  <section class="scene" data-start="12" data-dur="7">
+    <div class="kicker rise" style="--d:40">NOCA</div>
+    <h2 class="rise" style="--d:140">NVIDIA Open<br />Computer Agent.</h2>
+    <p class="lead rise" style="--d:280">Toolkit eksperimen untuk menjalankan agent di <span class="hl">target machine terisolasi</span> — desktop, browser, dan terminal.</p>
+    <div class="row rise" style="--d:400">
+      <div class="glass card grow sandbox">
+        <div class="ring r2"></div>
+        <div class="ring r1"></div>
+        <div class="shield">🛡</div>
+      </div>
+      <div class="col grow" style="gap:16px">
+        <span class="chip"><span class="dot cyan"></span> OpenShell sandbox</span>
+        <span class="chip"><span class="dot"></span> kontrol filesystem</span>
+        <span class="chip"><span class="dot amber"></span> approval per tool</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 demo -->
+  <section class="scene" data-start="19" data-dur="9">
+    <div class="kicker rise" style="--d:40">jalankan eksperimen</div>
+    <h2 class="rise" style="--d:140">Delapan tugas,<br /><span class="cyan">satu perintah.</span></h2>
+    <div class="window rise" style="--d:260">
+      <div class="window-bar"><i></i><i></i><i></i><span class="title">noca · experiment 08</span><span class="pill" style="margin-left:auto"><span class="dot"></span> running</span></div>
+      <div class="terminal">
+        <div><span class="prompt">$</span> noca run tasks/*.yaml <span class="dim">--sandbox openshell</span></div>
+        <div><span class="ok">✓</span> vm-01 <span class="dim">browser · checkout flow</span></div>
+        <div><span class="ok">✓</span> vm-02 <span class="dim">desktop · spreadsheet</span></div>
+        <div><span class="warn">◐</span> vm-03 <span class="dim">terminal · dependency audit</span></div>
+      </div>
+      <div class="vm-grid">
+        <div class="vm"><span class="name">vm-01</span><div class="bar"><span style="--d:0ms"></span></div><span class="state"><span class="dot"></span>done</span></div>
+        <div class="vm"><span class="name">vm-02</span><div class="bar"><span style="--d:120ms"></span></div><span class="state"><span class="dot"></span>done</span></div>
+        <div class="vm"><span class="name">vm-03</span><div class="bar"><span style="--d:240ms"></span></div><span class="state"><span class="dot cyan"></span>run</span></div>
+        <div class="vm"><span class="name">vm-04</span><div class="bar"><span style="--d:360ms"></span></div><span class="state"><span class="dot cyan"></span>run</span></div>
+        <div class="vm"><span class="name">vm-05</span><div class="bar"><span style="--d:480ms"></span></div><span class="state"><span class="dot cyan"></span>run</span></div>
+        <div class="vm"><span class="name">vm-06</span><div class="bar"><span style="--d:600ms"></span></div><span class="state"><span class="dot cyan"></span>run</span></div>
+        <div class="vm"><span class="name">vm-07</span><div class="bar"><span style="--d:720ms"></span></div><span class="state"><span class="dot amber"></span>wait</span></div>
+        <div class="vm"><span class="name">vm-08</span><div class="bar"><span style="--d:840ms"></span></div><span class="state"><span class="dot amber"></span>wait</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 cta -->
+  <section class="scene" data-start="28" data-dur="6">
+    <div class="kicker rise" style="--d:40">buat riset</div>
+    <h1 class="rise" style="--d:160">Agent yang kuat,<br /><span class="cyan">tetap terkendali.</span></h1>
+    <p class="lead rise" style="--d:320">Model planner dan executor bisa diganti. Semua aksi direkam dan bisa diperiksa.</p>
+    <div class="row rise" style="--d:440">
+      <span class="chip"><b>arXiv 2612.29645</b></span>
+      <span class="chip"><span class="dot cyan"></span> follow untuk batch berikutnya</span>
+    </div>
+  </section>
+
+  <div class="caption"><div class="caption-text"></div></div>
+  <div class="hud">
+    <button class="hud-btn" type="button">PAUSE</button>
+    <div class="hud-track"><div class="hud-fill"></div></div>
+    <span class="hud-time">00:00 / 00:34</span>
+  </div>
+
+  <div class="grain"></div>
+  <div class="vignette"></div>
+</div>
+
+<script>
+  window.SHORT = {
+    cues: [
+      [0, 4.5, "Satu terminal, delapan desktop, dikendalikan AI."],
+      [4.5, 1.5, "Bukan remote desktop biasa."],
+      [6, 4.0, "Kasih AI akses penuh ke laptopmu? Berani?"],
+      [10, 2.0, "Satu klik salah, file kerja bisa hilang."],
+      [12, 4.0, "NOCA. NVIDIA Open Computer Agent."],
+      [16, 3.0, "Agent jalan di target machine yang terisolasi."],
+      [19, 4.5, "Delapan VM, delapan sandbox, delapan tugas paralel."],
+      [23.5, 4.5, "Sandbox OpenShell batasi file dan jaringan. Tiap tool minta izin."],
+      [28, 6.0, "Semua aksi direkam. Follow EXELYN untuk batch berikutnya."]
+    ]
+  };
+</script>
+<script src="../_shared/short.js"></script>
+</body>
+</html>

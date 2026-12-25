@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EXELYN — Content Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #050506; --ink: #f4f4f5; --muted: rgba(244,244,245,.62); --dim: rgba(244,244,245,.34);
+    --line: rgba(255,255,255,.1); --glass: rgba(255,255,255,.035); --glow: #67e8f9;
+    --mono: "JetBrains Mono", ui-monospace, monospace; --body: Inter, system-ui, sans-serif;
+    --display: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(900px 600px at 85% -10%, rgba(103,232,249,.12), transparent 62%),
+      radial-gradient(700px 500px at 0% 100%, rgba(255,255,255,.05), transparent 60%);
+  }
+  .wrap { position: relative; max-width: 1180px; margin: 0 auto; padding: 56px 32px 96px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 14px; font-family: var(--mono); letter-spacing: .18em; text-transform: uppercase; font-size: 14px; color: var(--muted); }
+  .mark { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 10px; display: grid; place-items: center; color: var(--ink); background: var(--glass); }
+  .nav { display: flex; gap: 10px; }
+  .nav a { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 10px; padding: 9px 14px; background: var(--glass); }
+  .nav a:hover { color: var(--ink); border-color: rgba(103,232,249,.4); }
+
+  .banner { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 44px; padding: 18px 22px; border-radius: 16px; border: 1px solid rgba(103,232,249,.35); background: linear-gradient(90deg, rgba(103,232,249,.1), rgba(255,255,255,.02)); text-decoration: none; color: inherit; }
+  .banner .tag { font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #bdf4ff; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(103,232,249,.4); background: rgba(103,232,249,.1); }
+  .banner strong { font-family: var(--display); font-size: 20px; letter-spacing: -.01em; }
+  .banner span.sub { color: var(--muted); font-size: 15px; }
+  .banner .arrow { margin-left: auto; font-family: var(--mono); color: var(--glow); }
+
+  h1 { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 6vw, 72px); line-height: 1.02; letter-spacing: -.04em; margin: 56px 0 14px; }
+  h1 span { color: var(--muted); }
+  .lead { margin: 0 0 44px; max-width: 680px; font-size: 18px; line-height: 1.6; color: var(--muted); }
+
+  h2 { font-family: var(--display); font-size: 24px; letter-spacing: -.02em; margin: 0 0 18px; }
+  .section { margin-bottom: 48px; }
+  .batch { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; padding: 24px 26px; border: 1px solid var(--line); border-radius: 20px; background: var(--glass); text-decoration: none; color: inherit; }
+  .batch:hover { border-color: rgba(103,232,249,.4); }
+  .stack { display: flex; gap: 8px; }
+  .stack i { display: block; width: 44px; height: 76px; border-radius: 8px; border: 1px solid var(--line); background: radial-gradient(circle at 50% 0%, rgba(103,232,249,.22), transparent 65%), #0a0a0c; }
+  .batch .info { flex: 1; min-width: 220px; }
+  .batch .info b { display: block; font-size: 20px; font-family: var(--display); margin-bottom: 6px; }
+  .batch .info span { color: var(--muted); font-size: 15px; }
+  .batch .open { font-family: var(--mono); font-size: 13px; color: var(--glow); }
+
+  .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+  .video { display: block; text-decoration: none; color: inherit; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--glass); }
+  .video:hover { border-color: rgba(103,232,249,.35); }
+  .video .shot { aspect-ratio: 16 / 10; background: radial-gradient(circle at 30% 20%, rgba(103,232,249,.18), transparent 60%), #0a0a0c; display: grid; place-items: center; color: var(--glow); font-size: 22px; }
+  .video .meta { padding: 14px 16px; }
+  .video .meta b { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .video .meta span { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+  .foot { margin-top: 56px; font-family: var(--mono); font-size: 12px; color: var(--dim); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="mark">EX</span> EXELYN · content preview</div>
+    <div class="nav">
+      <a href="output/2026-12-25/">batch 25 des</a>
+      <a href="https://github.com/EXELYN404/short-content">repo</a>
+    </div>
+  </div>
+
+  <a class="banner" href="output/2026-12-25/">
+    <span class="tag">Batch baru</span>
+    <strong>25 Des 2026</strong>
+    <span class="sub">4 short · Immich, NOCA, UIX, OpenHands</span>
+    <span class="arrow">buka batch →</span>
+  </a>
+
+  <h1>Konten baru,<br /><span>siap dipreview.</span></h1>
+  <p class="lead">Semua short berjalan di browser pada kanvas 1080×1920. Naskah narasi, caption, dan panduan upload ada di README tiap batch.</p>
+
+  <div class="section">
+    <h2>Batch</h2>
+    <a class="batch" href="output/2026-12-25/">
+      <div class="stack"><i></i><i></i><i></i><i></i></div>
+      <div class="info">
+        <b>25 Des 2026 · Open source yang sedang naik</b>
+        <span>Immich · NVIDIA NOCA · UIX · OpenHands — 4 video, total 2 m 12 s</span>
+      </div>
+      <span class="open">preview batch →</span>
+    </a>
+  </div>
+
+  <div class="section">
+    <h2>Render sebelumnya</h2>
+    <div class="videos">
+      <a class="video" href="output/exelyn_hermes_vs_openclaw.mp4"><div class="shot">▶</div><div class="meta"><b>Hermes vs OpenClaw</b><span>MP4 · 9:16</span></div></a>
+      <a class="video" href="output/exelyn_role_prompting_motion.mp4"><div class="shot">▶</div><div class="meta"><b>Role-based Prompting</b><span>MP4 · 9:16</span></div></a>
+      <a class="video" href="output/exelyn_ai_agent_pemula.mp4"><div class="shot">▶</div><div class="meta"><b>AI Agent untuk Pemula</b><span>MP4 · 9:16</span></div></a>
+      <a class="video" href="output/exelyn_idroid.mp4"><div class="shot">▶</div><div class="meta"><b>iDroid</b><span>MP4 · 9:16</span></div></a>
+      <a class="video" href="output/exelyn_phonebox.mp4"><div class="shot">▶</div><div class="meta"><b>Phonebox</b><span>MP4 · 9:16</span></div></a>
+      <a class="video" href="output/exelyn_portwatch.mp4"><div class="shot">▶</div><div class="meta"><b>Portwatch</b><span>MP4 · 9:16</span></div></a>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>EXELYN · dark glassmorphism × monochrome tech minimalism</span>
+    <span>short-content · 25 Des 2026</span>
+  </div>
+</div>
+</body>
+</html>

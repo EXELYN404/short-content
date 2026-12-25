@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OpenHands Agent Canvas — satu dashboard semua agent | EXELYN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../_shared/short.css" />
+<style>
+  .agent-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 24px; }
+  .agent { display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+  .agent .avatar { width: 46px; height: 46px; }
+  .agent .name { font-size: 27px; font-weight: 600; }
+  .agent .meta { font-family: var(--mono); font-size: 18px; color: var(--dim); }
+  .agent .state { margin-left: auto; font-family: var(--mono); font-size: 17px; color: var(--success); }
+  .agent .state.run { color: var(--glow); }
+  .tabs { display: flex; gap: 10px; padding: 18px 24px 0; }
+  .tab { font-family: var(--mono); font-size: 19px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); color: var(--dim); }
+  .tab.on { color: var(--ink); border-color: var(--line-strong); background: rgba(255,255,255,.06); }
+  .flow { display: flex; align-items: center; gap: 12px; padding: 26px 28px; flex-wrap: wrap; }
+  .node { font-family: var(--mono); font-size: 19px; padding: 14px 18px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.03); color: var(--muted); }
+  .node.hot { border-color: rgba(103,232,249,.4); color: #bdf4ff; background: rgba(103,232,249,.08); }
+  .arrow { color: var(--dim); font-size: 24px; }
+  .backends { display: flex; gap: 12px; flex-wrap: wrap; }
+  .backend { flex: 1; min-width: 150px; padding: 16px 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.025); text-align: center; font-family: var(--mono); font-size: 18px; color: var(--muted); }
+  .backend b { display: block; font-family: var(--display); font-size: 24px; color: var(--ink); margin-bottom: 6px; }
+  .terminal { font-family: var(--mono); font-size: 22px; line-height: 1.8; padding: 24px 28px; color: var(--muted); }
+  .terminal .prompt { color: var(--glow); }
+  .terminal .ok { color: var(--success); }
+  .terminal .dim { color: var(--dim); }
+</style>
+</head>
+<body>
+<div class="stage" data-total="34">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="bg-glow second"></div>
+
+  <div class="topbar">
+    <div class="brand"><span class="brand-mark">EX</span> EXELYN</div>
+    <div class="episode">BATCH 25 DES · 03/03</div>
+  </div>
+
+  <!-- 1 hook -->
+  <section class="scene" data-start="0" data-dur="6">
+    <div class="kicker rise" style="--d:60">coding agent · self-hosted</div>
+    <h1 class="rise" style="--d:180">Semua agent kamu,<br /><span class="cyan">satu dashboard.</span></h1>
+    <p class="lead rise" style="--d:320">OpenHands, Claude Code, Codex, Gemini, sampai OpenCode. Dijalankan dari satu tempat.</p>
+    <div class="row rise" style="--d:440">
+      <span class="chip"><b>96.3k</b> ★ GitHub</span>
+      <span class="chip"><b>MIT</b> lisensi</span>
+      <span class="chip"><span class="dot"></span> bisa self-host</span>
+    </div>
+  </section>
+
+  <!-- 2 problem -->
+  <section class="scene" data-start="6" data-dur="6">
+    <div class="kicker rise" style="--d:40">masalahnya</div>
+    <h2 class="rise" style="--d:140">Lima agent,<br />lima terminal,<br /><span class="cyan">nol konteks.</span></h2>
+    <div class="glass card rise" style="--d:280">
+      <div class="terminal">
+        <div><span class="prompt">~/app</span> claude <span class="dim">· tab 1</span></div>
+        <div><span class="prompt">~/app</span> codex <span class="dim">· tab 2</span></div>
+        <div><span class="prompt">~/api</span> gemini <span class="dim">· tab 3</span></div>
+        <div><span class="dim">...dan kamu lupa task mana yang jalan di mana.</span></div>
+      </div>
+    </div>
+    <p class="lead rise" style="--d:420">Pindah device, riwayat hilang. Mau otomatis? Harus rangkai sendiri.</p>
+  </section>
+
+  <!-- 3 reveal -->
+  <section class="scene" data-start="12" data-dur="7">
+    <div class="kicker rise" style="--d:40">OpenHands</div>
+    <h2 class="rise" style="--d:140">Agent Canvas.</h2>
+    <p class="lead rise" style="--d:280">Pusat kendali developer untuk coding agent dan automasi — jalan di laptop, Docker, VM, atau cloud.</p>
+    <div class="row rise" style="--d:400">
+      <div class="glass card grow backends">
+        <div class="backend"><b>Local</b>laptop kamu</div>
+        <div class="backend"><b>Docker</b>container</div>
+        <div class="backend"><b>VM</b>server sendiri</div>
+        <div class="backend"><b>Cloud</b>OpenHands</div>
+      </div>
+    </div>
+    <p class="lead rise" style="--d:520">Model juga bebas: bawa API key kamu sendiri.</p>
+  </section>
+
+  <!-- 4 demo -->
+  <section class="scene" data-start="19" data-dur="9">
+    <div class="kicker rise" style="--d:40">satu layar</div>
+    <h2 class="rise" style="--d:140">Pilih agent,<br />kasih tugas.</h2>
+    <div class="window rise" style="--d:260">
+      <div class="window-bar"><i></i><i></i><i></i><span class="title">agent canvas · workspace</span><span class="pill" style="margin-left:auto"><span class="dot"></span> 3 running</span></div>
+      <div class="tabs">
+        <span class="tab on">conversations</span><span class="tab">automations</span><span class="tab">backends</span>
+      </div>
+      <div class="agent-grid">
+        <div class="agent"><div class="avatar"></div><div><div class="name">OpenHands</div><div class="meta">refactor auth</div></div><span class="state run">running</span></div>
+        <div class="agent"><div class="avatar"></div><div><div class="name">Claude Code</div><div class="meta">fix flaky test</div></div><span class="state run">running</span></div>
+        <div class="agent"><div class="avatar"></div><div><div class="name">Codex</div><div class="meta">review PR #42</div></div><span class="state">done</span></div>
+        <div class="agent"><div class="avatar"></div><div><div class="name">Gemini</div><div class="meta">docs update</div></div><span class="state">done</span></div>
+      </div>
+      <div class="flow">
+        <span class="node">GitHub issue</span><span class="arrow">→</span>
+        <span class="node hot">agent</span><span class="arrow">→</span>
+        <span class="node">pull request</span><span class="arrow">→</span>
+        <span class="node">Slack</span>
+      </div>
+    </div>
+    <p class="lead rise" style="--d:440">Automasi jalan terjadwal, atau dipicu event. Hasilnya langsung masuk Slack.</p>
+  </section>
+
+  <!-- 5 cta -->
+  <section class="scene" data-start="28" data-dur="6">
+    <div class="kicker rise" style="--d:40">mulai</div>
+    <h1 class="rise" style="--d:160">Satu tempat.<br /><span class="cyan">Semua agent.</span></h1>
+    <div class="row rise" style="--d:320">
+      <span class="chip"><b>ACP</b> agent protocol</span>
+      <span class="chip"><b>BYO</b> model</span>
+      <span class="chip"><span class="dot cyan"></span> open source</span>
+    </div>
+    <p class="lead rise" style="--d:440">Simpan video ini, lalu rapikan workspace agent kamu minggu ini.</p>
+  </section>
+
+  <div class="caption"><div class="caption-text"></div></div>
+  <div class="hud">
+    <button class="hud-btn" type="button">PAUSE</button>
+    <div class="hud-track"><div class="hud-fill"></div></div>
+    <span class="hud-time">00:00 / 00:34</span>
+  </div>
+
+  <div class="grain"></div>
+  <div class="vignette"></div>
+</div>
+
+<script>
+  window.SHORT = {
+    cues: [
+      [0, 4.5, "Semua coding agent kamu bisa jalan dari satu dashboard."],
+      [4.5, 1.5, "OpenHands, Claude Code, Codex, Gemini, OpenCode."],
+      [6, 4.0, "Lima agent, lima terminal, konteksnya berantakan."],
+      [10, 2.0, "Pindah device, riwayat kerja ikut hilang."],
+      [12, 4.0, "OpenHands Agent Canvas: pusat kendali self-hosted."],
+      [16, 3.0, "Jalan di laptop, Docker, VM, atau cloud."],
+      [19, 4.5, "Pilih agent, kasih tugas, pantau dari satu layar."],
+      [23.5, 4.5, "Automasi: issue GitHub jadi pull request, hasilnya ke Slack."],
+      [28, 6.0, "Simpan video ini. Satu tempat untuk semua agent."]
+    ]
+  };
+</script>
+<script src="../_shared/short.js"></script>
+</body>
+</html>

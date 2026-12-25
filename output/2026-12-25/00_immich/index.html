@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Immich — Google Photos di server sendiri | EXELYN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../_shared/short.css" />
+<style>
+  .hero-stat { display: flex; gap: 18px; flex-wrap: wrap; }
+  .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 24px; }
+  .photo-grid .thumb { aspect-ratio: 1; }
+  .photo-grid .thumb:nth-child(3n+2) { background: linear-gradient(150deg, rgba(103,232,249,.22), rgba(255,255,255,.03)), radial-gradient(circle at 70% 30%, rgba(255,255,255,.18), transparent 60%); }
+  .photo-grid .thumb:nth-child(4n) { background: linear-gradient(200deg, rgba(255,255,255,.14), rgba(0,0,0,.4)); }
+  .photo-grid .thumb.tall { grid-row: span 2; aspect-ratio: auto; }
+  .bill { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .bill .price { font-family: var(--mono); font-size: 56px; font-weight: 600; color: var(--danger); }
+  .bill .price small { font-size: 24px; color: var(--dim); font-weight: 400; }
+  .strike { text-decoration: line-through; color: var(--dim); }
+  .searchbar { display: flex; align-items: center; gap: 14px; padding: 18px 24px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 22px; color: var(--muted); }
+  .searchbar .caret { width: 2px; height: 26px; background: var(--glow); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .face { width: 84px; height: 84px; border-radius: 50%; border: 2px solid var(--glow); box-shadow: 0 0 0 6px rgba(103,232,249,.12); background: radial-gradient(circle at 40% 32%, #cfcfd4, #4c4c53 68%); flex: none; }
+  .checklist { display: flex; flex-direction: column; gap: 18px; }
+  .check { display: flex; align-items: center; gap: 16px; font-size: 28px; color: var(--muted); }
+  .check b { color: var(--ink); font-weight: 600; }
+  .check .tick { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(74,222,128,.12); border: 1px solid rgba(74,222,128,.4); color: var(--success); font-size: 20px; flex: none; }
+  .code { font-family: var(--mono); font-size: 22px; line-height: 1.7; color: var(--muted); padding: 24px 28px; }
+  .code .k { color: #e4e4e7; }
+  .code .s { color: var(--glow); }
+  .code .c { color: var(--dim); }
+  .server { display: flex; gap: 14px; align-items: flex-end; height: 120px; }
+  .server i { display: block; width: 46px; border-radius: 8px; border: 1px solid var(--line-strong); background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.02)); position: relative; }
+  .server i::after { content: ""; position: absolute; top: 10px; left: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--success); box-shadow: 0 0 10px var(--success); }
+  .server i:nth-child(1) { height: 62px; }
+  .server i:nth-child(2) { height: 92px; }
+  .server i:nth-child(3) { height: 120px; }
+</style>
+</head>
+<body>
+<div class="stage" data-total="32">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="bg-glow second"></div>
+
+  <div class="topbar">
+    <div class="brand"><span class="brand-mark">EX</span> EXELYN</div>
+    <div class="episode">BATCH 25 DES · 00/03</div>
+  </div>
+
+  <!-- 1. hook -->
+  <section class="scene" data-start="0" data-dur="5.5">
+    <div class="kicker rise" style="--d:60">open source · self-hosted</div>
+    <h1 class="rise" style="--d:180">Foto kamu<br />nggak perlu<br /><span class="cyan">nyewa cloud.</span></h1>
+    <p class="lead rise" style="--d:320">Satu server kecil di rumah bisa menggantikan langganan penyimpanan yang kamu bayar tiap bulan.</p>
+    <div class="hero-stat rise" style="--d:440">
+      <span class="chip"><b>123.9k</b> ★ GitHub</span>
+      <span class="chip"><b>AGPL-3.0</b> lisensi</span>
+      <span class="chip"><span class="dot cyan"></span> aktif hari ini</span>
+    </div>
+  </section>
+
+  <!-- 2. problem -->
+  <section class="scene" data-start="5.5" data-dur="6.5">
+    <div class="kicker rise" style="--d:40">masalahnya</div>
+    <h2 class="rise" style="--d:140">Tiap bulan bayar,<br />tiap tahun <span class="cyan">naik.</span></h2>
+    <div class="glass card rise" style="--d:280">
+      <div class="bill">
+        <div class="col" style="gap:8px">
+          <span class="label">langganan penyimpanan</span>
+          <span style="font-size:34px;font-weight:600">Cloud Photos · 2 TB</span>
+          <span style="font-size:24px;color:var(--dim)">otomatis diperpanjang</span>
+        </div>
+        <div class="price">Rp149K<small>/bln</small></div>
+      </div>
+      <div class="meter" style="margin-top:26px"><span style="width:96%;background:linear-gradient(90deg,var(--warning),var(--danger))"></span></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px;font-family:var(--mono);font-size:20px;color:var(--dim)">
+        <span>penyimpanan terpakai</span><span>1.9 TB / 2 TB</span>
+      </div>
+    </div>
+    <p class="lead rise" style="--d:420">Dan foto itu bukan benar-benar milikmu. Akun ditutup, file ikut terkunci.</p>
+  </section>
+
+  <!-- 3. reveal -->
+  <section class="scene" data-start="12" data-dur="7">
+    <div class="kicker rise" style="--d:40">solusinya</div>
+    <h2 class="rise" style="--d:140">Immich.<br /><span class="thin" style="font-size:44px;color:var(--muted)">self-hosted photo &amp; video management</span></h2>
+    <div class="window rise" style="--d:280">
+      <div class="window-bar"><i></i><i></i><i></i><span class="title">immich.local · timeline</span><span class="pill" style="margin-left:auto"><span class="dot"></span> backup on</span></div>
+      <div class="searchbar">cari wajah · <span class="caret"></span><span style="margin-left:auto;color:var(--dim)">1.284 foto</span></div>
+      <div class="photo-grid">
+        <div class="thumb tall"></div><div class="thumb"></div><div class="thumb"></div>
+        <div class="thumb"></div><div class="thumb"></div><div class="thumb"></div>
+        <div class="thumb"></div><div class="thumb tall"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. features -->
+  <section class="scene" data-start="19" data-dur="8">
+    <div class="kicker rise" style="--d:40">yang kamu dapat</div>
+    <h2 class="rise" style="--d:140">Semua fitur cloud,<br />di <span class="cyan">hard disk sendiri.</span></h2>
+    <div class="glass card rise" style="--d:260">
+      <div class="checklist">
+        <div class="check"><span class="tick">✓</span><span><b>Backup otomatis</b> dari aplikasi mobile</span></div>
+        <div class="check"><span class="tick">✓</span><span><b>Pencarian wajah</b> dan objek, tanpa upload ke pihak ketiga</span></div>
+        <div class="check"><span class="tick">✓</span><span><b>Peta lokasi</b>, album, dan arsip foto asli</span></div>
+        <div class="check"><span class="tick">✓</span><span><b>Satu Docker Compose</b>, langsung jalan</span></div>
+      </div>
+    </div>
+    <div class="row rise" style="--d:420">
+      <div class="glass card grow code" style="padding:20px 24px">
+        <span class="c"># install</span><br /><span class="k">docker compose</span> up <span class="s">-d</span>
+      </div>
+      <div class="glass card server" style="padding:20px 26px"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- 5. cta -->
+  <section class="scene" data-start="27" data-dur="5">
+    <div class="kicker rise" style="--d:40">mulai hari ini</div>
+    <h1 class="rise" style="--d:160">Server sendiri.<br /><span class="cyan">Foto tetap milikmu.</span></h1>
+    <p class="lead rise" style="--d:320">Simpan video ini, lalu cek panduan install Immich di komentar.</p>
+    <div class="row rise" style="--d:440">
+      <span class="chip"><b>EXELYN</b> · AI &amp; coding simpel</span>
+      <span class="chip"><span class="dot cyan"></span> follow untuk batch berikutnya</span>
+    </div>
+  </section>
+
+  <div class="caption"><div class="caption-text"></div></div>
+  <div class="hud">
+    <button class="hud-btn" type="button">PAUSE</button>
+    <div class="hud-track"><div class="hud-fill"></div></div>
+    <span class="hud-time">00:00 / 00:32</span>
+  </div>
+
+  <div class="grain"></div>
+  <div class="vignette"></div>
+</div>
+
+<script>
+  window.SHORT = {
+    cues: [
+      [0, 4.0, "Foto di HP penuh, tapi langganan cloud tetap jalan."],
+      [4.0, 1.5, "Padahal fotomu bisa disimpan sendiri."],
+      [5.5, 4.0, "Tiap bulan bayar. Tiap tahun harganya naik."],
+      [9.5, 2.5, "Dan filenya bukan benar-benar milikmu."],
+      [12, 4.0, "Kenalin Immich: pengganti Google Photos, open source."],
+      [16, 3.0, "123 ribu bintang di GitHub. Lisensinya AGPL."],
+      [19, 4.0, "Backup otomatis, cari wajah, peta lokasi, album."],
+      [23, 4.0, "Semua asli di hard disk kamu. Cukup satu Docker Compose."],
+      [27, 5.0, "Simpan video ini. Server sendiri, foto tetap milikmu."]
+    ]
+  };
+</script>
+<script src="../_shared/short.js"></script>
+</body>
+</html>

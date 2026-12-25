@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>UIX — state yang hidup di semua device | EXELYN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../_shared/short.css" />
+<style>
+  .devices { display: flex; gap: 34px; justify-content: center; align-items: center; }
+  .device { width: 300px; border-radius: 34px; border: 1px solid var(--line-strong); background: linear-gradient(180deg, #101014, #08080a); padding: 18px; box-shadow: 0 30px 70px rgba(0,0,0,.6); }
+  .device .screen { border-radius: 22px; border: 1px solid var(--line); background: radial-gradient(circle at 50% 0%, rgba(103,232,249,.12), transparent 60%), #060608; padding: 26px 22px; display: flex; flex-direction: column; gap: 20px; align-items: center; }
+  .device .tag { font-family: var(--mono); font-size: 17px; letter-spacing: .14em; color: var(--dim); text-transform: uppercase; }
+  .counter { font-family: var(--display); font-weight: 800; font-size: 96px; letter-spacing: -.04em; line-height: 1; }
+  .tap { font-family: var(--mono); font-size: 20px; padding: 12px 20px; border-radius: 12px; border: 1px solid rgba(103,232,249,.4); color: #bdf4ff; background: rgba(103,232,249,.1); }
+  .sync-line { width: 150px; height: 2px; background: linear-gradient(90deg, transparent, var(--glow), transparent); position: relative; }
+  .sync-line::after { content: ""; position: absolute; top: -4px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 14px var(--glow); animation: travel 2.4s linear infinite; }
+  @keyframes travel { to { left: 140px; } }
+  .reload { display: flex; align-items: center; gap: 16px; font-family: var(--mono); font-size: 22px; color: var(--danger); }
+  .reload .x { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(248,113,113,.45); background: rgba(248,113,113,.12); flex: none; }
+  .tree { font-family: var(--mono); font-size: 23px; line-height: 1.9; color: var(--muted); padding: 26px 30px; }
+  .tree .root { color: var(--ink); }
+  .tree .leaf { color: var(--dim); }
+  .tree .accent { color: var(--glow); }
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .stack .item { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 24px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,.025); font-size: 27px; color: var(--muted); }
+  .stack .item b { color: var(--ink); font-weight: 600; }
+  .stack .item span:last-child { font-family: var(--mono); font-size: 19px; color: var(--dim); }
+</style>
+</head>
+<body>
+<div class="stage" data-total="32">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="bg-glow second"></div>
+
+  <div class="topbar">
+    <div class="brand"><span class="brand-mark">EX</span> EXELYN</div>
+    <div class="episode">BATCH 25 DES · 02/03</div>
+  </div>
+
+  <!-- 1 hook -->
+  <section class="scene" data-start="0" data-dur="6">
+    <div class="kicker rise" style="--d:60">web framework · deno</div>
+    <h1 class="rise" style="--d:180">State yang sama,<br /><span class="cyan">di dua device.</span></h1>
+    <p class="lead rise" style="--d:320">Klik di satu layar, layar lain ikut berubah. Tanpa API tambahan, tanpa websocket manual.</p>
+    <div class="row rise" style="--d:440">
+      <span class="chip"><b>105</b> ★ GitHub</span>
+      <span class="chip"><b>MIT</b> lisensi</span>
+      <span class="chip"><span class="dot cyan"></span> Deno backend</span>
+    </div>
+  </section>
+
+  <!-- 2 problem -->
+  <section class="scene" data-start="6" data-dur="6">
+    <div class="kicker rise" style="--d:40">masalah lama</div>
+    <h2 class="rise" style="--d:140">Reload sekali,<br /><span class="cyan">state hilang.</span></h2>
+    <div class="glass card rise" style="--d:280">
+      <div class="reload"><span class="x">✕</span> halaman di-refresh · state kembali ke nol</div>
+      <div class="meter" style="margin-top:22px"><span style="width:38%;background:linear-gradient(90deg,var(--warning),var(--danger))"></span></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px;font-family:var(--mono);font-size:20px;color:var(--dim)">
+        <span>sinkronisasi manual</span><span>fetch + websocket + cache</span>
+      </div>
+    </div>
+    <p class="lead rise" style="--d:420">Makanya banyak app butuh tiga lapisan cuma untuk menyamakan data.</p>
+  </section>
+
+  <!-- 3 reveal -->
+  <section class="scene" data-start="12" data-dur="7">
+    <div class="kicker rise" style="--d:40">UIX</div>
+    <h2 class="rise" style="--d:140">Full-stack.<br /><span class="cyan">Tanpa virtual DOM.</span></h2>
+    <p class="lead rise" style="--d:280">UIX menyambung state langsung ke DOM. Backend Deno, frontend JSX, satu model data.</p>
+    <div class="glass rise" style="--d:400">
+      <div class="tree">
+        <div><span class="root">uix.unyt.org</span></div>
+        <div class="leaf">├─ deno backend</div>
+        <div class="leaf">├─ <span class="accent">shared state</span> · restorable</div>
+        <div class="leaf">├─ <span class="accent">cross-realm</span> imports</div>
+        <div class="leaf">└─ ssr + partial hydration</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 demo -->
+  <section class="scene" data-start="19" data-dur="8">
+    <div class="kicker rise" style="--d:40">coba lihat</div>
+    <h2 class="rise" style="--d:140">Satu state,<br />dua layar.</h2>
+    <div class="devices rise" style="--d:280">
+      <div class="device">
+        <div class="screen">
+          <span class="tag">laptop</span>
+          <span class="counter">07</span>
+          <span class="tap">+1</span>
+        </div>
+      </div>
+      <div class="sync-line"></div>
+      <div class="device">
+        <div class="screen">
+          <span class="tag">hp</span>
+          <span class="counter">07</span>
+          <span class="tag" style="color:var(--success)">tersinkron</span>
+        </div>
+      </div>
+    </div>
+    <p class="lead rise" style="--d:440">State-nya bisa dipulihkan setelah reload, dan dibagi antar device.</p>
+  </section>
+
+  <!-- 5 cta -->
+  <section class="scene" data-start="27" data-dur="5">
+    <div class="kicker rise" style="--d:40">buat developer</div>
+    <h1 class="rise" style="--d:160">Framework kecil.<br /><span class="cyan">Ide besar.</span></h1>
+    <div class="stack rise" style="--d:300">
+      <div class="item"><b>Testing library</b><span>built-in</span></div>
+      <div class="item"><b>Stage &amp; deploy</b><span>otomatis</span></div>
+    </div>
+    <p class="lead rise" style="--d:440">Simpan video ini, lalu coba UIX di project berikutnya.</p>
+  </section>
+
+  <div class="caption"><div class="caption-text"></div></div>
+  <div class="hud">
+    <button class="hud-btn" type="button">PAUSE</button>
+    <div class="hud-track"><div class="hud-fill"></div></div>
+    <span class="hud-time">00:00 / 00:32</span>
+  </div>
+
+  <div class="grain"></div>
+  <div class="vignette"></div>
+</div>
+
+<script>
+  window.SHORT = {
+    cues: [
+      [0, 4.5, "State yang sama bisa hidup di dua device sekaligus."],
+      [4.5, 1.5, "Klik di satu layar, layar lain ikut berubah."],
+      [6, 4.0, "Masalahnya: reload sekali, state hilang."],
+      [10, 2.0, "Sinkronisasi jadi kerja tambahan."],
+      [12, 4.0, "UIX: framework full-stack dari unyt.org."],
+      [16, 3.0, "Deno di backend, JSX di frontend, tanpa virtual DOM."],
+      [19, 4.5, "State-nya shared, restorable, dan tersambung langsung ke DOM."],
+      [23.5, 3.5, "SSR, partial hydration, dan cross-realm import."],
+      [27, 5.0, "Simpan video ini. Framework kecil untuk ide besar."]
+    ]
+  };
+</script>
+<script src="../_shared/short.js"></script>
+</body>
+</html>
